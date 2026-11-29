@@ -1,0 +1,7 @@
+{
+  "_comment": "PMO plan for the People page, written by its Plan mode (sign in with the team GitHub token). Per person (Atlassian account id): alloc = on a game for a date range at a share of the day; next = games to pick up after their Jira work; off = leave or part-time; park = a game not before a date; notes = PMO notes. people.py applies it when the page is built.",
+  "version": 1,
+  "people": {},
+  "updated_by": null,
+  "updated_at": null
+}

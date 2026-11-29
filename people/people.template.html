@@ -166,9 +166,59 @@ a.uchip:hover{border-color:var(--muted)}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 2px 16px;font-size:11px;color:var(--sub);line-height:1.5}
 .foot span:first-child{max-width:1100px}
 
+/* ── Plan mode ── */
+#planBtn.on{background:var(--violet-bg);border-color:var(--violet-bd);color:var(--violet);font-weight:600}
+.pmbar{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px;padding:7px 12px;border:1px solid var(--violet-bd);
+  background:var(--violet-bg);border-radius:7px;font-size:12px;color:var(--text)}
+body.plan-on .pmbar{display:flex}
+.pmbar b{color:var(--violet)}
+.pmbar .grow{flex:1}
+.pmbar button,.pmd button,.pmm button{font:600 11.5px var(--sans);padding:5px 10px;border-radius:5px;border:1px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer}
+.pmbar button.primary,.pmd button.primary,.pmm button.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.pmbar button:disabled{opacity:.5;cursor:default}
+.pmbar .lnk{border:none;background:none;color:var(--muted);text-decoration:underline;padding:0}
+.pm-edit{display:none;font:600 9.5px var(--sans);color:var(--violet);background:var(--violet-bg);border:1px solid var(--violet-bd);
+  border-radius:4px;padding:1px 6px;cursor:pointer;flex-shrink:0}
+body.plan-on .pm-edit{display:inline-block}
+.pmchip{font-size:11px;cursor:help;flex-shrink:0}
+.pmupd{font-size:9px;font-weight:700;color:var(--violet);flex-shrink:0}
+.offb{position:absolute;top:0;bottom:0;z-index:0;pointer-events:none;border-left:1px solid var(--grey-bd);border-right:1px solid var(--grey-bd);
+  background:repeating-linear-gradient(45deg,rgba(100,116,139,.13) 0 4px,transparent 4px 8px)}
+.ptag.pk{color:var(--violet);background:var(--violet-bg);border-color:var(--violet-bd)}
+.pmd{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:300;background:var(--surface);border-left:1px solid var(--border2);
+  box-shadow:-8px 0 24px rgba(26,32,53,.12);overflow-y:auto;padding:14px 16px 30px;display:none;font-size:12px}
+.pmd.open{display:block}
+.pmd h2{font-size:15px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.pmd h2 .x{margin-left:auto;border:none;background:none;font-size:16px;cursor:pointer;color:var(--muted);padding:0 4px}
+.pmd .who{color:var(--muted);font-size:11px;margin-bottom:10px}
+.pmd section{border-top:1px solid var(--hair);padding:10px 0 4px}
+.pmd h3{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-mid);margin-bottom:3px}
+.pmd .hint{color:var(--sub);font-size:10.5px;margin-bottom:6px;line-height:1.4}
+.pmd ul{list-style:none;margin:0 0 6px;padding:0}
+.pmd li{display:flex;gap:6px;align-items:flex-start;padding:4px 6px;border:1px solid var(--hair);border-radius:5px;margin-bottom:4px;background:var(--surf2)}
+.pmd li .t{flex:1;min-width:0}
+.pmd li small{display:block;color:var(--sub);font-size:10px}
+.pmd li button{padding:0 5px;font-size:11px;border:none;background:none;color:var(--muted)}
+.pmd li button:hover{color:var(--rose)}
+.pmd .row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:5px}
+.pmd input,.pmd select,.pmd textarea,.pmm input{font:12px var(--sans);padding:4px 6px;border:1px solid var(--border2);border-radius:4px;background:#fff;color:var(--text)}
+.pmd input[type=date]{width:128px}
+.pmd .game{flex:1;min-width:180px}
+.pmd textarea{width:100%;min-height:52px;resize:vertical}
+.pmd .msg,.pmm .msg{color:var(--rose);font-size:10.5px;min-height:13px}
+.pmd .none{color:var(--sub);font-size:11px;margin-bottom:6px}
+.pmm-ov{position:fixed;inset:0;z-index:400;background:rgba(26,32,53,.35);display:none;align-items:center;justify-content:center}
+.pmm-ov.open{display:flex}
+.pmm{background:var(--surface);border-radius:9px;padding:18px 20px;width:min(460px,calc(100vw - 32px));box-shadow:0 12px 32px rgba(26,32,53,.25);font-size:12.5px;line-height:1.5}
+.pmm h3{font-size:15px;margin-bottom:6px}
+.pmm input{width:100%;margin:8px 0 4px}
+.pmm .foot2{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.pmtoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:500;background:var(--text);color:#fff;font-size:12px;
+  padding:8px 14px;border-radius:6px;box-shadow:0 6px 18px rgba(26,32,53,.25);display:none;max-width:90vw}
+
 @media print{
   @page{size:11in 17in landscape;margin:.35in}
-  .nav,.btns,.back,.topscroll,.seg,select,input,.chk,#expandAll,#legBtn,.tray-btn,.older{display:none!important}
+  .nav,.btns,.back,.topscroll,.seg,select,input,.chk,#expandAll,#legBtn,.tray-btn,.older,#planBtn,.pmbar,.pm-edit,.pmd{display:none!important}
   .print-only{display:block}
   .legpop{display:flex!important;flex-direction:row;position:static;width:auto;box-shadow:none;border:none;padding:0;gap:18px}
   .lg-foot{display:none}
@@ -201,6 +251,7 @@ a.uchip:hover{border-color:var(--muted)}
       <button class="btn" id="zoomIn" title="Zoom in">+</button>
       <button class="btn" id="btnPrint" title="Print (11×17 landscape)">🖨</button>
     </div>
+    <button class="btn" id="planBtn" title="Plan people: allocations, next up, time off, parked games, notes. Sign in with the team token (same as Game Pipeline and Release Timelines).">✎ Plan</button>
     <div class="legwrap">
       <button class="btn" id="legBtn" aria-expanded="false" aria-controls="legend">Legend ▾</button>
       <div class="legpop" id="legend" hidden></div>
@@ -208,6 +259,11 @@ a.uchip:hover{border-color:var(--muted)}
     <a class="back" href="index.html">← Release Dashboard</a>
   </div>
 </header>
+<div class="pmbar" id="pmbar"></div>
+<aside class="pmd" id="pmd" aria-label="Plan a person"></aside>
+<div class="pmm-ov" id="pmmOv"><div class="pmm" id="pmm"></div></div>
+<div class="pmtoast" id="pmtoast"></div>
+<datalist id="pmGames"></datalist>
 <div class="topscroll" id="topScroll"><div id="topScrollInner"></div></div>
 <div class="tl" id="tl"><div class="canvas" id="canvas"></div></div>
 <div class="foot" id="foot"></div>
@@ -268,6 +324,7 @@ function itemUrl(it){
 function jl(it){ const u = itemUrl(it); return u ? `<a class="jira" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.key || 'Jira')} ↗</a>` : ''; }
 
 /* ── derived data ── */
+const KR = { a: 0, s: 1, f: 2, n: 3, p: 4 };   // a week shows its strongest kind
 const PEOPLE = D.people.map(p => {
   const A = {}, P = {}, items = {};
   p.a.forEach(([w, i, h]) => {
@@ -298,7 +355,7 @@ PEOPLE.forEach(p => {
     it.people[p.id] = p.items[i].w;
     for (const w in p.items[i].w) {
       const [a, pl, k] = p.items[i].w[w], c = (it.w[w] = it.w[w] || [0, 0, null, 0]);
-      c[0] += a; c[1] += pl; if (k) c[2] = k === 'f' || c[2] === 'f' ? 'f' : k; c[3]++;
+      c[0] += a; c[1] += pl; if (k && (KR[k] || 0) >= (KR[c[2]] || 0)) c[2] = k; c[3]++;
       it.a += a; it.p += pl;
       if (+w >= CUR - 8) it.recent += a + pl;
     }
@@ -324,6 +381,10 @@ function renderChrome(){
        <div class="leg"><span class="sw" style="background:var(--done)"></span>Done <small>hours logged in Tempo</small></div>
        <div class="leg"><span class="sw" style="${sw('grey','s')}"></span>Sprint <small>active or next sprint</small></div>
        <div class="leg"><span class="sw" style="${sw('grey','f')}"></span>Game work, queued <small>after sprint work, by release date</small></div>
+       <div class="leg"><span class="sw" style="background:var(--grey-bg);border:2px solid var(--grey)"></span>PMO allocation <small>planned in Plan mode</small></div>
+       <div class="leg"><span class="sw" style="background:#fff;border:1.5px dotted var(--grey)"></span>Next up <small>after their Jira work</small></div>
+       <div class="leg"><span class="sw" style="background:repeating-linear-gradient(45deg,rgba(100,116,139,.25) 0 3px,transparent 3px 6px);border:1px solid var(--grey-bd)"></span>Time off / part-time <small>from Plan mode</small></div>
+       <div class="leg"><span style="width:16px;text-align:center">📝</span>PMO note <small>hover to read</small></div>
        <div class="leg"><span style="font-weight:700;width:16px;text-align:center">◌</span>Unscheduled hours <small>click the chip</small></div>
      </div>
      <div class="lg-sec"><div class="lg-h">Hours per week · under each name</div>
@@ -350,6 +411,7 @@ function renderChrome(){
      Anything else is in the person's <i>unscheduled</i> tray, not on the chart. Meeting tickets ("Meetings", "QA Meeting and Discussion") are overhead, not allocated work, so their remaining hours are left off the plan; time logged on them still shows.
      Planned hours land on working days only: weekends and public holidays${D.holidays_until ? ` (list runs to ${fmt(D.holidays_until)})` : ''} are skipped, and a week's shading is measured against ${hrs(D.hours_per_day || 7)}h per working day.
      Work under an epic that is Closed, Canceled or On Hold in Jira, or On Hold or Cancelled on the Game Pipeline board, is left off the plan${parkedTxt(st.parked)}.
+     <b>PMO plan</b> (✎ Plan): an allocation puts a person on a game for a date range at a share of their day, working that game's own tickets first; next-up games follow their Jira work; time off and part-time take hours away; a parked game waits until its date${(D.plan_meta || {}).updated_at ? ` · last saved by ${esc(D.plan_meta.updated_by || '?')} ${esc(D.plan_meta.updated_at)}` : ''}.
      Teams and disciplines from Sprint Load.
      · ${hrs(st.logged_h)}h logged (${Math.round(st.epic_share * 100)}% on epics) · placed: ${hrs(pl['sprint'] || 0)}h sprint, ${hrs(pl['game work'] || 0)}h game work, ${hrs(pl['unscheduled tray'] || 0)}h unscheduled
      · ${hrs(st.unstaffed_h)}h planned work unassigned · ${st.unestimated} planned tickets with no estimate</span>
@@ -441,6 +503,8 @@ function bandSegments(p){
   return segs;
 }
 function segStyle(c, k){
+  if (k === 'p') return `background:${cv(c,'bg')};border:2px solid ${cv(c)};color:${cv(c)}`;
+  if (k === 'n') return `background:#fff;border:1.5px dotted ${cv(c)};color:${cv(c)}`;
   if (k === 'a') return `background:${cv(c,'bg')};border-color:${cv(c,'bd')};border-left-color:${cv(c)}`;
   if (k === 's') return `background:repeating-linear-gradient(135deg,${cv(c,'bg')} 0 5px,#fff 5px 9px);border-color:${cv(c,'bd')};border-left-color:${cv(c)}`;
   return `background:#fff;border:1.5px dashed ${cv(c)};color:${cv(c)}`;
@@ -488,10 +552,10 @@ function personRow(p){
     <div class="lbl" style="width:${LW}px">
       <div class="lbl-top"><button class="caret" data-open="${esc(p.id)}">${open ? '▼' : '▶'}</button>
         <span class="nm" data-open="${esc(p.id)}" title="${esc(p.n)} · ${esc(p.src)}">${esc(p.n)}</span>
-        <span class="disc" title="${esc(p.src)}">${esc(discLabel(p.disc))}</span>${multi}<span class="grow"></span>${tray}</div>
+        <span class="disc" title="${esc(p.src)}">${esc(discLabel(p.disc))}</span>${multi}${pmChips(p)}<span class="grow"></span><button class="pm-edit" data-pm="${esc(p.id)}" title="Plan ${esc(p.n)}">✎</button>${tray}</div>
       <div class="meta">${meta}</div>
     </div>
-    <div class="body" style="width:${TW()}px" data-ptip="${esc(p.id)}"><div class="band">${segs}</div>${sparkSVG(p)}</div></div>`;
+    <div class="body" style="width:${TW()}px" data-ptip="${esc(p.id)}">${pmOffBands(p)}<div class="band">${segs}</div>${sparkSVG(p)}</div></div>`;
   if (S.trays.has(p.id)) html += trayRow(p);
   // Current and future work only, soonest first: anything planned from this
   // week on, or logged this week on an open item. Finished epics, past-only
@@ -501,7 +565,7 @@ function personRow(p){
       .sort((x, y) => planWeek(p.items[x]) - planWeek(p.items[y]) || (p.items[y].a + p.items[y].p) - (p.items[x].a + p.items[x].p));
     const cur = ids.filter(i => isCurrent(i, p.items[i])), old = ids.filter(i => !isCurrent(i, p.items[i]));
     const showOld = S.older.has('p:' + p.id);
-    html += (showOld ? [...cur, ...old] : cur).map(i => subRow(i, p.items[i].w, p.id, itemLabel(i, p.items[i]), 'subrow', true)).join('');
+    html += (showOld ? [...cur, ...old] : cur).map(i => subRow(i, p.items[i].w, p.id, itemLabel(i, p.items[i], p), 'subrow', true)).join('');
     if (!cur.length && !showOld) html += `<div class="older"><button disabled style="color:var(--muted);cursor:default">No current or planned work</button></div>`;
     if (old.length) html += `<div class="older"><button data-older="p:${esc(p.id)}">${showOld ? '▴ hide' : '▾ show'} ${old.length} earlier item(s): finished, past work, time off</button></div>`;
   }
@@ -522,9 +586,9 @@ function clearsTxt(p){
     : `<span title="At 7h per working day, in priority order, this person's planned work is done by ${fmt(p.clears)}">clears ${txt}</span>`;
 }
 function planWeek(x){ const ws = Object.keys(x.w).map(Number).filter(w => w >= CUR && x.w[w][1] > 0); return ws.length ? Math.min(...ws) : 1e9; }
-function itemLabel(i, x){
+function itemLabel(i, x, p){
   const it = itemOf(i), c = line(it.l).color;
-  return `<span class="ldot" style="background:${cv(c)}"></span><span class="inm" title="${esc(it.n)}${it.st ? ' · ' + esc(it.st) : ''}">${esc(it.n)}</span>${parkTag(it)}
+  return `<span class="ldot" style="background:${cv(c)}"></span><span class="inm" title="${esc(it.n)}${it.st ? ' · ' + esc(it.st) : ''}">${esc(it.n)}</span>${parkTag(it)}${pmParkTag(p, i)}
           <span class="ih" title="Logged · planned">${hrs(x.a)}h${x.p >= 0.5 ? ' · ' + hrs(x.p) + 'h' : ''}</span>${jl(it)}`;
 }
 // One project line: weekly pills (solid logged, hatched sprint, dashed forecast) + roadmap markers.
@@ -538,6 +602,8 @@ function subRow(i, weeks, pid, label, cls = 'subrow', upcomingOnly = false){
     const kind = fut ? (k || 's') : 'a', op = (0.35 + 0.65 * Math.min(1, h / capW(wi))).toFixed(2);
     const st = kind === 'a' ? `background:var(--done);opacity:${op}`
       : kind === 's' ? `background:repeating-linear-gradient(135deg,${cv(c)} 0 3px,${cv(c,'bg')} 3px 6px);opacity:${op};color:var(--text)`
+      : kind === 'p' ? `background:${cv(c)};opacity:${op};color:#fff`
+      : kind === 'n' ? `background:#fff;border:1.5px dotted ${cv(c)};color:${cv(c)}`
       : `background:${cv(c,'bg')};border:1.5px dashed ${cv(c)};color:${cv(c)}`;
     pills += `<div class="wp" style="left:${wi * S.wk + 1.5}px;width:${S.wk - 3}px;${st}">${S.wk >= 30 ? hrs(h) : ''}</div>`;
   }
@@ -631,6 +697,8 @@ function itemRow(i, ppl){
     const kind = fut ? (k || 's') : 'a', op = (0.35 + 0.65 * Math.min(1, h / (capW(wi) * 2))).toFixed(2);
     const st = kind === 'a' ? `background:var(--done);opacity:${op}`
       : kind === 's' ? `background:repeating-linear-gradient(135deg,${cv(c)} 0 3px,${cv(c,'bg')} 3px 6px);opacity:${op};color:var(--text)`
+      : kind === 'p' ? `background:${cv(c)};opacity:${op};color:#fff`
+      : kind === 'n' ? `background:#fff;border:1.5px dotted ${cv(c)};color:${cv(c)}`
       : `background:${cv(c,'bg')};border:1.5px dashed ${cv(c)};color:${cv(c)}`;
     pills += `<div class="wp" style="left:${wi * S.wk + 1.5}px;width:${S.wk - 3}px;top:13px;height:16px;line-height:14px;${st}">${S.wk >= 22 ? n : ''}</div>`;
   }
@@ -663,15 +731,18 @@ function rerender(){ const l = tl.scrollLeft, t = tl.scrollTop; renderTools(); r
 /* ── tooltips ── */
 const tip = document.getElementById('tip');
 function weekLabel(w){ const d = dt(D.weeks[w]); const e = new Date(d.getTime() + 4 * DAY); return `Week of ${d.getDate()} ${MON[d.getMonth()]} – ${e.getDate()} ${MON[e.getMonth()]} ${e.getFullYear()}${holTxt(w)}`; }
-function kindTag(k){ return k === 'f' ? '<span class="tag">queued</span>' : k === 's' ? '<span class="tag">sprint</span>' : ''; }
+function kindTag(k){ return k === 'f' ? '<span class="tag">queued</span>' : k === 's' ? '<span class="tag">sprint</span>' : k === 'p' ? '<span class="tag">PMO plan</span>' : k === 'n' ? '<span class="tag">next up</span>' : ''; }
 function personTip(p, w){
   const rows = [];
   if (p.A[w]) for (const i in p.A[w]) rows.push([i, p.A[w][i], 'a']);
   if (w >= CUR && p.P[w]) for (const i in p.P[w]) rows.push([i, p.P[w][i][0], p.P[w][i][1]]);
-  if (!rows.length) return `<h4>${esc(p.n)}</h4><div class="tsub">${weekLabel(w)}</div>${w > CUR ? 'Nothing planned' : 'No time logged'}`;
+  const ws = D.weeks[w], we = (() => { const d = dt(ws); d.setDate(d.getDate() + 6); const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; })();
+  const offs = (pmOf(p).off || []).filter(o => o.from <= we && o.to >= ws)
+    .map(o => `<div class="tsub">${+o.pct >= 100 ? 'Off' : o.pct + '% unavailable'} ${fmtS(o.from)} – ${fmtS(o.to)}${o.why ? ': ' + esc(o.why) : ''}</div>`).join('');
+  if (!rows.length) return `<h4>${esc(p.n)}</h4><div class="tsub">${weekLabel(w)}</div>${offs}${w > CUR ? 'Nothing planned' : 'No time logged'}`;
   rows.sort((x, y) => y[1] - x[1]);
   const [a, pl] = p.weekTot[w];
-  return `<h4>${esc(p.n)}</h4><div class="tsub">${weekLabel(w)} · ${a >= 0.05 ? hrs(a) + 'h logged' : ''}${a >= 0.05 && pl >= 0.05 && w >= CUR ? ' · ' : ''}${pl >= 0.05 && w >= CUR ? hrs(pl) + 'h planned' : ''}</div>
+  return `<h4>${esc(p.n)}</h4>${offs}<div class="tsub">${weekLabel(w)} · ${a >= 0.05 ? hrs(a) + 'h logged' : ''}${a >= 0.05 && pl >= 0.05 && w >= CUR ? ' · ' : ''}${pl >= 0.05 && w >= CUR ? hrs(pl) + 'h planned' : ''}</div>
     <table>${rows.slice(0, 8).map(([i, h, k]) => `<tr><td><span class="ldot" style="display:inline-block;margin-right:5px;background:${cv(line(itemOf(i).l).color)}"></span>${esc(itemOf(i).n)}${kindTag(k)}</td><td class="h">${hrs(h)}h</td></tr>`).join('')}
     ${rows.length > 8 ? `<tr><td class="tag">+${rows.length - 8} more</td><td></td></tr>` : ''}</table>`;
 }
@@ -767,6 +838,276 @@ document.addEventListener('click', e => {
   const ol = e.target.closest('[data-older]');
   if (ol) { const id = ol.dataset.older; S.older.has(id) ? S.older.delete(id) : S.older.add(id); rerender(); }
 });
+
+/* ── PMO plan: shown to everyone ── */
+function pmOf(p){ return (p && p.pm) || {}; }
+function pmChips(p){
+  const pm = pmOf(p), note = (pm.notes || []).slice(-1)[0];
+  let h = '';
+  if (note) h += `<span class="pmchip" title="${esc('PMO note · ' + (note.by || '') + ' · ' + (note.at || '') + '\n' + note.t + ((pm.notes || []).length > 1 ? `\n(+${pm.notes.length - 1} earlier)` : ''))}">📝</span>`;
+  if ((pm.next || []).length) h += `<span class="pmchip" title="${esc('Next up: ' + pm.next.map(x => itemOf(x.item).n + (x.h ? ' (' + x.h + 'h)' : '')).join(' → '))}">⏭</span>`;
+  if (PM.saved.has(p.id)) h += `<span class="pmupd" title="Saved in Plan mode; the chart shows it after the refresh (about 5 minutes)">⟳ saved</span>`;
+  return h;
+}
+function pmOffBands(p){
+  return (pmOf(p).off || []).map(o => {
+    if (!o.from || !o.to) return '';
+    const x0 = Math.max(0, xd(o.from)), x1 = Math.min(TW(), xd(o.to) + S.wk / 7);
+    if (x1 <= x0) return '';
+    const what = +o.pct >= 100 ? 'Off' : `${o.pct}% unavailable`;
+    return `<div class="offb" style="left:${x0}px;width:${x1 - x0}px" title="${esc(`${what} ${fmtS(o.from)} – ${fmtS(o.to)}${o.why ? ': ' + o.why : ''}`)}"></div>`;
+  }).join('');
+}
+function pmParkTag(p, i){
+  const k = (pmOf(p).park || []).find(x => x.item === i && x.until >= D.today);
+  return k ? `<span class="ptag pk" title="${esc(`Parked by PMO until ${fmt(k.until)}${k.why ? ': ' + k.why : ''}. Jira is unchanged.`)}">parked to ${esc(fmtS(k.until))}</span>` : '';
+}
+
+/* ── Plan mode: sign in, edit, save to people/people-plan.json ── */
+const PMETA = D.plan_meta || { repo: 'mayankyadav1994/pong-exec-dashboard', path: 'people/people-plan.json' };
+const GH_API = 'https://api.github.com/repos/' + PMETA.repo;
+// One token for every planning page on this site: Game Pipeline (gp_) and the
+// Release Timelines (ig_, css_, v2_). Signed in on any of them = signed in here;
+// signing in here signs those pages in too.
+const TOKEN_KEYS = ['gp_github_pat', 'ig_github_pat', 'css_github_pat', 'v2_github_pat'];
+const USER_KEYS = ['gp_github_user', 'ig_github_pat_user', 'css_github_pat_user', 'v2_github_pat_user'];
+function lsGet(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function lsSet(k, v){ try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }
+function getToken(){ for (const k of TOKEN_KEYS) { const v = lsGet(k); if (v) return v; } return ''; }
+function setToken(tok, login){
+  TOKEN_KEYS.forEach(k => lsSet(k, tok));
+  USER_KEYS.forEach(k => lsSet(k, tok ? login : ''));
+  lsSet('gp_github_editor', tok ? '1' : '');
+}
+async function gh(url, opts = {}){
+  const r = await fetch(url, { ...opts, headers: { Authorization: 'token ' + getToken(), Accept: 'application/vnd.github+json',
+                                                   'Content-Type': 'application/json', ...(opts.headers || {}) } });
+  if (!r.ok) {
+    let m = 'HTTP ' + r.status; try { const j = await r.json(); m += ': ' + (j.message || ''); } catch (e) {}
+    const err = new Error(m); err.status = r.status; throw err;
+  }
+  return r.status === 204 ? {} : r.json();
+}
+async function verifyToken(){
+  const u = await gh('https://api.github.com/user');
+  const repo = await gh(GH_API);
+  if (!repo.permissions || !repo.permissions.push) throw new Error(`${u.login} can't save to ${PMETA.repo}. Ask an admin for write access.`);
+  return u.login;
+}
+const b64d = s => decodeURIComponent(escape(atob((s || '').replace(/\s/g, ''))));
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+async function loadRemotePlan(){
+  try { const f = await gh(`${GH_API}/contents/${PMETA.path}?ref=main&ts=${Date.now()}`); return { sha: f.sha, plan: JSON.parse(b64d(f.content)) }; }
+  catch (e) { if (e.status === 404) return { sha: null, plan: { version: 1, people: {} } }; throw e; }
+}
+
+const PM = { on: false, login: '', work: null, ops: [], pid: null, saved: new Set(), savedAt: null, busy: false };
+const PM_KINDS = ['alloc', 'next', 'off', 'park', 'notes'];
+const pmId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const nowStamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
+function pmPerson(plan, pid){ const pp = plan.people = plan.people || {}; return pp[pid] = pp[pid] || {}; }
+function applyOp(plan, op){
+  const e = pmPerson(plan, op.pid), list = e[op.k] = e[op.k] || [];
+  if (op.t === 'add' && !list.some(x => x.id === op.e.id)) list.push(op.e);
+  if (op.t === 'del') e[op.k] = list.filter(x => x.id !== op.id);
+  if (op.t === 'move') { const i = list.findIndex(x => x.id === op.id), j = i + op.dir; if (i >= 0 && j >= 0 && j < list.length) [list[i], list[j]] = [list[j], list[i]]; }
+  PM_KINDS.forEach(k => { if (e[k] && !e[k].length) delete e[k]; });
+  if (!Object.keys(e).length) delete plan.people[op.pid];
+}
+function doOp(op){ PM.ops.push(op); applyOp(PM.work, op); pmBar(); if (PM.pid) pmDrawer(PM.pid); }
+
+function pmToast(t, ms = 3500){ const el = document.getElementById('pmtoast'); el.textContent = t; el.style.display = 'block'; clearTimeout(pmToast.h); pmToast.h = setTimeout(() => el.style.display = 'none', ms); }
+function pmModal(html){ document.getElementById('pmm').innerHTML = html; document.getElementById('pmmOv').classList.add('open'); }
+function pmModalClose(){ document.getElementById('pmmOv').classList.remove('open'); }
+
+function pmSignIn(why){
+  pmModal(`<h3>🔐 Sign in to plan</h3>
+    <p>${why ? esc(why) + ' ' : ''}Paste the team token: the same GitHub token used on the Game Pipeline and the Release Timelines. It stays in this browser only and signs you in on those pages too. You need write access to <code>${esc(PMETA.repo)}</code>.</p>
+    <input type="password" id="pmTok" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+    <div class="msg" id="pmTokMsg"></div>
+    <div class="foot2"><button id="pmTokNo">Cancel</button><button class="primary" id="pmTokGo">Verify &amp; sign in</button></div>`);
+  document.getElementById('pmTokNo').onclick = pmModalClose;
+  document.getElementById('pmTokGo').onclick = async () => {
+    const tok = document.getElementById('pmTok').value.trim(), msg = document.getElementById('pmTokMsg');
+    if (!tok) { msg.textContent = 'Paste a token.'; return; }
+    msg.textContent = 'Checking…';
+    const prev = getToken(); setToken(tok, '');
+    try { const login = await verifyToken(); setToken(tok, login); pmModalClose(); pmEnter(); }
+    catch (e) { setToken(prev, ''); msg.textContent = '✗ ' + e.message; }
+  };
+  setTimeout(() => document.getElementById('pmTok').focus(), 50);
+}
+async function pmEnter(){
+  if (!getToken()) return pmSignIn();
+  pmToast('Opening Plan mode…');
+  try {
+    PM.login = await verifyToken();
+    const { plan } = await loadRemotePlan();
+    PM.work = plan; PM.ops = []; PM.on = true;
+    document.body.classList.add('plan-on');
+    document.getElementById('planBtn').classList.add('on');
+    pmBar(); rerender();
+    pmToast(`Plan mode · signed in as ${PM.login}. Click ✎ next to a person.`);
+  } catch (e) {
+    if (e.status === 401) { setToken('', ''); return pmSignIn('Your saved token no longer works.'); }
+    pmToast('✗ ' + e.message, 6000);
+  }
+}
+function pmExit(){
+  if (PM.ops.length && !confirm(`Discard ${PM.ops.length} unsaved change(s)?`)) return;
+  PM.on = false; PM.ops = []; PM.pid = null;
+  document.body.classList.remove('plan-on');
+  document.getElementById('planBtn').classList.remove('on');
+  document.getElementById('pmd').classList.remove('open');
+  pmBar(); rerender();
+}
+function pmBar(){
+  const el = document.getElementById('pmbar');
+  if (!PM.on) { el.innerHTML = ''; return; }
+  const n = PM.ops.length;
+  el.innerHTML = `<b>✎ Plan mode</b><span>Signed in as ${esc(PM.login)}. Click <b>✎</b> next to a person to plan them.</span>
+    ${PM.savedAt ? `<span>Saved ${esc(PM.savedAt)}: the chart updates when the refresh finishes (about 5 minutes).</span>` : ''}
+    <span class="grow"></span>
+    <span>${n ? `${n} unsaved change${n > 1 ? 's' : ''}` : 'No unsaved changes'}</span>
+    <button class="primary" id="pmSave" ${n && !PM.busy ? '' : 'disabled'}>${PM.busy ? 'Saving…' : 'Save'}</button>
+    <button id="pmDiscard" ${n && !PM.busy ? '' : 'disabled'}>Discard</button>
+    <button id="pmExit">Exit Plan mode</button>
+    <button class="lnk" id="pmOut" title="Signs this browser out of People, Game Pipeline and the Release Timelines">Sign out</button>`;
+  document.getElementById('pmSave').onclick = pmSave;
+  document.getElementById('pmDiscard').onclick = async () => {
+    if (!confirm(`Discard ${n} unsaved change(s)?`)) return;
+    const { plan } = await loadRemotePlan(); PM.work = plan; PM.ops = []; pmBar(); if (PM.pid) pmDrawer(PM.pid);
+  };
+  document.getElementById('pmExit').onclick = pmExit;
+  document.getElementById('pmOut').onclick = () => { if (PM.ops.length && !confirm('Sign out and lose unsaved changes?')) return; PM.ops = []; setToken('', ''); pmExit(); pmToast('Signed out'); };
+}
+// Save = replay this session's changes on top of the latest file, so two
+// planners editing different people never overwrite each other.
+async function pmSave(){
+  if (!PM.ops.length || PM.busy) return;
+  PM.busy = true; pmBar();
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { sha, plan } = await loadRemotePlan();
+      PM.ops.forEach(op => applyOp(plan, op));
+      plan.version = plan.version || 1; plan.updated_by = PM.login; plan.updated_at = nowStamp();
+      const who = [...new Set(PM.ops.map(o => (PBYID[o.pid] || {}).n || o.pid))];
+      const body = { message: `plan(people): ${who.slice(0, 4).join(', ')}${who.length > 4 ? ` +${who.length - 4}` : ''} by ${PM.login}`,
+                     content: b64e(JSON.stringify(plan, null, 2) + '\n'), branch: 'main' };
+      if (sha) body.sha = sha;
+      try {
+        await gh(`${GH_API}/contents/${PMETA.path}`, { method: 'PUT', body: JSON.stringify(body) });
+        PM.ops.forEach(o => PM.saved.add(o.pid));
+        PM.ops = []; PM.work = plan; PM.savedAt = nowStamp().slice(11);
+        PM.busy = false; pmBar(); rerender(); if (PM.pid) pmDrawer(PM.pid);
+        pmToast('✓ Saved. The chart updates when the refresh finishes (about 5 minutes).', 6000);
+        return;
+      } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }   // someone saved first: replay on theirs
+    }
+    throw new Error('Others kept saving at the same moment. Try Save again.');
+  } catch (e) { PM.busy = false; pmBar(); pmToast('✗ Not saved: ' + e.message, 7000); }
+}
+
+// Game picker: every project on the page, labelled with its line and key.
+const PM_GAMES = {};
+(function(){
+  const opts = Object.entries(D.items).filter(([i, it]) => it.k !== 'internal')
+    .map(([i, it]) => { const lab = `${it.n} · ${line(it.l).label}${it.key ? ' · ' + it.key : ''}`; PM_GAMES[lab] = i; return lab; })
+    .sort((a, b) => a.localeCompare(b));
+  document.getElementById('pmGames').innerHTML = opts.map(o => `<option value="${esc(o)}">`).join('');
+})();
+function pmGame(v){ v = (v || '').trim(); if (!v) return null; return PM_GAMES[v] ? { item: PM_GAMES[v], label: itemOf(PM_GAMES[v]).n } : { item: '', label: v }; }
+function pmName(x){ return x.item && D.items[x.item] ? itemOf(x.item).n : (x.label || x.item || '?'); }
+function nextMonday(){ const d = dt(D.today); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; }
+function pmDrawer(pid){
+  PM.pid = pid;
+  const p = PBYID[pid], e = ((PM.work || {}).people || {})[pid] || {}, nm = esc(p ? p.n : pid);
+  const li = (k, x, body, extra = '') => `<li><div class="t">${body}<small>${esc([x.by, x.at].filter(Boolean).join(' · '))}</small></div>${extra}<button data-pmdel="${k}|${esc(x.id)}" title="Remove">✕</button></li>`;
+  const list = (k, f) => (e[k] || []).length ? `<ul>${e[k].map(f).join('')}</ul>` : `<div class="none">None.</div>`;
+  const pct = v => +v >= 100 ? 'full time' : `${v}%`;
+  const share = (id, opts) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>`;
+  const d = document.getElementById('pmd');
+  d.innerHTML = `<h2>✎ ${nm}<button class="x" id="pmdX" title="Close">✕</button></h2>
+    <div class="who">${esc(p ? discLabel(p.disc) + ' · ' + p.team : '')}${p && p.clears ? ' · plan clears ' + fmt(p.clears) : ''}</div>
+
+    <section><h3>Allocations</h3><div class="hint">Put ${nm} on a game for a date range. That share of each working day goes to the game: its Jira tickets first, then PMO-planned hours. The rest of the day runs their Jira queue.</div>
+      ${list('alloc', x => li('alloc', x, `<b>${esc(pmName(x))}</b> · ${fmtS(x.from)} – ${fmtS(x.to)} · ${pct(x.pct)}`))}
+      <div class="row2"><input class="game" id="paG" list="pmGames" placeholder="Game or project (pick, or type a new name)"></div>
+      <div class="row2"><input type="date" id="paF" value="${nextMonday()}"> to <input type="date" id="paT">
+        ${share('paP', [[100, 'Full time'], [75, '75%'], [50, '50%'], [25, '25%']])}<button class="primary" id="paAdd">Add</button></div>
+      <div class="msg" id="paMsg"></div></section>
+
+    <section><h3>Next up</h3><div class="hint">Games ${nm} picks up after their Jira work, in this order. Hours here are the total for that game; any Jira hours they already have on it count towards it.</div>
+      ${list('next', x => li('next', x, `<b>${esc(pmName(x))}</b>${x.h ? ' · ' + x.h + 'h' : ''}`,
+        `<button data-pmmove="${esc(x.id)}|-1" title="Earlier">↑</button><button data-pmmove="${esc(x.id)}|1" title="Later">↓</button>`))}
+      <div class="row2"><input class="game" id="pnG" list="pmGames" placeholder="Game or project"><input type="number" id="pnH" value="35" min="1" step="1" style="width:70px"> h
+        <button class="primary" id="pnAdd">Add</button></div>
+      <div class="msg" id="pnMsg"></div></section>
+
+    <section><h3>Time off / part-time</h3><div class="hint">Leave, training, or a share of the day on other work. Planned hours move later.</div>
+      ${list('off', x => li('off', x, `<b>${+x.pct >= 100 ? 'Off' : x.pct + '% unavailable'}</b> · ${fmtS(x.from)} – ${fmtS(x.to)}${x.why ? ' · ' + esc(x.why) : ''}`))}
+      <div class="row2"><input type="date" id="poF"> to <input type="date" id="poT">
+        ${share('poP', [[100, 'Off all day'], [50, '50% unavailable'], [25, '25% unavailable']])}</div>
+      <div class="row2"><input id="poW" placeholder="Reason (optional)" style="flex:1"><button class="primary" id="poAdd">Add</button></div>
+      <div class="msg" id="poMsg"></div></section>
+
+    <section><h3>Parked games</h3><div class="hint">Keep a game off ${nm}'s plan until a date (for example "not before January"). Jira is not changed.</div>
+      ${list('park', x => li('park', x, `<b>${esc(pmName(x))}</b> · not before ${fmtS(x.until)}${x.why ? ' · ' + esc(x.why) : ''}`))}
+      <div class="row2"><input class="game" id="pkG" list="pmGames" placeholder="Game or project"> until <input type="date" id="pkU"></div>
+      <div class="row2"><input id="pkW" placeholder="Reason (optional)" style="flex:1"><button class="primary" id="pkAdd">Add</button></div>
+      <div class="msg" id="pkMsg"></div></section>
+
+    <section><h3>Notes</h3><div class="hint">Shown as 📝 next to ${nm}'s name for everyone.</div>
+      ${list('notes', x => li('notes', x, esc(x.t).replace(/\n/g, '<br>')))}
+      <textarea id="ptT" placeholder="For example: waiting on the Inferno GDD; starts Candy Cascade once it lands."></textarea>
+      <div class="row2"><button class="primary" id="ptAdd">Add note</button></div>
+      <div class="msg" id="ptMsg"></div></section>`;
+  d.classList.add('open');
+  const v = id => document.getElementById(id).value.trim(), msg = (id, t) => { document.getElementById(id).textContent = t; return false; };
+  const stamp = () => ({ id: pmId(), by: PM.login, at: nowStamp() });
+  document.getElementById('pmdX').onclick = () => { d.classList.remove('open'); PM.pid = null; };
+  document.getElementById('paAdd').onclick = () => {
+    const g = pmGame(v('paG')), f = v('paF'), t = v('paT');
+    if (!g) return msg('paMsg', 'Pick or type a game.');
+    if (!f || !t || t < f) return msg('paMsg', 'Set a start and an end date (end on or after start).');
+    doOp({ t: 'add', pid, k: 'alloc', e: { ...stamp(), ...g, from: f, to: t, pct: +v('paP') } });
+  };
+  document.getElementById('pnAdd').onclick = () => {
+    const g = pmGame(v('pnG')), h = +v('pnH');
+    if (!g) return msg('pnMsg', 'Pick or type a game.');
+    if (!(h > 0)) return msg('pnMsg', 'Enter the hours for this game.');
+    doOp({ t: 'add', pid, k: 'next', e: { ...stamp(), ...g, h } });
+  };
+  document.getElementById('poAdd').onclick = () => {
+    const f = v('poF'), t = v('poT');
+    if (!f || !t || t < f) return msg('poMsg', 'Set a start and an end date (end on or after start).');
+    doOp({ t: 'add', pid, k: 'off', e: { ...stamp(), from: f, to: t, pct: +v('poP'), why: v('poW') } });
+  };
+  document.getElementById('pkAdd').onclick = () => {
+    const g = pmGame(v('pkG')), u = v('pkU');
+    if (!g) return msg('pkMsg', 'Pick or type a game.');
+    if (!u) return msg('pkMsg', 'Set the date it can start.');
+    doOp({ t: 'add', pid, k: 'park', e: { ...stamp(), ...g, until: u, why: v('pkW') } });
+  };
+  document.getElementById('ptAdd').onclick = () => {
+    const t = v('ptT');
+    if (!t) return msg('ptMsg', 'Write the note first.');
+    doOp({ t: 'add', pid, k: 'notes', e: { ...stamp(), t } });
+  };
+  d.querySelectorAll('[data-pmdel]').forEach(b => b.onclick = () => { const [k, id] = b.dataset.pmdel.split('|'); doOp({ t: 'del', pid, k, id }); });
+  d.querySelectorAll('[data-pmmove]').forEach(b => b.onclick = () => { const [id, dir] = b.dataset.pmmove.split('|'); doOp({ t: 'move', pid, k: 'next', id, dir: +dir }); });
+}
+document.getElementById('planBtn').onclick = () => PM.on ? pmExit() : pmEnter();
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pm]');
+  if (b && PM.on) { e.stopPropagation(); pmDrawer(b.dataset.pm); }
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('pmmOv').classList.contains('open')) pmModalClose();
+  else if (document.getElementById('pmd').classList.contains('open')) { document.getElementById('pmd').classList.remove('open'); PM.pid = null; }
+});
+window.addEventListener('beforeunload', e => { if (PM.ops.length) { e.preventDefault(); e.returnValue = ''; } });
 
 // Shareable state in the URL hash: #view=project&team=V2&q=steampunk&expand=1
 const H = new URLSearchParams(location.hash.slice(1));

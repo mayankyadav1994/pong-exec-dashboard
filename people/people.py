@@ -63,6 +63,9 @@ if sys.platform == "win32":
         pass
 
 HERE = Path(__file__).resolve().parent     # people/ — template + page
+PLAN_FILE = HERE / "people-plan.json"      # PMO plan, written by the page's Plan mode
+GH_REPO = "mayankyadav1994/pong-exec-dashboard"
+KIND_RANK = {"s": 0, "f": 1, "n": 2, "p": 3}  # a week cell shows its strongest kind
 ROOT = HERE.parent                         # repo root — config/, shared/, other dashboards
 load_dotenv(ROOT / ".env")
 load_dotenv(ROOT / "game-pipeline" / ".env")
@@ -351,6 +354,18 @@ def counts_own_remaining(f: dict) -> bool:
     has_cls = any(GP.classify_child(((s.get("fields") or {}).get("issuetype") or {}).get("name") or "")
                   not in ("exclude", "unmapped") for s in subs)
     return (not has_cls) or (f.get("timespent") or 0) > 0
+
+
+def load_pmo_plan() -> dict:
+    """people/people-plan.json, written by the page's Plan mode. A broken file
+    is reported and ignored so the page still builds."""
+    if not PLAN_FILE.exists():
+        return {}
+    try:
+        return json.loads(PLAN_FILE.read_text(encoding="utf-8")) or {}
+    except ValueError as e:
+        print(f"  WARNING: {PLAN_FILE.name} is not valid JSON ({e}); PMO plan ignored")
+        return {}
 
 
 def active_sprints(issues: list) -> dict:
@@ -670,32 +685,120 @@ def build(today: date) -> dict:
     beyond, clears, overflow = Counter(), {}, Counter()
     first_day = today if is_workday(today) else next_workday(today)
     horizon = today + timedelta(days=365 * QUEUE_YEARS)
-    for acct, us in units.items():
+
+    # PMO plan (people-plan.json, edited in the page's Plan mode):
+    #   alloc  person on a game for a date range at a share of their day; works
+    #          that game's own tickets first, the rest is PMO-planned hours
+    #   next   games to pick up after their Jira work (hours beyond what Jira has)
+    #   off    leave or part-time: takes a share of the day away
+    #   park   a game not before a date for this person (Jira untouched)
+    pmo_meta = load_pmo_plan()
+    pmo_people = pmo_meta.get("people") or {}
+
+    def pmo_item(e) -> str | None:
+        iid, label = (e.get("item") or "").strip(), (e.get("label") or "").strip()
+        if iid in items:
+            return iid
+        if not iid and not label:
+            return None
+        if not iid:
+            iid = "pmo:" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+        if iid not in items:
+            jira = re.match(r"^([A-Z][A-Z0-9]+)-\d+$", iid)
+            items[iid] = {"n": label or iid, "l": LINE_OF_PROJECT.get(jira.group(1), "other") if jira else "other",
+                          "k": "pmo", **({"key": iid} if jira else {})}
+        return iid
+
+    offs, allocs, pm_h = defaultdict(list), defaultdict(list), Counter()
+    for acct, e in pmo_people.items():
+        for o in e.get("off") or []:
+            f, t = pd(o.get("from")), pd(o.get("to"))
+            if f and t and t >= f:
+                offs[acct].append((f, t, max(0.0, min(float(o.get("pct") or 100), 100.0)) / 100))
+        for a in e.get("alloc") or []:
+            f, t, iid = pd(a.get("from")), pd(a.get("to")), pmo_item(a)
+            if f and t and iid and t >= max(f, today):
+                allocs[acct].append((f, t, max(0.0, min(float(a.get("pct") or 100), 100.0)) / 100, iid))
+        for k in e.get("park") or []:
+            until, iid = pd(k.get("until")), pmo_item(k)
+            if until and iid:
+                for u in units.get(acct, []):
+                    if u["iid"] == iid:
+                        u["nb"] = max(u["nb"], until)
+        for n, x in enumerate(e.get("next") or []):
+            iid, h = pmo_item(x), float(x.get("h") or 0)
+            have = sum(u["h"] for u in units.get(acct, []) if u["iid"] == iid)
+            if iid and h - have > 0.05:
+                units[acct].append({"iid": iid, "h": h - have, "k": "n", "nb": today, "o": (3, n)})
+
+    def off_frac(acct, d) -> float:
+        return min(1.0, sum(fr for f, t, fr in offs.get(acct, ()) if f <= d <= t))
+
+    def put(acct, wi, d, iid, use, k):
+        if wi is not None and d <= win_end:
+            cell = plan[acct][wi].setdefault(iid, [0.0, k])
+            cell[0] += use
+            if KIND_RANK.get(k, 0) > KIND_RANK.get(cell[1], 0):
+                cell[1] = k
+        else:
+            beyond[acct] += use
+        if k in ("p", "n"):
+            pm_h[k] += use
+        clears[acct] = d
+
+    for acct in set(units) | set(allocs):
+        us = units.get(acct, [])
         us.sort(key=lambda u: u["o"])
         left = [u["h"] for u in us]
+        al = allocs.get(acct, [])
+        last_al = max((a[1] for a in al), default=None)
         todo, d = sum(left), first_day
-        while todo > 1e-6 and d <= horizon:
-            cap, wi = HOURS_PER_DAY, widx.get(monday(d))
+        while (todo > 1e-6 or (last_al and d <= last_al)) and d <= horizon:
+            wi = widx.get(monday(d))
+            day = HOURS_PER_DAY * (1 - off_frac(acct, d))
+            cap = day
+            for f, t, frac, iid in al:                     # PMO allocations take their share first
+                if not f <= d <= t or cap <= 1e-6:
+                    continue
+                give = min(cap, day * frac)
+                cap -= give
+                for n, u in enumerate(us):                 # ... working that game's own tickets
+                    if give <= 1e-6:
+                        break
+                    if u["iid"] != iid or left[n] <= 1e-6:
+                        continue
+                    use = min(left[n], give)
+                    left[n] -= use
+                    todo -= use
+                    give -= use
+                    put(acct, wi, d, iid, use, "p")
+                if give > 1e-6:
+                    put(acct, wi, d, iid, give, "p")       # PMO-planned hours beyond the tickets
             for n, u in enumerate(us):
+                if cap <= 1e-6:
+                    break
                 if left[n] <= 1e-6 or u["nb"] > d:
                     continue
                 use = min(left[n], cap)
                 left[n] -= use
                 todo -= use
                 cap -= use
-                if wi is not None and d <= win_end:
-                    cell = plan[acct][wi].setdefault(u["iid"], [0.0, u["k"]])
-                    cell[0] += use
-                    if u["k"] == "f":
-                        cell[1] = "f"
-                else:
-                    beyond[acct] += use
-                clears[acct] = d
-                if cap <= 1e-6:
-                    break
+                put(acct, wi, d, u["iid"], use, u["k"])
             d = next_workday(d)
         if todo > 1e-6:
             overflow[acct] += todo                         # past the horizon: flagged
+
+    def pmo_view(e):
+        """This person's PMO plan for the page, items resolved to ids."""
+        out = {}
+        for k in ("alloc", "next", "off", "park", "notes"):
+            xs = [dict(x) for x in (e or {}).get(k) or []]
+            for x in xs:
+                if k in ("alloc", "next", "park"):
+                    x["item"] = pmo_item(x) or x.get("item")
+            if xs:
+                out[k] = xs
+        return out or None
 
     # 6. People --------------------------------------------------------------------
     accts = set(actual) | set(plan) | set(tray)
@@ -722,12 +825,15 @@ def build(today: date) -> dict:
             "clears": clears[acct].isoformat() if acct in clears else None,
             "beyond": r1(beyond[acct] + overflow[acct]),
             "unest": unest[acct],
+            "pm": pmo_view(pmo_people.get(acct)),
         })
     team_rank = {t: i for i, t in enumerate(TEAM_ORDER)}
     disc_rank = {d: i for i, d in enumerate(SL.DISCIPLINE_ORDER)}
     people.sort(key=lambda p: (team_rank.get(p["team"], 99), disc_rank.get(p["disc"], 99), p["n"].lower()))
 
     used = {r[1] for p in people for r in p["a"] + p["p"]} | {t[0] for p in people for t in p["tray"]}
+    used |= {x["item"] for p in people for k in ("alloc", "next", "park") for x in (p["pm"] or {}).get(k, [])
+             if x.get("item") in items}
     for iid, h in unstaffed.items():
         if iid in items:
             items[iid]["unstaffed"] = r1(h)
@@ -758,6 +864,8 @@ def build(today: date) -> dict:
                       "h": r1(sum(c.values())),
                       "people": [[n, r1(h)] for n, h in c.most_common() if h >= 0.05]}
                      for k, c in parked_h.items()), key=lambda x: -x["h"])
+    print(f"  PMO plan: {len(pmo_people)} people · {r1(pm_h['p'])}h allocated · {r1(pm_h['n'])}h next up"
+          f" · {sum(len(v) for v in offs.values())} time-off entries")
     print(f"  Left off the plan (meeting tickets): {r1(sum(meeting_h.values()))}h · "
           + ", ".join(f"{n} {r1(h)}h" for n, h in meeting_h.most_common(6)))
     print(f"  Left off the plan (Closed / Canceled / On Hold epics): {r1(sum(x['h'] for x in parked))}h on {len(parked)} epics")
@@ -786,6 +894,8 @@ def build(today: date) -> dict:
         "nav": nav, "browse": f"{SITE}/browse/", "site": SITE,
         "lines": LINES, "teams": TEAM_ORDER, "disciplines": SL.DISCIPLINE_ORDER,
         "sprint_load_at": sl_gen,
+        "plan_meta": {"repo": GH_REPO, "path": "people/people-plan.json",
+                      "updated_by": pmo_meta.get("updated_by"), "updated_at": pmo_meta.get("updated_at")},
         "items": out_items, "people": people,
         "stats": {"logged_h": r1(tot_a), "epic_share": round(epic_a / max(tot_a, 1), 3),
                   "planned": {k: r1(v) for k, v in planned_by.items()},

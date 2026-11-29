@@ -8,11 +8,13 @@ on:
     - cron: "15 7 * * *"
   workflow_dispatch:
   push:
-    # Rebuild straight away when the builder, template or nav config change.
+    # Rebuild straight away when the builder, template, nav config or the PMO
+    # plan (saved from the page's Plan mode) change.
     branches: [main]
     paths:
       - "people/people.py"
       - "people/people.template.html"
+      - "people/people-plan.json"
       - "shared/plan_rules.py"
       - "config/roadmap.json"
 
