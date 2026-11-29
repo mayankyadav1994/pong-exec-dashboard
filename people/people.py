@@ -76,7 +76,7 @@ if not os.environ.get("TEMPO_API_TOKEN"):
 
 sys.path.insert(0, str(ROOT / "shared"))   # shared/jira_client.py, shared/plan_rules.py
 from jira_client import jira_get, jira_jql  # noqa: E402  (needs env loaded)
-from plan_rules import (HOURS_PER_DAY, assumed_sprint_dates, load_holidays,  # noqa: E402
+from plan_rules import (HOURS_PER_DAY, assumed_sprint_dates, is_meeting, load_holidays,  # noqa: E402
                          parked_reason, pipeline_parked, pipeline_status, sprint_number)
 
 
@@ -607,6 +607,7 @@ def build(today: date) -> dict:
     unstaffed = Counter()
     planned_by = Counter()
     parked_h = defaultdict(Counter)                        # epic -> person name -> remaining h left out
+    meeting_h = Counter()                                  # person name -> meeting-ticket remaining h left out
 
     units = defaultdict(list)                              # acct -> [{iid, h, k, nb, o}]
     act_sprints = active_sprints(open_iss)                 # undated next sprints follow these
@@ -632,6 +633,9 @@ def build(today: date) -> dict:
         if parked_why(rk):                                 # Canceled / On Hold epic: off the plan
             if rem_h > 0 and counts_own_remaining(f):
                 parked_h[rk][a.get("displayName") or "Unassigned"] += rem_h
+            continue
+        if is_meeting(f.get("summary")):                   # meetings: overhead, not allocation
+            meeting_h[a.get("displayName") or "Unassigned"] += rem_h
             continue
         lane = lane_of(f["issuetype"]["name"], f.get("summary") or "")
         fcast = fc.get(rk)
@@ -754,6 +758,8 @@ def build(today: date) -> dict:
                       "h": r1(sum(c.values())),
                       "people": [[n, r1(h)] for n, h in c.most_common() if h >= 0.05]}
                      for k, c in parked_h.items()), key=lambda x: -x["h"])
+    print(f"  Left off the plan (meeting tickets): {r1(sum(meeting_h.values()))}h · "
+          + ", ".join(f"{n} {r1(h)}h" for n, h in meeting_h.most_common(6)))
     print(f"  Left off the plan (Closed / Canceled / On Hold epics): {r1(sum(x['h'] for x in parked))}h on {len(parked)} epics")
     for x in parked[:15]:
         print(f"    {x['key']:<10} {x['h']:>7}h  {x['why']:<36} {x['n']}")

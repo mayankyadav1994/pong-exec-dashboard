@@ -347,7 +347,7 @@ function renderChrome(){
      <b>Plan</b> = open Jira work with a remaining estimate, queued per person at ${hrs(D.hours_per_day || 7)}h per working day, one ticket after another:
      active-sprint tickets first (Jira rank), then next-sprint tickets (not before that sprint starts; a next sprint Jira hasn't dated yet starts the day after the current one ends, two weeks a sprint), then game work on a Game Pipeline board,
      by the game's next release or Roadmap date (else the pipeline's own finish date). The grey marker is the Game Pipeline's velocity finish, for comparison.
-     Anything else is in the person's <i>unscheduled</i> tray, not on the chart.
+     Anything else is in the person's <i>unscheduled</i> tray, not on the chart. Meeting tickets ("Meetings", "QA Meeting and Discussion") are overhead, not allocated work, so their remaining hours are left off the plan; time logged on them still shows.
      Planned hours land on working days only: weekends and public holidays${D.holidays_until ? ` (list runs to ${fmt(D.holidays_until)})` : ''} are skipped, and a week's shading is measured against ${hrs(D.hours_per_day || 7)}h per working day.
      Work under an epic that is Closed, Canceled or On Hold in Jira, or On Hold or Cancelled on the Game Pipeline board, is left off the plan${parkedTxt(st.parked)}.
      Teams and disciplines from Sprint Load.

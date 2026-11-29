@@ -17,6 +17,9 @@ definition instead of its own copy.
                 all three, the one list PMO edits in the timelines' config panel).
   Hours a day   7h of planned work per person per working day (70h over a
                 standard 10-day sprint), as Sprint Load measures capacity.
+  Meetings      A ticket titled as a meeting ("Meetings", "QA Meeting and
+                Discussion") is overhead, not allocated work: its remaining
+                hours stay off people's plans. Time logged on it still counts.
   Next sprint   A future sprint Jira hasn't dated yet ("IG Sprint 21") follows
                 the active sprint of the same name ("IG Sprint 20"): it starts
                 the day after that one ends and runs two weeks, as Sprint Load
@@ -38,6 +41,7 @@ HOURS_PER_DAY = 7.0
 SPRINT_DAYS = 14                         # calendar days in a sprint (two weeks)
 PIPELINE_FEEDS = ("ig", "igf", "v2")     # Game Pipeline boards: IG games, IG features, V2
 SPRINT_NO_RE = re.compile(r"^(.*?)\s*(\d+)\s*$")
+MEETING_RE = re.compile(r"\bmeetings?\b", re.I)
 
 # Jira spells it "Canceled" (IG epics); the Game Pipeline board says "Cancelled".
 PARKED_RE = re.compile(r"^\s*(cancell?ed|on\s*hold)\s*$", re.I)
@@ -103,6 +107,11 @@ def parked_reason(epic_key: str | None, jira_status: str | None, pipe: dict[str,
     if epic_key and epic_key in pipe:
         return f"{pipe[epic_key]} on the Game Pipeline board"
     return None
+
+
+def is_meeting(summary: str | None) -> bool:
+    """True for a meeting ticket: overhead, not planned allocation."""
+    return bool(summary and MEETING_RE.search(summary))
 
 
 def sprint_number(name: str | None) -> tuple[str, int] | None:
