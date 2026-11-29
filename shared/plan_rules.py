@@ -17,20 +17,27 @@ definition instead of its own copy.
                 all three, the one list PMO edits in the timelines' config panel).
   Hours a day   7h of planned work per person per working day (70h over a
                 standard 10-day sprint), as Sprint Load measures capacity.
+  Next sprint   A future sprint Jira hasn't dated yet ("IG Sprint 21") follows
+                the active sprint of the same name ("IG Sprint 20"): it starts
+                the day after that one ends and runs two weeks, as Sprint Load
+                assumes. Sprints with no number ("Refined Backlog") are parking
+                lots, not sprints, and get no dates.
 """
 
 from __future__ import annotations
 
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = ROOT / "config"
 HOLIDAY_CONFIGS = ("igaming.json", "v2.json", "css.json")
 HOURS_PER_DAY = 7.0
+SPRINT_DAYS = 14                         # calendar days in a sprint (two weeks)
 PIPELINE_FEEDS = ("ig", "igf", "v2")     # Game Pipeline boards: IG games, IG features, V2
+SPRINT_NO_RE = re.compile(r"^(.*?)\s*(\d+)\s*$")
 
 # Jira spells it "Canceled" (IG epics); the Game Pipeline board says "Cancelled".
 PARKED_RE = re.compile(r"^\s*(cancell?ed|on\s*hold)\s*$", re.I)
@@ -96,6 +103,28 @@ def parked_reason(epic_key: str | None, jira_status: str | None, pipe: dict[str,
     if epic_key and epic_key in pipe:
         return f"{pipe[epic_key]} on the Game Pipeline board"
     return None
+
+
+def sprint_number(name: str | None) -> tuple[str, int] | None:
+    """("ig sprint", 21) for "IG Sprint 21"; None for a sprint with no number."""
+    m = SPRINT_NO_RE.match(name or "")
+    return (m.group(1).strip().lower(), int(m.group(2))) if m and m.group(1).strip() else None
+
+
+def assumed_sprint_dates(name: str | None, active: dict[str, tuple[int, date]]) -> tuple[date, date] | None:
+    """(start, end) for a future sprint Jira hasn't dated: the Nth sprint after
+    the active one of the same name starts N-1 sprints after the day that one
+    ends. `active` maps sprint_number() stem -> (number, end date) of the active
+    sprint. None when there's no active sprint of that name to follow."""
+    sn = sprint_number(name)
+    if not sn or sn[0] not in active:
+        return None
+    num, end = active[sn[0]]
+    k = sn[1] - num
+    if k < 1:
+        return None
+    start = end + timedelta(days=1 + SPRINT_DAYS * (k - 1))
+    return start, start + timedelta(days=SPRINT_DAYS - 1)
 
 
 def load_holidays(config_dir: Path = CONFIG_DIR) -> set[date]:

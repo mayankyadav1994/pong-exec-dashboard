@@ -14,7 +14,9 @@ Builds people.html: where everyone works, week by week, on the roadmap's items.
           works through their own list at 7h per working day (public holidays
           skipped), one ticket after another, in this order:
             1. tickets in the active sprint, in Jira rank order;
-            2. tickets in a future dated sprint (never before that sprint starts);
+            2. tickets in a future sprint (never before that sprint starts; a
+               next sprint Jira hasn't dated yet, e.g. "IG Sprint 21", starts
+               the day after the active "IG Sprint 20" ends, two weeks a sprint);
             3. game work on a Game Pipeline board, by the game's next Roadmap
                date (dated fix version / release / epic due), else the
                pipeline's own velocity finish date.
@@ -74,8 +76,8 @@ if not os.environ.get("TEMPO_API_TOKEN"):
 
 sys.path.insert(0, str(ROOT / "shared"))   # shared/jira_client.py, shared/plan_rules.py
 from jira_client import jira_get, jira_jql  # noqa: E402  (needs env loaded)
-from plan_rules import (HOURS_PER_DAY, load_holidays, parked_reason,  # noqa: E402
-                         pipeline_parked, pipeline_status)
+from plan_rules import (HOURS_PER_DAY, assumed_sprint_dates, load_holidays,  # noqa: E402
+                         parked_reason, pipeline_parked, pipeline_status, sprint_number)
 
 
 def _load_module(name: str, path: Path):
@@ -351,9 +353,24 @@ def counts_own_remaining(f: dict) -> bool:
     return (not has_cls) or (f.get("timespent") or 0) > 0
 
 
-def sprint_window(f: dict, today: date):
+def active_sprints(issues: list) -> dict:
+    """sprint_number() stem -> (number, end date) of each active sprint on the
+    tickets, so an undated next sprint can follow it ("IG Sprint 20" -> 21)."""
+    out: dict = {}
+    for it in issues:
+        for fld in SPRINT_FIELDS:
+            for s in it["fields"].get(fld) or []:
+                if isinstance(s, dict) and s.get("state") == "active" and (ed := pd(s.get("endDate"))):
+                    if sn := sprint_number(s.get("name")):
+                        out[sn[0]] = (sn[1], ed)
+    return out
+
+
+def sprint_window(f: dict, today: date, active: dict):
     """(start, end, label, state) of the ticket's active sprint, else its next
-    dated future sprint. Dateless parking sprints ("Refined Backlog") don't count."""
+    future sprint. A future sprint Jira hasn't dated yet takes its dates from the
+    active sprint of the same name (shared/plan_rules.py); dateless parking
+    sprints ("Refined Backlog") don't count."""
     act = fut = None
     for fld in SPRINT_FIELDS:
         for s in f.get(fld) or []:
@@ -362,8 +379,11 @@ def sprint_window(f: dict, today: date):
             sd, ed = pd(s.get("startDate")), pd(s.get("endDate"))
             if s.get("state") == "active" and ed:
                 act = (next_workday(today) if ed > today else today, ed, s.get("name"), "active")
-            elif s.get("state") == "future" and sd and ed and (fut is None or sd < fut[0]):
-                fut = (max(sd, next_workday(today)), ed, s.get("name"), "future")
+            elif s.get("state") == "future":
+                if not (sd and ed):
+                    sd, ed = assumed_sprint_dates(s.get("name"), active) or (None, None)
+                if sd and ed and (fut is None or max(sd, next_workday(today)) < fut[0]):
+                    fut = (max(sd, next_workday(today)), ed, s.get("name"), "future")
     return act or fut
 
 
@@ -589,6 +609,7 @@ def build(today: date) -> dict:
     parked_h = defaultdict(Counter)                        # epic -> person name -> remaining h left out
 
     units = defaultdict(list)                              # acct -> [{iid, h, k, nb, o}]
+    act_sprints = active_sprints(open_iss)                 # undated next sprints follow these
 
     def target(rk, f) -> date:
         """When game work is wanted: the earliest dated, unreleased fix version on
@@ -617,7 +638,7 @@ def build(today: date) -> dict:
         on_pipeline = bool(fcast and not fcast["hidden"] and lane in fcast["lanes"])
         if on_pipeline and not counts_own_remaining(f):
             continue                                       # the sub-tasks carry this work
-        sw = sprint_window(f, today)
+        sw = sprint_window(f, today, act_sprints)
         if not acct:
             if rem_h > 0 and (on_pipeline or sw):
                 unstaffed[iid] += rem_h
