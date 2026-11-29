@@ -362,8 +362,10 @@ function renderTools(){
     const n = t === 'All' ? visiblePeople(true).length : visiblePeople(true).filter(p => p.team === t).length;
     return `<button data-team="${esc(t)}" class="${S.team === t ? 'on' : ''}">${esc(t)}<small>${n}</small></button>`;
   }).join('');
-  const discs = ['All', ...D.disciplines.filter(d => PEOPLE.some(p => p.disc === d))];
-  document.getElementById('discSel').innerHTML = discs.map(d => `<option value="${esc(d)}" ${S.disc === d ? 'selected' : ''}>${d === 'All' ? 'All disciplines' : esc(d)}</option>`).join('');
+  const dOrd = d => { const i = DISC_ORDER.indexOf(d); return i < 0 ? 99 : i; };
+  const discs = ['All', ...D.disciplines.filter(d => PEOPLE.some(p => p.disc === d)).sort((a, b) => dOrd(a) - dOrd(b))];
+  const dLabel = d => d === 'All' ? 'All disciplines' : discLabel(d);
+  document.getElementById('discSel').innerHTML = discs.map(d => `<option value="${esc(d)}" ${S.disc === d ? 'selected' : ''}>${esc(dLabel(d))}</option>`).join('');
   const nIn = PEOPLE.filter(p => !p.active).length;
   document.getElementById('inactiveLbl').textContent = `Show inactive (${nIn})`;
 }
@@ -486,7 +488,7 @@ function personRow(p){
     <div class="lbl" style="width:${LW}px">
       <div class="lbl-top"><button class="caret" data-open="${esc(p.id)}">${open ? '▼' : '▶'}</button>
         <span class="nm" data-open="${esc(p.id)}" title="${esc(p.n)} · ${esc(p.src)}">${esc(p.n)}</span>
-        <span class="disc" title="${esc(p.src)}">${esc(p.disc)}</span>${multi}<span class="grow"></span>${tray}</div>
+        <span class="disc" title="${esc(p.src)}">${esc(discLabel(p.disc))}</span>${multi}<span class="grow"></span>${tray}</div>
       <div class="meta">${meta}</div>
     </div>
     <div class="body" style="width:${TW()}px" data-ptip="${esc(p.id)}"><div class="band">${segs}</div>${sparkSVG(p)}</div></div>`;
@@ -560,14 +562,34 @@ function trayRow(p){
         return `<${u ? 'a' : 'span'} class="uchip" ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ''}>${esc(it.n)}<small>${hrs(h)}h</small></${u ? 'a' : 'span'}>`; }).join('')}
     </div></div>`;
 }
+// Person view runs in production order: design, art, math, sound, then the
+// developers by team, QA last. Anyone who fits no group lands in "Other".
+const PERSON_GROUPS = [
+  ['Design', p => p.disc === 'Design'],
+  ['Art', p => p.disc === 'Creative'],
+  ['Math', p => p.disc === 'Math'],
+  ['Sound', p => p.disc === 'Sound'],
+  ['Devs · V2', p => p.disc === 'Dev' && p.team === 'V2'],
+  ['Devs · iGaming', p => p.disc === 'Dev' && p.team === 'iGaming'],
+  ['Devs · Cloud Services', p => p.disc === 'Dev' && p.team === 'Cloud Services'],
+  ['QA · V2', p => p.disc === 'QA' && p.team === 'V2'],
+  ['QA · iGaming', p => p.disc === 'QA' && p.team === 'iGaming'],
+  ['QA · Cloud Services', p => p.disc === 'QA' && p.team === 'Cloud Services'],
+  ['QA · Other', p => p.disc === 'QA'],
+];
+const DISC_ORDER = ['Design', 'Creative', 'Math', 'Sound', 'Dev', 'QA'];
+function discLabel(d){ return d === 'Creative' ? 'Art' : d; }
 function renderPersonView(){
   const ppl = visiblePeople();
   if (!ppl.length) return `<div class="empty" style="width:min(100%, calc(100vw - 80px))">No one matches these filters.</div>`;
   let html = '';
-  D.teams.forEach(t => {
-    const grp = ppl.filter(p => p.team === t);
+  const seen = new Set();
+  const groups = [...PERSON_GROUPS, ['Other', () => true]];
+  groups.forEach(([label, fit]) => {
+    const grp = ppl.filter(p => !seen.has(p.id) && fit(p));
     if (!grp.length) return;
-    html += `<div class="grp"><div class="grp-name" style="min-width:${LW}px">${esc(t)}<small>${grp.length} ${grp.length === 1 ? 'person' : 'people'}</small></div><div class="grp-line"></div></div>`;
+    grp.forEach(p => seen.add(p.id));
+    html += `<div class="grp"><div class="grp-name" style="min-width:${LW}px">${esc(label)}<small>${grp.length} ${grp.length === 1 ? 'person' : 'people'}</small></div><div class="grp-line"></div></div>`;
     html += grp.map(personRow).join('');
   });
   return html;
@@ -621,7 +643,7 @@ function itemRow(i, ppl){
     <div class="body" style="width:${TW()}px" data-itip="${esc(i)}">${pills}${markers(it)}</div></div>`;
   if (open) html += pids.sort((a, b) => PBYID[a].n.localeCompare(PBYID[b].n)).map(pid => {
     const p = PBYID[pid], sx = p.items[i];
-    return subRow(i, x.people[pid], pid, `<span class="inm" title="${esc(p.n)}">${esc(p.n)}</span><span class="disc">${esc(p.disc)}</span><span class="ih">${hrs(sx.a)}h${sx.p >= 0.5 ? ' · ' + hrs(sx.p) + 'h' : ''}</span>`);
+    return subRow(i, x.people[pid], pid, `<span class="inm" title="${esc(p.n)}">${esc(p.n)}</span><span class="disc">${esc(discLabel(p.disc))}</span><span class="ih">${hrs(sx.a)}h${sx.p >= 0.5 ? ' · ' + hrs(sx.p) + 'h' : ''}</span>`);
   }).join('');
   return html;
 }
