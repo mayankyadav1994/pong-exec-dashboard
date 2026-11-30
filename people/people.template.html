@@ -271,7 +271,7 @@ body.plan-on .pm-edit{display:inline-block}
 
 <script>
 const D = /*__PEOPLE_DATA__*/null;
-const LW = 260, DAY = 864e5, WK = 7 * DAY;
+const LW = 320, DAY = 864e5, WK = 7 * DAY;
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const LINE_ORDER = ['ig', 'v2', 'css', 'internal', 'away', 'other'];
@@ -324,7 +324,9 @@ function itemUrl(it){
 function jl(it){ const u = itemUrl(it); return u ? `<a class="jira" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.key || 'Jira')} ↗</a>` : ''; }
 
 /* ── derived data ── */
-const KR = { a: 0, s: 1, f: 2, n: 3, p: 4 };   // a week shows its strongest kind
+const KR = { a: 0, s: 1, f: 2, c: 3, n: 4, p: 5 };   // a week shows its strongest kind
+// kinds: a logged · c current sprint (solid) · s future sprint (hatched) · f game work queued (dashed)
+//        n next up (dotted) · p PMO allocation (dark outline)
 const PEOPLE = D.people.map(p => {
   const A = {}, P = {}, items = {};
   p.a.forEach(([w, i, h]) => {
@@ -371,7 +373,7 @@ function renderChrome(){
   const genTxt = gen.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   document.getElementById('printSub').textContent = `· Tempo + Jira · ${genTxt}`;
   document.getElementById('goToday').textContent = `▼ Today ${fmt(D.today)}`;
-  const sw = (c, kind) => kind === 'a' ? `background:${cv(c)}`
+  const sw = (c, kind) => kind === 'a' || kind === 'c' ? `background:${cv(c)}`
     : kind === 's' ? `background:repeating-linear-gradient(135deg,${cv(c)} 0 3px,${cv(c,'bg')} 3px 6px)`
     : `background:${cv(c,'bg')};border:1.5px dashed ${cv(c)}`;
   const mkd = `<span class="mk" style="position:static;transform:rotate(45deg);border-color:var(--blue);display:inline-block;margin:0 3px"></span>`;
@@ -379,9 +381,10 @@ function renderChrome(){
   document.getElementById('legend').innerHTML =
     `<div class="lg-sec"><div class="lg-h">Bars</div>
        <div class="leg"><span class="sw" style="background:var(--done)"></span>Done <small>hours logged in Tempo</small></div>
-       <div class="leg"><span class="sw" style="${sw('grey','s')}"></span>Sprint <small>active or next sprint</small></div>
+       <div class="leg"><span class="sw" style="${sw('grey','c')}"></span>Current sprint <small>spread over the sprint's days left</small></div>
+       <div class="leg"><span class="sw" style="${sw('grey','s')}"></span>Next sprint <small>inside that sprint's dates</small></div>
        <div class="leg"><span class="sw" style="${sw('grey','f')}"></span>Game work, queued <small>after sprint work, by release date</small></div>
-       <div class="leg"><span class="sw" style="background:var(--grey-bg);border:2px solid var(--grey)"></span>PMO allocation <small>planned in Plan mode</small></div>
+       <div class="leg"><span class="sw" style="background:var(--grey-bg);border:2px solid var(--text)"></span>PMO allocation <small>planned in Plan mode</small></div>
        <div class="leg"><span class="sw" style="background:#fff;border:1.5px dotted var(--grey)"></span>Next up <small>after their Jira work</small></div>
        <div class="leg"><span class="sw" style="background:repeating-linear-gradient(45deg,rgba(100,116,139,.25) 0 3px,transparent 3px 6px);border:1px solid var(--grey-bd)"></span>Time off / part-time <small>from Plan mode</small></div>
        <div class="leg"><span style="width:16px;text-align:center">📝</span>PMO note <small>hover to read</small></div>
@@ -405,8 +408,8 @@ function renderChrome(){
   const st = D.stats, pl = st.planned || {};
   document.getElementById('foot').innerHTML =
     `<span><b>Logged</b> = Tempo worklogs (real author), rolled up to each ticket's epic; Pong Internal splits into Internal and Time off.
-     <b>Plan</b> = open Jira work with a remaining estimate, queued per person at ${hrs(D.hours_per_day || 7)}h per working day, one ticket after another:
-     active-sprint tickets first (Jira rank), then next-sprint tickets (not before that sprint starts; a next sprint Jira hasn't dated yet starts the day after the current one ends, two weeks a sprint), then game work on a Game Pipeline board,
+     <b>Plan</b> = open Jira work with a remaining estimate, placed per person on working days: each sprint ticket is spread over its own sprint's working days left (a next sprint Jira hasn't dated yet starts the day after the current one ends, two weeks a sprint), so a sprint holding more than ${hrs(D.hours_per_day || 7)}h a day shows as an overloaded week rather than running past the sprint;
+     whatever time is left each day (${hrs(D.hours_per_day || 7)}h a day) goes to game work on a Game Pipeline board, one ticket after another,
      by the game's next release or Roadmap date (else the pipeline's own finish date). The grey marker is the Game Pipeline's velocity finish, for comparison.
      Anything else is in the person's <i>unscheduled</i> tray, not on the chart. Meeting tickets ("Meetings", "QA Meeting and Discussion") are overhead, not allocated work, so their remaining hours are left off the plan; time logged on them still shows.
      Planned hours land on working days only: weekends and public holidays${D.holidays_until ? ` (list runs to ${fmt(D.holidays_until)})` : ''} are skipped, and a week's shading is measured against ${hrs(D.hours_per_day || 7)}h per working day.
@@ -503,7 +506,8 @@ function bandSegments(p){
   return segs;
 }
 function segStyle(c, k){
-  if (k === 'p') return `background:${cv(c,'bg')};border:2px solid ${cv(c)};color:${cv(c)}`;
+  if (k === 'p') return `background:${cv(c,'bg')};border:2px solid var(--text);color:var(--text)`;
+  if (k === 'c') return `background:${cv(c,'bg')};border:1.5px solid ${cv(c)};color:var(--text)`;
   if (k === 'n') return `background:#fff;border:1.5px dotted ${cv(c)};color:${cv(c)}`;
   if (k === 'a') return `background:${cv(c,'bg')};border-color:${cv(c,'bd')};border-left-color:${cv(c)}`;
   if (k === 's') return `background:repeating-linear-gradient(135deg,${cv(c,'bg')} 0 5px,#fff 5px 9px);border-color:${cv(c,'bd')};border-left-color:${cv(c)}`;
@@ -538,7 +542,8 @@ function nowItem(p){
 function personRow(p){
   const segs = bandSegments(p).map(s => {
     const it = itemOf(s.i), c = line(it.l).color, w = (s.w1 - s.w0 + 1) * S.wk - 2;
-    return `<div class="seg-b" style="left:${s.w0 * S.wk + 1}px;width:${w}px;${segStyle(c, s.k)}">${w > 34 ? esc(it.n) : ''}</div>`;
+    const lab = s.k !== 'a' ? gameTask(p, s.i) : it.n;
+    return `<div class="seg-b" style="left:${s.w0 * S.wk + 1}px;width:${w}px;${segStyle(c, s.k)}">${w > 34 ? esc(lab) : ''}</div>`;
   }).join('');
   const now = nowItem(p);
   const meta = [now ? `<b>${esc(itemOf(now).n)}</b>` : (p.last ? `last logged ${fmtS(p.last)}` : ''),
@@ -588,8 +593,8 @@ function clearsTxt(p){
 function planWeek(x){ const ws = Object.keys(x.w).map(Number).filter(w => w >= CUR && x.w[w][1] > 0); return ws.length ? Math.min(...ws) : 1e9; }
 function itemLabel(i, x, p){
   const it = itemOf(i), c = line(it.l).color;
-  return `<span class="ldot" style="background:${cv(c)}"></span><span class="inm" title="${esc(it.n)}${it.st ? ' · ' + esc(it.st) : ''}">${esc(it.n)}</span>${parkTag(it)}${pmParkTag(p, i)}
-          <span class="ih" title="Logged · planned">${hrs(x.a)}h${x.p >= 0.5 ? ' · ' + hrs(x.p) + 'h' : ''}</span>${jl(it)}`;
+  return `<span class="ldot" style="background:${cv(c)}"></span><span class="inm" title="${esc(it.n)}${it.st ? ' · ' + esc(it.st) : ''}${esc(taskLines(p, i))}">${esc(gameTask(p, i))}</span>${parkTag(it)}${pmParkTag(p, i)}
+          <span class="ih" title="Logged · planned">${x.a >= 0.05 ? hrs(x.a) + 'h' : ''}${x.a >= 0.05 && x.p >= 0.5 ? ' · ' : ''}${x.p >= 0.5 ? hrs(x.p) + 'h' : ''}</span>${jl(it)}`;
 }
 // One project line: weekly pills (solid logged, hatched sprint, dashed forecast) + roadmap markers.
 function subRow(i, weeks, pid, label, cls = 'subrow', upcomingOnly = false){
@@ -602,7 +607,8 @@ function subRow(i, weeks, pid, label, cls = 'subrow', upcomingOnly = false){
     const kind = fut ? (k || 's') : 'a', op = (0.35 + 0.65 * Math.min(1, h / capW(wi))).toFixed(2);
     const st = kind === 'a' ? `background:var(--done);opacity:${op}`
       : kind === 's' ? `background:repeating-linear-gradient(135deg,${cv(c)} 0 3px,${cv(c,'bg')} 3px 6px);opacity:${op};color:var(--text)`
-      : kind === 'p' ? `background:${cv(c)};opacity:${op};color:#fff`
+      : kind === 'c' ? `background:${cv(c)};opacity:${op};color:#fff`
+      : kind === 'p' ? `background:${cv(c,'bg')};border:2px solid var(--text);color:var(--text)`
       : kind === 'n' ? `background:#fff;border:1.5px dotted ${cv(c)};color:${cv(c)}`
       : `background:${cv(c,'bg')};border:1.5px dashed ${cv(c)};color:${cv(c)}`;
     pills += `<div class="wp" style="left:${wi * S.wk + 1.5}px;width:${S.wk - 3}px;${st}">${S.wk >= 30 ? hrs(h) : ''}</div>`;
@@ -697,7 +703,8 @@ function itemRow(i, ppl){
     const kind = fut ? (k || 's') : 'a', op = (0.35 + 0.65 * Math.min(1, h / (capW(wi) * 2))).toFixed(2);
     const st = kind === 'a' ? `background:var(--done);opacity:${op}`
       : kind === 's' ? `background:repeating-linear-gradient(135deg,${cv(c)} 0 3px,${cv(c,'bg')} 3px 6px);opacity:${op};color:var(--text)`
-      : kind === 'p' ? `background:${cv(c)};opacity:${op};color:#fff`
+      : kind === 'c' ? `background:${cv(c)};opacity:${op};color:#fff`
+      : kind === 'p' ? `background:${cv(c,'bg')};border:2px solid var(--text);color:var(--text)`
       : kind === 'n' ? `background:#fff;border:1.5px dotted ${cv(c)};color:${cv(c)}`
       : `background:${cv(c,'bg')};border:1.5px dashed ${cv(c)};color:${cv(c)}`;
     pills += `<div class="wp" style="left:${wi * S.wk + 1.5}px;width:${S.wk - 3}px;top:13px;height:16px;line-height:14px;${st}">${S.wk >= 22 ? n : ''}</div>`;
@@ -731,7 +738,7 @@ function rerender(){ const l = tl.scrollLeft, t = tl.scrollTop; renderTools(); r
 /* ── tooltips ── */
 const tip = document.getElementById('tip');
 function weekLabel(w){ const d = dt(D.weeks[w]); const e = new Date(d.getTime() + 4 * DAY); return `Week of ${d.getDate()} ${MON[d.getMonth()]} – ${e.getDate()} ${MON[e.getMonth()]} ${e.getFullYear()}${holTxt(w)}`; }
-function kindTag(k){ return k === 'f' ? '<span class="tag">queued</span>' : k === 's' ? '<span class="tag">sprint</span>' : k === 'p' ? '<span class="tag">PMO plan</span>' : k === 'n' ? '<span class="tag">next up</span>' : ''; }
+function kindTag(k){ return k === 'f' ? '<span class="tag">queued</span>' : k === 'c' ? '<span class="tag">current sprint</span>' : k === 's' ? '<span class="tag">next sprint</span>' : k === 'p' ? '<span class="tag">PMO plan</span>' : k === 'n' ? '<span class="tag">next up</span>' : ''; }
 function personTip(p, w){
   const rows = [];
   if (p.A[w]) for (const i in p.A[w]) rows.push([i, p.A[w][i], 'a']);
@@ -743,7 +750,7 @@ function personTip(p, w){
   rows.sort((x, y) => y[1] - x[1]);
   const [a, pl] = p.weekTot[w];
   return `<h4>${esc(p.n)}</h4>${offs}<div class="tsub">${weekLabel(w)} · ${a >= 0.05 ? hrs(a) + 'h logged' : ''}${a >= 0.05 && pl >= 0.05 && w >= CUR ? ' · ' : ''}${pl >= 0.05 && w >= CUR ? hrs(pl) + 'h planned' : ''}</div>
-    <table>${rows.slice(0, 8).map(([i, h, k]) => `<tr><td><span class="ldot" style="display:inline-block;margin-right:5px;background:${cv(line(itemOf(i).l).color)}"></span>${esc(itemOf(i).n)}${kindTag(k)}</td><td class="h">${hrs(h)}h</td></tr>`).join('')}
+    <table>${rows.slice(0, 8).map(([i, h, k]) => `<tr><td><span class="ldot" style="display:inline-block;margin-right:5px;background:${cv(line(itemOf(i).l).color)}"></span>${esc(k === 'a' ? itemOf(i).n : gameTask(p, i, w))}${kindTag(k)}</td><td class="h">${hrs(h)}h</td></tr>`).join('')}
     ${rows.length > 8 ? `<tr><td class="tag">+${rows.length - 8} more</td><td></td></tr>` : ''}</table>`;
 }
 function itemTip(i, w){
@@ -774,7 +781,7 @@ document.getElementById('canvas').addEventListener('mousemove', e => {
   else {
     const [i, pid] = b.dataset.stip.split('|'), p = PBYID[pid], c = (p && p.items[i] && p.items[i].w[w]) || [0, 0, null];
     const h0 = w < CUR ? c[0] : c[0] + c[1];
-    h = `<h4>${esc(itemOf(i).n)}</h4><div class="tsub">${esc(p ? p.n : '')} · ${weekLabel(w)}</div>${h0 >= 0.05 ? hrs(h0) + 'h' + (w >= CUR && c[1] > 0 ? kindTag(c[2]) : ' logged') : 'Nothing this week'}${itemNotes(itemOf(i))}`;
+    h = `<h4>${esc(itemOf(i).n)}</h4><div class="tsub">${esc(p ? p.n : '')} · ${weekLabel(w)}</div>${h0 >= 0.05 ? hrs(h0) + 'h' + (w >= CUR && c[1] > 0 ? kindTag(c[2]) : ' logged') : 'Nothing this week'}${taskTable(p, i)}${itemNotes(itemOf(i))}`;
   }
   tip.innerHTML = h; tip.style.display = 'block';
   const r = tip.getBoundingClientRect();
@@ -838,6 +845,30 @@ document.addEventListener('click', e => {
   const ol = e.target.closest('[data-older]');
   if (ol) { const id = ol.dataset.older; S.older.has(id) ? S.older.delete(id) : S.older.add(id); rerender(); }
 });
+
+/* ── tasks: which tickets inside a game a person is planned on ── */
+// p.tk[item] = [[key, task, hours, kind, first day, last day], ...] (planned only)
+function tasksOf(p, i, w){
+  let ts = (p && p.tk && p.tk[i]) || [];
+  if (w != null) { const ws = D.weeks[w], we = isoAdd(ws, 6); ts = ts.filter(t => t[4] <= we && t[5] >= ws); }
+  return ts;
+}
+function isoAdd(s, n){ const d = dt(s); d.setDate(d.getDate() + n); const z = x => String(x).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; }
+function gameTask(p, i, w){
+  const names = [...new Set(tasksOf(p, i, w).map(t => t[1]))];
+  if (!names.length) return itemOf(i).n;
+  return `${itemOf(i).n} – ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` +${names.length - 3}` : ''}`;
+}
+function taskLines(p, i){
+  const ts = tasksOf(p, i);
+  const NL = String.fromCharCode(10);
+  return ts.length ? NL + ts.map(t => `${t[0] ? t[0] + ' ' : ''}${t[1]}: ${hrs(t[2])}h, ${fmtS(t[4])}${t[5] !== t[4] ? ' – ' + fmtS(t[5]) : ''}`).join(NL) : '';
+}
+function taskTable(p, i){
+  const ts = tasksOf(p, i);
+  if (!ts.length) return '';
+  return `<table style="margin-top:6px">${ts.slice(0, 8).map(t => `<tr><td>${esc(t[1])}${t[0] ? ` <span class="tag">${esc(t[0])}</span>` : ''}${kindTag(t[3])}<div class="tag" style="margin:0">${fmtS(t[4])}${t[5] !== t[4] ? ' – ' + fmtS(t[5]) : ''}</div></td><td class="h">${hrs(t[2])}h</td></tr>`).join('')}${ts.length > 8 ? `<tr><td class="tag">+${ts.length - 8} more</td><td></td></tr>` : ''}</table>`;
+}
 
 /* ── PMO plan: shown to everyone ── */
 function pmOf(p){ return (p && p.pm) || {}; }

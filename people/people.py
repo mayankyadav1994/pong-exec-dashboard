@@ -10,16 +10,22 @@ Builds people.html: where everyone works, week by week, on the roadmap's items.
   Weeks   The Roadmap window (config/roadmap.json), Monday-based.
   Past    Tempo worklogs, attributed to the real author, rolled up issue -> epic.
           Pong Internal (PI) time splits into Internal and Time off.
-  Future  Open Jira work with a remaining estimate, queued per person: everyone
-          works through their own list at 7h per working day (public holidays
-          skipped), one ticket after another, in this order:
-            1. tickets in the active sprint, in Jira rank order;
-            2. tickets in a future sprint (never before that sprint starts; a
-               next sprint Jira hasn't dated yet, e.g. "IG Sprint 21", starts
-               the day after the active "IG Sprint 20" ends, two weeks a sprint);
-            3. game work on a Game Pipeline board, by the game's next Roadmap
-               date (dated fix version / release / epic due), else the
-               pipeline's own velocity finish date.
+  Future  Open Jira work with a remaining estimate, placed per person on
+          working days (public holidays skipped):
+            1. PMO allocations from Plan mode (people-plan.json) take their
+               share of each day first, working that game's own tickets;
+            2. sprint tickets sit inside their sprint: each is spread evenly
+               over its sprint's working days left (active sprint from today;
+               a future sprint from its start; a next sprint Jira hasn't dated
+               yet, e.g. "IG Sprint 21", starts the day after the active
+               "IG Sprint 20" ends, two weeks a sprint). A sprint holding more
+               than 7h a day shows as an overloaded week, not a later finish;
+            3. what is left of each 7h day goes to game work on a Game Pipeline
+               board, one ticket after another, by the game's next Roadmap date
+               (dated fix version / release / epic due), else the pipeline's own
+               velocity finish date; then next-up games from Plan mode.
+          Each planned ticket's task (from its title) is kept per person so the
+          page can say "Sizzling Deluxe – Review", not just the game.
           Anything else sits in the person's unscheduled tray (counted, not
           drawn). Work that runs past the page's window is counted per person
           ("plan runs to ..."). The Game Pipeline's own velocity finish stays on
@@ -65,7 +71,9 @@ if sys.platform == "win32":
 HERE = Path(__file__).resolve().parent     # people/ — template + page
 PLAN_FILE = HERE / "people-plan.json"      # PMO plan, written by the page's Plan mode
 GH_REPO = "mayankyadav1994/pong-exec-dashboard"
-KIND_RANK = {"s": 0, "f": 1, "n": 2, "p": 3}  # a week cell shows its strongest kind
+KIND_RANK = {"s": 0, "f": 1, "c": 2, "n": 3, "p": 4}  # a week cell shows its strongest kind
+# kinds: c = current (active) sprint, s = a future sprint, f = game work queued,
+#        n = next up (Plan mode), p = PMO allocation (Plan mode)
 ROOT = HERE.parent                         # repo root — config/, shared/, other dashboards
 load_dotenv(ROOT / ".env")
 load_dotenv(ROOT / "game-pipeline" / ".env")
@@ -178,6 +186,23 @@ def next_workday(d: date) -> date:
     while not is_workday(d):
         d += timedelta(days=1)
     return d
+
+
+def task_of(summary: str | None, game: str | None) -> str:
+    """The task part of a ticket title, for labels: 'Gen2 Game: Sizzling Deluxe -
+    Review' -> 'Review'; 'Game: Devil's Delight - GDD' -> 'GDD'; '[FE] - Lava
+    Features' -> '[FE] Lava Features'."""
+    s = re.sub(r"^\s*(Gen2\s*-?\s*)?Game:\s*", "", summary or "", flags=re.I).strip()
+    s = re.sub(r"\s*\[V\]\s*", " ", s).strip()
+    s = re.sub(r"^(\[[^\]]+\])\s*[-–:]\s*", r"\1 ", s)
+    g = re.sub(r"\s*\[V\]\s*", " ", game or "").strip().lower()
+    if g and s.lower().startswith(g):
+        rest = s[len(g):].strip(" -–:,")
+        return (rest or "Game task")[:60]
+    parts = re.split(r"\s+[-–]\s+", s, maxsplit=1)
+    if len(parts) == 2 and not parts[0].startswith("["):
+        return parts[1].strip()[:60]
+    return (s or "Task")[:60]
 
 
 def clean_name(summary: str, proj: str) -> str:
@@ -667,13 +692,16 @@ def build(today: date) -> dict:
                 unest[acct] += 1
             continue
         rank = f.get(RANK_FIELD) or "~"
-        if sw:                                             # sprint work comes first
+        task = task_of(f.get("summary"), (items.get(iid) or {}).get("n"))
+        if sw:                                             # sprint work sits inside its sprint
             tier = 0 if sw[3] == "active" else 1
-            units[acct].append({"iid": iid, "h": rem_h, "k": "s", "nb": today if tier == 0 else sw[0],
+            units[acct].append({"iid": iid, "h": rem_h, "k": "c" if tier == 0 else "s",
+                                "nb": today if tier == 0 else sw[0], "ne": sw[1],
+                                "key": it["key"], "task": task,
                                 "o": (tier, sw[0] if tier else sw[1], rank, it["key"])})
             planned_by["sprint"] += rem_h
         elif on_pipeline:
-            units[acct].append({"iid": iid, "h": rem_h, "k": "f", "nb": today,
+            units[acct].append({"iid": iid, "h": rem_h, "k": "f", "nb": today, "key": it["key"], "task": task,
                                 "o": (2, target(rk, f), rank, it["key"])})
             planned_by["game work"] += rem_h
         else:
@@ -734,7 +762,15 @@ def build(today: date) -> dict:
     def off_frac(acct, d) -> float:
         return min(1.0, sum(fr for f, t, fr in offs.get(acct, ()) if f <= d <= t))
 
-    def put(acct, wi, d, iid, use, k):
+    def day_cap(acct, d) -> float:
+        return HOURS_PER_DAY * (1 - off_frac(acct, d))
+
+    tasks = defaultdict(lambda: defaultdict(dict))         # acct -> item -> ticket -> [task, h, kind, first, last]
+
+    def put(acct, d, iid, use, k, u=None):
+        if use <= 1e-9:
+            return
+        wi = widx.get(monday(d))
         if wi is not None and d <= win_end:
             cell = plan[acct][wi].setdefault(iid, [0.0, k])
             cell[0] += use
@@ -744,36 +780,59 @@ def build(today: date) -> dict:
             beyond[acct] += use
         if k in ("p", "n"):
             pm_h[k] += use
-        clears[acct] = d
+        tkey = (u or {}).get("key") or k
+        t = tasks[acct][iid].setdefault(tkey, [(u or {}).get("task") or ("PMO plan" if k == "p" else "Next up"), 0.0, k, d, d])
+        t[1] += use
+        t[3], t[4] = min(t[3], d), max(t[4], d)
+        if KIND_RANK.get(k, 0) > KIND_RANK.get(t[2], 0):
+            t[2] = k
+        clears[acct] = max(clears.get(acct, d), d)
+
+    def workdays_in(acct, d0, d1) -> list:
+        d = d0 if is_workday(d0) else next_workday(d0)
+        out = []
+        while d <= d1:
+            if day_cap(acct, d) > 1e-6:
+                out.append(d)
+            d = next_workday(d)
+        return out
 
     for acct in set(units) | set(allocs):
-        us = units.get(acct, [])
-        us.sort(key=lambda u: u["o"])
+        us = sorted(units.get(acct, []), key=lambda u: u["o"])
         left = [u["h"] for u in us]
-        al = allocs.get(acct, [])
-        last_al = max((a[1] for a in al), default=None)
-        todo, d = sum(left), first_day
-        while (todo > 1e-6 or (last_al and d <= last_al)) and d <= horizon:
-            wi = widx.get(monday(d))
-            day = HOURS_PER_DAY * (1 - off_frac(acct, d))
-            cap = day
-            for f, t, frac, iid in al:                     # PMO allocations take their share first
-                if not f <= d <= t or cap <= 1e-6:
-                    continue
-                give = min(cap, day * frac)
-                cap -= give
-                for n, u in enumerate(us):                 # ... working that game's own tickets
+        used = Counter()                                   # day -> hours already placed
+        # 1. PMO allocations take their share of each day, working that game's own tickets first.
+        for f, t, frac, iid in allocs.get(acct, []):
+            for d in workdays_in(acct, max(f, first_day), min(t, horizon)):
+                give = max(0.0, min(day_cap(acct, d) - used[d], day_cap(acct, d) * frac))
+                used[d] += give
+                for n, u in enumerate(us):
                     if give <= 1e-6:
                         break
                     if u["iid"] != iid or left[n] <= 1e-6:
                         continue
                     use = min(left[n], give)
                     left[n] -= use
-                    todo -= use
                     give -= use
-                    put(acct, wi, d, iid, use, "p")
-                if give > 1e-6:
-                    put(acct, wi, d, iid, give, "p")       # PMO-planned hours beyond the tickets
+                    put(acct, d, iid, use, "p", u)
+                put(acct, d, iid, give, "p")               # PMO-planned hours beyond the tickets
+        # 2. Sprint tickets sit inside their sprint: each spread evenly over the
+        #    sprint's working days left. More than a day's work shows as overload.
+        for n, u in enumerate(us):
+            if u["k"] not in ("c", "s") or left[n] <= 1e-6:
+                continue
+            days = workdays_in(acct, max(u["nb"], first_day), u["ne"])
+            if not days:
+                continue                                   # sprint over (or parked past it): queued below
+            share = left[n] / len(days)
+            for d in days:
+                used[d] += share
+                put(acct, d, u["iid"], share, u["k"], u)
+            left[n] = 0.0
+        # 3. Everything else queues into what is left of each day, highest priority first.
+        todo, d = sum(left), first_day
+        while todo > 1e-6 and d <= horizon:
+            cap = day_cap(acct, d) - used[d]
             for n, u in enumerate(us):
                 if cap <= 1e-6:
                     break
@@ -783,7 +842,7 @@ def build(today: date) -> dict:
                 left[n] -= use
                 todo -= use
                 cap -= use
-                put(acct, wi, d, u["iid"], use, u["k"])
+                put(acct, d, u["iid"], use, u["k"], u)
             d = next_workday(d)
         if todo > 1e-6:
             overflow[acct] += todo                         # past the horizon: flagged
@@ -826,6 +885,10 @@ def build(today: date) -> dict:
             "beyond": r1(beyond[acct] + overflow[acct]),
             "unest": unest[acct],
             "pm": pmo_view(pmo_people.get(acct)),
+            # item -> planned tickets: [Jira key or None, task, hours, kind, first day, last day]
+            "tk": {iid: [[k if k not in ("p", "n") else None, t[0], r1(t[1]), t[2], t[3].isoformat(), t[4].isoformat()]
+                         for k, t in sorted(per.items(), key=lambda kv: (kv[1][3], -kv[1][1]))]
+                   for iid, per in tasks[acct].items()},
         })
     team_rank = {t: i for i, t in enumerate(TEAM_ORDER)}
     disc_rank = {d: i for i, d in enumerate(SL.DISCIPLINE_ORDER)}
