@@ -14,12 +14,16 @@ Builds people.html: where everyone works, week by week, on the roadmap's items.
           working days (public holidays skipped):
             1. PMO allocations from Plan mode (people-plan.json) take their
                share of each day first, working that game's own tickets;
-            2. sprint tickets sit inside their sprint: each is spread evenly
-               over its sprint's working days left (active sprint from today;
+            2. sprint tickets stay inside their sprint and run one after another
+               in priority order (the PMO order from Plan mode, else Jira rank):
+               each day a sprint gets the pace that finishes it by its last day,
+               or more of the 7h when the day has room (active sprint from today;
                a future sprint from its start; a next sprint Jira hasn't dated
                yet, e.g. "IG Sprint 21", starts the day after the active
                "IG Sprint 20" ends, two weeks a sprint). A sprint holding more
-               than 7h a day shows as an overloaded week, not a later finish;
+               than 7h a day shows as an overloaded week, not a later finish.
+               Plan mode can also override a ticket's hours, hold it until a
+               date, or hide it (people-plan.json "tix"; Jira untouched);
             3. what is left of each 7h day goes to game work on a Game Pipeline
                board, one ticket after another, by the game's next Roadmap date
                (dated fix version / release / epic due), else the pipeline's own
@@ -697,7 +701,7 @@ def build(today: date) -> dict:
             tier = 0 if sw[3] == "active" else 1
             units[acct].append({"iid": iid, "h": rem_h, "k": "c" if tier == 0 else "s",
                                 "nb": today if tier == 0 else sw[0], "ne": sw[1],
-                                "key": it["key"], "task": task,
+                                "key": it["key"], "task": task, "sn": sw[2],
                                 "o": (tier, sw[0] if tier else sw[1], rank, it["key"])})
             planned_by["sprint"] += rem_h
         elif on_pipeline:
@@ -759,6 +763,30 @@ def build(today: date) -> dict:
             if iid and h - have > 0.05:
                 units[acct].append({"iid": iid, "h": h - have, "k": "n", "nb": today, "o": (3, n)})
 
+    # Ticket overrides from Plan mode (Jira untouched): tix = {key: {h, nb, hide}};
+    # order = the person's tickets in PMO priority order (top first).
+    hidden_units, pm_tix = defaultdict(list), Counter()
+    for acct, e in pmo_people.items():
+        tix = e.get("tix") or {}
+        if not tix or acct not in units:
+            continue
+        keep = []
+        for u in units[acct]:
+            o = tix.get(u.get("key")) or {}
+            if o.get("h") is not None and o.get("h") != "":
+                u["jh"], u["h"] = u["h"], max(0.0, float(o["h"]))
+                pm_tix["hours"] += 1
+            if o.get("nb") and pd(o["nb"]):
+                u["pnb"] = o["nb"]
+                u["nb"] = max(u["nb"], pd(o["nb"]))
+                pm_tix["start"] += 1
+            if o.get("hide"):
+                hidden_units[acct].append(u)
+                pm_tix["hidden"] += 1
+            else:
+                keep.append(u)
+        units[acct] = keep
+
     def off_frac(acct, d) -> float:
         return min(1.0, sum(fr for f, t, fr in offs.get(acct, ()) if f <= d <= t))
 
@@ -797,8 +825,12 @@ def build(today: date) -> dict:
             d = next_workday(d)
         return out
 
+    def prio_key(acct):
+        order = {k: n for n, k in enumerate((pmo_people.get(acct) or {}).get("order") or [])}
+        return lambda u: (order.get(u.get("key"), len(order)), u["o"])
+
     for acct in set(units) | set(allocs):
-        us = sorted(units.get(acct, []), key=lambda u: u["o"])
+        us = sorted(units.get(acct, []), key=prio_key(acct))
         left = [u["h"] for u in us]
         used = Counter()                                   # day -> hours already placed
         # 1. PMO allocations take their share of each day, working that game's own tickets first.
@@ -816,19 +848,37 @@ def build(today: date) -> dict:
                     give -= use
                     put(acct, d, iid, use, "p", u)
                 put(acct, d, iid, give, "p")               # PMO-planned hours beyond the tickets
-        # 2. Sprint tickets sit inside their sprint: each spread evenly over the
-        #    sprint's working days left. More than a day's work shows as overload.
+        # 2. Sprint tickets stay inside their sprint and run one after another in
+        #    priority order. Each day a sprint gets the pace that finishes it by its
+        #    last day (more than 7h when overloaded) or, when the day has room, its
+        #    share of the 7h, so it finishes early and frees time for queued work.
+        groups = defaultdict(list)                         # (start, end) -> ticket indexes, in priority order
         for n, u in enumerate(us):
-            if u["k"] not in ("c", "s") or left[n] <= 1e-6:
-                continue
-            days = workdays_in(acct, max(u["nb"], first_day), u["ne"])
-            if not days:
-                continue                                   # sprint over (or parked past it): queued below
-            share = left[n] / len(days)
-            for d in days:
-                used[d] += share
-                put(acct, d, u["iid"], share, u["k"], u)
-            left[n] = 0.0
+            if u["k"] in ("c", "s") and left[n] > 1e-6 and workdays_in(acct, max(u["nb"], first_day), u["ne"]):
+                groups[(max(u["nb"], first_day), u["ne"])].append(n)
+        if groups:
+            d, last = first_day, max(g[1] for g in groups)
+            while d <= last:
+                cap = max(0.0, day_cap(acct, d) - used[d])
+                need = {}
+                for (g0, g1), ns in groups.items():
+                    rem = sum(left[n] for n in ns)
+                    if g0 <= d <= g1 and rem > 1e-6 and day_cap(acct, d) > 1e-6:
+                        need[(g0, g1)] = rem / len(workdays_in(acct, d, g1))
+                tot = sum(need.values())
+                for g, nd in need.items():
+                    give = nd * max(1.0, cap / tot) if tot > 1e-9 else 0.0
+                    used[d] += give
+                    for n in groups[g]:
+                        if give <= 1e-6:
+                            break
+                        if left[n] <= 1e-6:
+                            continue
+                        use = min(left[n], give)
+                        left[n] -= use
+                        give -= use
+                        put(acct, d, us[n]["iid"], use, us[n]["k"], us[n])
+                d = next_workday(d)
         # 3. Everything else queues into what is left of each day, highest priority first.
         todo, d = sum(left), first_day
         while todo > 1e-6 and d <= horizon:
@@ -857,6 +907,10 @@ def build(today: date) -> dict:
                     x["item"] = pmo_item(x) or x.get("item")
             if xs:
                 out[k] = xs
+        if (e or {}).get("order"):
+            out["order"] = list(e["order"])
+        if (e or {}).get("tix"):
+            out["tix"] = dict(e["tix"])
         return out or None
 
     # 6. People --------------------------------------------------------------------
@@ -885,6 +939,13 @@ def build(today: date) -> dict:
             "beyond": r1(beyond[acct] + overflow[acct]),
             "unest": unest[acct],
             "pm": pmo_view(pmo_people.get(acct)),
+            # the person's tickets in priority order, for Plan mode:
+            # [key, item, task, Jira hours, planned hours, kind, sprint name, start override, hidden]
+            "q": [[u["key"], u["iid"], u.get("task") or "", r1(u.get("jh", u["h"])), r1(u["h"]), u["k"],
+                   u.get("sn") or "", u.get("pnb") or "", 1 if hid else 0]
+                  for u, hid in sorted([(u, 0) for u in units.get(acct, []) if u.get("key")]
+                                       + [(u, 1) for u in hidden_units.get(acct, [])],
+                                       key=lambda x: prio_key(acct)(x[0]))],
             # item -> planned tickets: [Jira key or None, task, hours, kind, first day, last day]
             "tk": {iid: [[k if k not in ("p", "n") else None, t[0], r1(t[1]), t[2], t[3].isoformat(), t[4].isoformat()]
                          for k, t in sorted(per.items(), key=lambda kv: (kv[1][3], -kv[1][1]))]
@@ -928,7 +989,8 @@ def build(today: date) -> dict:
                       "people": [[n, r1(h)] for n, h in c.most_common() if h >= 0.05]}
                      for k, c in parked_h.items()), key=lambda x: -x["h"])
     print(f"  PMO plan: {len(pmo_people)} people · {r1(pm_h['p'])}h allocated · {r1(pm_h['n'])}h next up"
-          f" · {sum(len(v) for v in offs.values())} time-off entries")
+          f" · {sum(len(v) for v in offs.values())} time-off entries · ticket overrides: {dict(pm_tix)}"
+          f" · {sum(1 for e in pmo_people.values() if e.get('order'))} people with a priority order")
     print(f"  Left off the plan (meeting tickets): {r1(sum(meeting_h.values()))}h · "
           + ", ".join(f"{n} {r1(h)}h" for n, h in meeting_h.most_common(6)))
     print(f"  Left off the plan (Closed / Canceled / On Hold epics): {r1(sum(x['h'] for x in parked))}h on {len(parked)} epics")

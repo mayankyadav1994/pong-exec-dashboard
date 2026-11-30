@@ -107,10 +107,11 @@ body.lw-drag{cursor:col-resize;user-select:none}
   color:var(--today);background:#fff;padding:1px 6px;border:1px solid var(--today-bd);border-radius:3px;white-space:nowrap}
 
 /* ── groups & rows ── */
-.grp{display:flex;align-items:center;padding:14px 0 4px;position:relative;z-index:5}
-.grp-name{position:sticky;left:0;z-index:30;background:var(--surface);font-size:14px;font-weight:700;color:var(--text);padding:0 12px;white-space:nowrap}
+.grp{display:flex;align-items:stretch;position:relative;z-index:5}
+.grp-name{position:sticky;left:0;z-index:30;background:var(--surface);font-size:14px;font-weight:700;color:var(--text);padding:14px 12px 4px;white-space:nowrap;
+  border-right:1px solid var(--border);flex-shrink:0}
 .grp-name small{font-size:11px;font-weight:500;color:var(--sub);margin-left:6px}
-.grp-line{flex:1;height:1px;background:var(--border)}
+.grp-line{flex:1;height:1px;background:var(--border);align-self:flex-end;margin-bottom:11px}
 .row{display:flex;border-bottom:1px solid var(--hair);position:relative;z-index:5}
 .row:hover .lbl{background:var(--surf2)}
 .lbl{position:sticky;left:0;z-index:30;flex-shrink:0;background:var(--surface);padding:5px 10px 5px 8px;border-right:1px solid var(--border);
@@ -126,7 +127,9 @@ body.lw-drag{cursor:col-resize;user-select:none}
 .body{position:relative;flex-shrink:0}
 .band{position:absolute;left:0;right:0;top:6px;height:20px}
 .seg-b{position:absolute;top:0;height:20px;border-radius:4px;font-size:10.5px;font-weight:600;line-height:18px;padding:0 5px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid;border-left-width:3px;color:var(--text)}
+  white-space:nowrap;overflow:hidden;overflow:clip;text-overflow:ellipsis;border:1px solid;border-left-width:3px;color:var(--text)}
+/* A bar that starts left of the view keeps its label at the chart's left edge while scrolling. */
+.seg-t{position:sticky}
 .spark{position:absolute;left:0;top:29px;height:16px;display:block}
 .inactive .nm{color:var(--muted);font-weight:500}
 
@@ -190,7 +193,7 @@ body.plan-on .pm-edit{display:inline-block}
 .offb{position:absolute;top:0;bottom:0;z-index:0;pointer-events:none;border-left:1px solid var(--grey-bd);border-right:1px solid var(--grey-bd);
   background:repeating-linear-gradient(45deg,rgba(100,116,139,.13) 0 4px,transparent 4px 8px)}
 .ptag.pk{color:var(--violet);background:var(--violet-bg);border-color:var(--violet-bd)}
-.pmd{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:300;background:var(--surface);border-left:1px solid var(--border2);
+.pmd{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);z-index:300;background:var(--surface);border-left:1px solid var(--border2);
   box-shadow:-8px 0 24px rgba(26,32,53,.12);overflow-y:auto;padding:14px 16px 30px;display:none;font-size:12px}
 .pmd.open{display:block}
 .pmd h2{font-size:15px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
@@ -212,6 +215,18 @@ body.plan-on .pm-edit{display:inline-block}
 .pmd textarea{width:100%;min-height:52px;resize:vertical}
 .pmd .msg,.pmm .msg{color:var(--rose);font-size:10.5px;min-height:13px}
 .pmd .none{color:var(--sub);font-size:11px;margin-bottom:6px}
+.pmd .tkg{font-size:10.5px;font-weight:700;color:var(--text-mid);margin:8px 0 4px}
+.pmd li.tk{flex-direction:column;gap:3px}
+.pmd li.tk .l1{display:flex;gap:6px;align-items:center;min-width:0;width:100%}
+.pmd li.tk .l1 .nmx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmd li.tk .l2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-left:46px;color:var(--muted);font-size:10.5px}
+.pmd li.tk .l2 input[type=number]{width:60px}
+.pmd li.tk.hid{opacity:.55}
+.pmd li.tk .mv{flex-shrink:0}
+.pmd li.tk .mv button{border:1px solid var(--border2);background:#fff;color:var(--text);padding:0 5px;font-size:11px;border-radius:3px}
+.pmd li.tk .mv button:disabled{opacity:.3}
+.pmd li.tk a{font-family:var(--mono);font-size:9.5px;color:var(--muted);flex-shrink:0}
+.pmd li.tk .ov{color:var(--violet);font-weight:600}
 .pmm-ov{position:fixed;inset:0;z-index:400;background:rgba(26,32,53,.35);display:none;align-items:center;justify-content:center}
 .pmm-ov.open{display:flex}
 .pmm{background:var(--surface);border-radius:9px;padding:18px 20px;width:min(460px,calc(100vw - 32px));box-shadow:0 12px 32px rgba(26,32,53,.25);font-size:12.5px;line-height:1.5}
@@ -417,7 +432,7 @@ function renderChrome(){
   const st = D.stats, pl = st.planned || {};
   document.getElementById('foot').innerHTML =
     `<span><b>Logged</b> = Tempo worklogs (real author), rolled up to each ticket's epic; Pong Internal splits into Internal and Time off.
-     <b>Plan</b> = open Jira work with a remaining estimate, placed per person on working days: each sprint ticket is spread over its own sprint's working days left (a next sprint Jira hasn't dated yet starts the day after the current one ends, two weeks a sprint), so a sprint holding more than ${hrs(D.hours_per_day || 7)}h a day shows as an overloaded week rather than running past the sprint;
+     <b>Plan</b> = open Jira work with a remaining estimate, placed per person on working days: sprint tickets stay inside their sprint and run one after another in priority order (PMO order from Plan mode, else Jira rank), at ${hrs(D.hours_per_day || 7)}h a day or faster when the sprint holds more than its days (a next sprint Jira hasn't dated yet starts the day after the current one ends, two weeks a sprint), so an overloaded sprint shows as an overloaded week rather than running past the sprint;
      whatever time is left each day (${hrs(D.hours_per_day || 7)}h a day) goes to game work on a Game Pipeline board, one ticket after another,
      by the game's next release or Roadmap date (else the pipeline's own finish date). The grey marker is the Game Pipeline's velocity finish, for comparison.
      Anything else is in the person's <i>unscheduled</i> tray, not on the chart. Meeting tickets ("Meetings", "QA Meeting and Discussion") are overhead, not allocated work, so their remaining hours are left off the plan; time logged on them still shows.
@@ -552,7 +567,7 @@ function personRow(p){
   const segs = bandSegments(p).map(s => {
     const it = itemOf(s.i), c = line(it.l).color, w = (s.w1 - s.w0 + 1) * S.wk - 2;
     const lab = s.k !== 'a' ? gameTask(p, s.i) : it.n;
-    return `<div class="seg-b" style="left:${s.w0 * S.wk + 1}px;width:${w}px;${segStyle(c, s.k)}">${w > 34 ? esc(lab) : ''}</div>`;
+    return `<div class="seg-b" style="left:${s.w0 * S.wk + 1}px;width:${w}px;${segStyle(c, s.k)}">${w > 34 ? `<span class="seg-t" style="left:${LW + 6}px">${esc(lab)}</span>` : ''}</div>`;
   }).join('');
   const now = nowItem(p);
   const meta = [now ? `<b>${esc(itemOf(now).n)}</b>` : (p.last ? `last logged ${fmtS(p.last)}` : ''),
@@ -809,7 +824,8 @@ function sizeScroller(){
   const h = window.innerHeight - tl.getBoundingClientRect().top - 44;
   tl.style.height = Math.max(420, h) + 'px';
 }
-function scrollToToday(){ tl.scrollLeft = Math.max(0, xd(D.today) - (tl.clientWidth - LW) * 0.4); }
+// Land (and "Today") with two weeks of history on the left: the chart starts at the Monday two weeks back.
+function scrollToToday(){ tl.scrollLeft = Math.max(0, (CUR - 2) * S.wk); }
 
 /* ── controls ── */
 // Drag the grip at the right edge of the header corner to resize the names column.
@@ -974,10 +990,18 @@ const pmId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,
 const nowStamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
 function pmPerson(plan, pid){ const pp = plan.people = plan.people || {}; return pp[pid] = pp[pid] || {}; }
 function applyOp(plan, op){
-  const e = pmPerson(plan, op.pid), list = e[op.k] = e[op.k] || [];
-  if (op.t === 'add' && !list.some(x => x.id === op.e.id)) list.push(op.e);
-  if (op.t === 'del') e[op.k] = list.filter(x => x.id !== op.id);
-  if (op.t === 'move') { const i = list.findIndex(x => x.id === op.id), j = i + op.dir; if (i >= 0 && j >= 0 && j < list.length) [list[i], list[j]] = [list[j], list[i]]; }
+  const e = pmPerson(plan, op.pid);
+  if (op.t === 'set') { if (op.v && op.v.length) e[op.k] = op.v; else delete e[op.k]; }
+  else if (op.t === 'tix') {
+    const t = e.tix = e.tix || {};
+    if (op.v && Object.keys(op.v).length) t[op.key] = op.v; else delete t[op.key];
+    if (!Object.keys(t).length) delete e.tix;
+  } else {
+    const list = e[op.k] = e[op.k] || [];
+    if (op.t === 'add' && !list.some(x => x.id === op.e.id)) list.push(op.e);
+    if (op.t === 'del') e[op.k] = list.filter(x => x.id !== op.id);
+    if (op.t === 'move') { const i = list.findIndex(x => x.id === op.id), j = i + op.dir; if (i >= 0 && j >= 0 && j < list.length) [list[i], list[j]] = [list[j], list[i]]; }
+  }
   PM_KINDS.forEach(k => { if (e[k] && !e[k].length) delete e[k]; });
   if (!Object.keys(e).length) delete plan.people[op.pid];
 }
@@ -1032,7 +1056,7 @@ function pmBar(){
   const el = document.getElementById('pmbar');
   if (!PM.on) { el.innerHTML = ''; return; }
   const n = PM.ops.length;
-  el.innerHTML = `<b>✎ Plan mode</b><span>Signed in as ${esc(PM.login)}. Click <b>✎</b> next to a person to plan them.</span>
+  el.innerHTML = `<b>✎ Plan mode</b><span>Signed in as ${esc(PM.login)}. Click a person's name (or ✎) to set their priorities and plan.</span>
     ${PM.savedAt ? `<span>Saved ${esc(PM.savedAt)}: the chart updates when the refresh finishes (about 5 minutes).</span>` : ''}
     <span class="grow"></span>
     <span>${n ? `${n} unsaved change${n > 1 ? 's' : ''}` : 'No unsaved changes'}</span>
@@ -1096,6 +1120,7 @@ function pmDrawer(pid){
   const d = document.getElementById('pmd');
   d.innerHTML = `<h2>✎ ${nm}<button class="x" id="pmdX" title="Close">✕</button></h2>
     <div class="who">${esc(p ? discLabel(p.disc) + ' · ' + p.team : '')}${p && p.clears ? ' · plan clears ' + fmt(p.clears) : ''}</div>
+    ${pmTicketsSection(pid, e)}
 
     <section><h3>Allocations</h3><div class="hint">Put ${nm} on a game for a date range. That share of each working day goes to the game: its Jira tickets first, then PMO-planned hours. The rest of the day runs their Jira queue.</div>
       ${list('alloc', x => li('alloc', x, `<b>${esc(pmName(x))}</b> · ${fmtS(x.from)} – ${fmtS(x.to)} · ${pct(x.pct)}`))}
@@ -1163,11 +1188,62 @@ function pmDrawer(pid){
   };
   d.querySelectorAll('[data-pmdel]').forEach(b => b.onclick = () => { const [k, id] = b.dataset.pmdel.split('|'); doOp({ t: 'del', pid, k, id }); });
   d.querySelectorAll('[data-pmmove]').forEach(b => b.onclick = () => { const [id, dir] = b.dataset.pmmove.split('|'); doOp({ t: 'move', pid, k: 'next', id, dir: +dir }); });
+  pmWireTickets(pid, e);
+}
+// Priority & tickets: the person's Jira tickets in the order the plan works them.
+function pmRows(pid, e){
+  const p = PBYID[pid], q = (p && p.q) || [], order = e.order || [], tix = e.tix || {};
+  const base = Object.fromEntries(q.map((x, n) => [x[0], n]));
+  const pos = k => { const i = order.indexOf(k); return i >= 0 ? i : order.length + (base[k] ?? 1e6); };
+  return q.map(x => {
+    const o = tix[x[0]] || {};
+    return { key: x[0], item: x[1], task: x[2], jh: x[3], k: x[5], sn: x[6], oh: o.h ?? '', onb: o.nb || '', hide: !!o.hide };
+  }).sort((a, b) => pos(a.key) - pos(b.key));
+}
+const TK_GROUPS = [['c', 'Current sprint'], ['s', 'Next sprint'], ['f', 'Queued (not in a sprint)']];
+function pmTicketsSection(pid, e){
+  const rows = pmRows(pid, e), nm = esc((PBYID[pid] || {}).n || '');
+  const body = TK_GROUPS.map(([g, label]) => {
+    const rs = rows.filter(r => r.k === g);
+    if (!rs.length) return '';
+    const sn = g === 'f' ? '' : [...new Set(rs.map(r => r.sn).filter(Boolean))].join(', ');
+    return `<div class="tkg">${label}${sn ? ' · ' + esc(sn) : ''} (${rs.length})</div><ul>${rs.map((r, n) => {
+      const name = `${itemOf(r.item).n} – ${r.task}`;
+      const ovr = [r.oh !== '' ? `<span class="ov">plan ${hrs(+r.oh)}h</span> (Jira ${hrs(r.jh)}h)` : `Jira ${hrs(r.jh)}h`,
+                   r.onb ? `<span class="ov">not before ${fmtS(r.onb)}</span>` : ''].filter(Boolean).join(' · ');
+      return `<li class="tk ${r.hide ? 'hid' : ''}">
+        <div class="l1"><span class="mv"><button data-tkmv="${esc(r.key)}|-1" ${n ? '' : 'disabled'} title="Higher priority">↑</button> <button data-tkmv="${esc(r.key)}|1" ${n < rs.length - 1 ? '' : 'disabled'} title="Lower priority">↓</button></span>
+          <span class="nmx" title="${esc(name)}"><b>${esc(name)}</b></span><a href="${esc(D.browse + r.key)}" target="_blank" rel="noopener">${esc(r.key)} ↗</a></div>
+        <div class="l2">${ovr}${r.hide ? ' · <span class="ov">hidden from the plan</span>' : ''}
+          <span>· hours <input type="number" min="0" step="0.5" data-tkh="${esc(r.key)}" value="${esc(r.oh)}" placeholder="${esc(hrs(r.jh))}" title="Hours to plan for this ticket (blank = Jira's remaining estimate)"></span>
+          <span>start <input type="date" data-tknb="${esc(r.key)}" value="${esc(r.onb)}" title="Not before this date (blank = no limit)"></span>
+          <button data-tkhide="${esc(r.key)}">${r.hide ? 'Unhide' : 'Hide'}</button></div></li>`;
+    }).join('')}</ul>`;
+  }).join('');
+  return `<section><h3>Priority &amp; tickets</h3><div class="hint">${nm}'s tickets in the order the plan works them. ↑ ↓ sets the priority: inside a sprint, tickets run one after another in this order and still finish by the sprint's last day; queued work follows the same order. Hours, start date and Hide change the plan only, never Jira. The chart updates after Save (about 5 minutes).</div>
+    ${body || '<div class="none">No open tickets with hours.</div>'}</section>`;
+}
+function pmWireTickets(pid, e){
+  const d = document.getElementById('pmd');
+  const tixOf = key => Object.assign({}, ((e.tix || {})[key]) || {});
+  const setTix = (key, v) => { Object.keys(v).forEach(k => { if (v[k] === '' || v[k] == null || v[k] === false) delete v[k]; }); doOp({ t: 'tix', pid, key, v }); };
+  d.querySelectorAll('[data-tkmv]').forEach(b => b.onclick = () => {
+    const [key, dir] = b.dataset.tkmv.split('|'), rows = pmRows(pid, e), me = rows.find(r => r.key === key);
+    const same = rows.filter(r => r.k === me.k), i = same.indexOf(me), j = i + (+dir);
+    if (j < 0 || j >= same.length) return;
+    const keys = rows.map(r => r.key), a = keys.indexOf(same[i].key), b2 = keys.indexOf(same[j].key);
+    [keys[a], keys[b2]] = [keys[b2], keys[a]];
+    doOp({ t: 'set', pid, k: 'order', v: keys });
+  });
+  d.querySelectorAll('[data-tkh]').forEach(inp => inp.onchange = () => { const v = tixOf(inp.dataset.tkh); v.h = inp.value === '' ? '' : Math.max(0, +inp.value); setTix(inp.dataset.tkh, v); });
+  d.querySelectorAll('[data-tknb]').forEach(inp => inp.onchange = () => { const v = tixOf(inp.dataset.tknb); v.nb = inp.value; setTix(inp.dataset.tknb, v); });
+  d.querySelectorAll('[data-tkhide]').forEach(b => b.onclick = () => { const v = tixOf(b.dataset.tkhide); v.hide = !v.hide; setTix(b.dataset.tkhide, v); });
 }
 document.getElementById('planBtn').onclick = () => PM.on ? pmExit() : pmEnter();
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-pm]');
-  if (b && PM.on) { e.stopPropagation(); pmDrawer(b.dataset.pm); }
+  if (!PM.on) return;
+  const b = e.target.closest('[data-pm]') || (e.target.closest('.row .nm') && e.target.closest('.row'));
+  if (b) { e.stopPropagation(); pmDrawer(b.dataset.pm || b.dataset.p); }
 }, true);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
