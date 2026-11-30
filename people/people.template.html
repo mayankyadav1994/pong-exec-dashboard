@@ -94,6 +94,11 @@ input[type=search]{width:170px}
 .ruler-corner{position:sticky;left:0;z-index:2;background:var(--surf2);flex-shrink:0;border-right:1px solid var(--border);
   font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;display:flex;align-items:center;padding-left:12px}
 .ruler-body{position:relative;flex-shrink:0}
+.ruler-corner{position:sticky}
+.lw-grip{position:absolute;top:0;right:-4px;width:8px;height:100%;cursor:col-resize;z-index:3}
+.lw-grip::after{content:'';position:absolute;top:10px;bottom:10px;left:3px;width:2px;border-radius:1px;background:var(--border2)}
+.lw-grip:hover::after,body.lw-drag .lw-grip::after{background:var(--violet)}
+body.lw-drag{cursor:col-resize;user-select:none}
 .mcell{position:absolute;top:0;height:22px;display:flex;align-items:center;padding-left:6px;
   font-size:11px;font-weight:600;color:var(--muted);border-left:1px solid var(--border);white-space:nowrap;overflow:hidden}
 .wcell{position:absolute;top:22px;height:20px;font-family:var(--mono);font-size:9px;color:var(--sub);text-align:center;line-height:20px;border-left:1px solid var(--hair)}
@@ -271,7 +276,11 @@ body.plan-on .pm-edit{display:inline-block}
 
 <script>
 const D = /*__PEOPLE_DATA__*/null;
-const LW = 320, DAY = 864e5, WK = 7 * DAY;
+// Label column: wider by default and resizable (drag the grip in the header corner); remembered per browser.
+const LW_MIN = 260, LW_MAX = 760;
+let LW = 460;
+try { const v = +localStorage.getItem('people_lw'); if (v >= LW_MIN && v <= LW_MAX) LW = v; } catch (e) {}
+const DAY = 864e5, WK = 7 * DAY;
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const LINE_ORDER = ['ig', 'v2', 'css', 'internal', 'away', 'other'];
@@ -459,7 +468,7 @@ function rulerHTML(corner){
   if (S.wk >= 18) D.weeks.forEach((w, i) => { weeks += `<div class="wcell${HOLW[i] ? ' hol' : ''}" style="left:${i * S.wk}px;width:${S.wk}px"${HOLW[i] ? ` title="${esc(holTxt(i).slice(3))}"` : ''}>${dt(w).getDate()}</div>`; });
   const hdays = (D.holidays || []).map(h => `<div class="hday" style="left:${xd(h)}px;width:${Math.max(2, S.wk / 7)}px"></div>`).join('');
   const tx = xd(D.today);
-  return { ruler: `<div class="ruler"><div class="ruler-corner" style="width:${LW}px">${corner}</div>
+  return { ruler: `<div class="ruler"><div class="ruler-corner" style="width:${LW}px">${corner}<div class="lw-grip" id="lwGrip" title="Drag to widen or narrow the names column"></div></div>
              <div class="ruler-body" style="width:${tw}px">${months}${weeks}<div class="today-lbl" style="left:${tx}px">▼ TODAY</div></div></div>`,
            grid: `<div class="gridlines" style="left:${LW}px;width:${tw}px"><div class="future" style="left:${CUR * S.wk}px"></div>${hdays}${lines}<div class="tline" style="left:${tx}px"></div></div>` };
 }
@@ -594,7 +603,7 @@ function planWeek(x){ const ws = Object.keys(x.w).map(Number).filter(w => w >= C
 function itemLabel(i, x, p){
   const it = itemOf(i), c = line(it.l).color;
   return `<span class="ldot" style="background:${cv(c)}"></span><span class="inm" title="${esc(it.n)}${it.st ? ' · ' + esc(it.st) : ''}${esc(taskLines(p, i))}">${esc(gameTask(p, i))}</span>${parkTag(it)}${pmParkTag(p, i)}
-          <span class="ih" title="Logged · planned">${x.a >= 0.05 ? hrs(x.a) + 'h' : ''}${x.a >= 0.05 && x.p >= 0.5 ? ' · ' : ''}${x.p >= 0.5 ? hrs(x.p) + 'h' : ''}</span>${jl(it)}`;
+          <span class="ih" title="Logged in Tempo · planned (remaining estimate placed on the chart)">${hrs(x.a)}h logged${x.p >= 0.5 ? ' · ' + hrs(x.p) + 'h planned' : ''}</span>${ticketLink(p, i, it)}`;
 }
 // One project line: weekly pills (solid logged, hatched sprint, dashed forecast) + roadmap markers.
 function subRow(i, weeks, pid, label, cls = 'subrow', upcomingOnly = false){
@@ -718,7 +727,7 @@ function itemRow(i, ppl){
     <div class="body" style="width:${TW()}px" data-itip="${esc(i)}">${pills}${markers(it)}</div></div>`;
   if (open) html += pids.sort((a, b) => PBYID[a].n.localeCompare(PBYID[b].n)).map(pid => {
     const p = PBYID[pid], sx = p.items[i];
-    return subRow(i, x.people[pid], pid, `<span class="inm" title="${esc(p.n)}">${esc(p.n)}</span><span class="disc">${esc(discLabel(p.disc))}</span><span class="ih">${hrs(sx.a)}h${sx.p >= 0.5 ? ' · ' + hrs(sx.p) + 'h' : ''}</span>`);
+    return subRow(i, x.people[pid], pid, `<span class="inm" title="${esc(p.n)}">${esc(p.n)}</span><span class="disc">${esc(discLabel(p.disc))}</span><span class="ih">${hrs(sx.a)}h${sx.p >= 0.5 ? ' · ' + hrs(sx.p) + 'h' : ''}</span>${ticketLink(p, i, null)}`);
   }).join('');
   return html;
 }
@@ -803,6 +812,25 @@ function sizeScroller(){
 function scrollToToday(){ tl.scrollLeft = Math.max(0, xd(D.today) - (tl.clientWidth - LW) * 0.4); }
 
 /* ── controls ── */
+// Drag the grip at the right edge of the header corner to resize the names column.
+document.addEventListener('mousedown', e => {
+  if (!e.target.closest('#lwGrip')) return;
+  e.preventDefault();
+  const x0 = e.clientX, w0 = LW, keep = tl.scrollLeft;
+  let raf = 0;
+  document.body.classList.add('lw-drag');
+  const move = ev => {
+    const w = Math.max(LW_MIN, Math.min(LW_MAX, Math.round(w0 + ev.clientX - x0)));
+    if (w === LW || raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; LW = w; render(); tl.scrollLeft = keep; });
+  };
+  const up = () => {
+    document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up);
+    document.body.classList.remove('lw-drag');
+    try { localStorage.setItem('people_lw', String(LW)); } catch (err) {}
+  };
+  document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
+});
 function zoom(f){
   const keep = (tl.scrollLeft + tl.clientWidth / 2 - LW) / TW();
   S.wk = Math.max(WK_MIN, Math.min(WK_MAX, Math.round(S.wk * f)));
@@ -863,6 +891,14 @@ function taskLines(p, i){
   const ts = tasksOf(p, i);
   const NL = String.fromCharCode(10);
   return ts.length ? NL + ts.map(t => `${t[0] ? t[0] + ' ' : ''}${t[1]}: ${hrs(t[2])}h, ${fmtS(t[4])}${t[5] !== t[4] ? ' – ' + fmtS(t[5]) : ''}`).join(NL) : '';
+}
+function ticketLink(p, i, it){
+  // The person's own planned tickets in this game; rows with history only keep the epic link.
+  const keys = [...new Set(tasksOf(p, i).map(t => t[0]).filter(Boolean))];
+  if (!keys.length) return it ? jl(it) : '';
+  if (keys.length === 1) return `<a class="jira" href="${esc(D.browse + keys[0])}" target="_blank" rel="noopener" title="Open ${esc(keys[0])} in Jira">${esc(keys[0])} ↗</a>`;
+  const url = D.site + '/issues/?jql=' + encodeURIComponent(`key in (${keys.join(', ')}) ORDER BY Rank`);
+  return `<a class="jira" href="${esc(url)}" target="_blank" rel="noopener" title="Open these ${keys.length} tickets in Jira: ${esc(keys.join(', '))}">${esc(keys[0])} +${keys.length - 1} ↗</a>`;
 }
 function taskTable(p, i){
   const ts = tasksOf(p, i);
