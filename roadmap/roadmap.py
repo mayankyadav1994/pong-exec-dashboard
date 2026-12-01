@@ -715,6 +715,7 @@ def build_space(sid, space, win_start, win_end):
 
     return {
         "space": sid, "title": space["title"], "pipeline": space.get("pipeline"),
+        "timeline": space.get("timeline"),
         "nav": nav_entries(), "subnav": subnav(sid, "releases"),
         "generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "today": TODAY.isoformat(),
@@ -818,6 +819,7 @@ def build_planning(sid, space, win_start, win_end):
         win_end = max(win_end, month_add(last, 2) - timedelta(days=1))
     return {
         "space": sid, "kind": "planning", "title": space["title"], "pipeline": space.get("pipeline"),
+        "timeline": space.get("timeline"),
         "nav": nav_entries(), "subnav": subnav(sid, "planning"), "source": P.get("source", {}),
         "generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "today": TODAY.isoformat(),

@@ -15,6 +15,7 @@
       "title": "iGaming",
       "pipeline": "ig",
       "file": "roadmap-igaming.html",
+      "timeline": "igaming-timeline.html",
       "projects": ["IG", "CSS"],
       "history": ["release-history-ig.json", "release-history-igf.json"],
       "game_re": "^(Gen2\\s*-?\\s*)?Game\\s*(:|\\s-\\s)",
@@ -56,6 +57,7 @@
       "title": "V2",
       "pipeline": "v2",
       "file": "roadmap-v2.html",
+      "timeline": "v2-timeline.html",
       "projects": ["V2"],
       "history": ["release-history-v2.json"],
       "game_re": "^Game\\s*:",
@@ -79,6 +81,7 @@
     "css": {
       "title": "Cloud Services",
       "file": "roadmap-css.html",
+      "timeline": "css-timeline.html",
       "projects": ["CSS"],
       "history": [],
       "game_re": "^\\b$",

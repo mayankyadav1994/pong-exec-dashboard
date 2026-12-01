@@ -177,7 +177,7 @@ h1{font-size:15px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
     <button class="btn" id="btnPrint" title="Print (11×17 landscape)">🖨</button>
   </div>
   <a class="back" id="gpLink" hidden>Game Pipeline →</a>
-  <a class="back" href="index.html">← Release Dashboard</a>
+  <a class="back" id="backLink" href="index.html">← Release Dashboard</a>
 </header>
 <div class="topscroll" id="topScroll"><div id="topScrollInner"></div></div>
 <div class="tl" id="tl"><div class="canvas" id="canvas"></div></div>
@@ -206,6 +206,8 @@ function jl(key){ return key ? `<a class="jira" href="${esc(D.browse + key)}" ta
 function renderChrome(){
   document.title = D.title + ' Roadmap';
   if (D.pipeline) { const gp = document.getElementById('gpLink'); gp.href = 'game-pipeline.html?project=' + encodeURIComponent(D.pipeline); gp.hidden = false; }
+  // Back to this space's release timeline (V2 roadmap -> V2 timeline), not the Overview.
+  if (D.timeline) { const bk = document.getElementById('backLink'); bk.href = D.timeline; bk.textContent = `← ${D.title} Timeline`; }
   document.getElementById('nav').innerHTML =
     D.nav.map(n => `<a href="${esc(n.file)}" class="${n.id === D.space ? 'active' : ''}">${esc(n.title)}</a>`).join('');
   document.getElementById('title').innerHTML = `🗺️ ${esc(D.title)} Roadmap`;
