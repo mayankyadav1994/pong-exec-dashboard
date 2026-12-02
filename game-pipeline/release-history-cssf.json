@@ -16,10 +16,23 @@
    "name": "CS GCP 2.20",
    "first_seen": "2026-11-25",
    "original_date": "2026-12-04",
-   "current_date": "2026-12-04",
-   "released": false,
-   "released_on": null,
-   "revisions": []
+   "current_date": "2026-12-01",
+   "released": true,
+   "released_on": "2026-12-01",
+   "revisions": [
+    {
+     "observed": "2026-12-02",
+     "from": "2026-12-04",
+     "to": "2026-12-01",
+     "kind": "moved",
+     "slip_days": -3
+    },
+    {
+     "observed": "2026-12-02",
+     "to": "2026-12-01",
+     "kind": "released"
+    }
+   ]
   },
   "CS GCP 2.30": {
    "name": "CS GCP 2.30",
@@ -78,8 +91,24 @@
   "PFH2 Services 5.00": {
    "name": "PFH2 Services 5.00",
    "first_seen": "2026-11-25",
-   "original_date": null,
-   "current_date": null,
+   "original_date": "2026-12-31",
+   "current_date": "2026-12-31",
+   "released": false,
+   "released_on": null,
+   "revisions": [
+    {
+     "observed": "2026-12-02",
+     "from": null,
+     "to": "2026-12-31",
+     "kind": "planned"
+    }
+   ]
+  },
+  "PFH2 Services 5.10": {
+   "name": "PFH2 Services 5.10",
+   "first_seen": "2026-12-02",
+   "original_date": "2027-03-31",
+   "current_date": "2027-03-31",
    "released": false,
    "released_on": null,
    "revisions": []
