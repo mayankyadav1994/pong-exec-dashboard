@@ -491,6 +491,12 @@
     "date": "2026-11-06",
     "orig_hours_by_key": {}
   },
+  "ELG 5.51": {
+    "date": "2026-12-02",
+    "orig_hours_by_key": {
+      "IG-10403": 1.0
+    }
+  },
   "ELG 5.60": {
     "date": "2026-11-12",
     "orig_hours_by_key": {}
