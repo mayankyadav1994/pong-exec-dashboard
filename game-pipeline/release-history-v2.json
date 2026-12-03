@@ -544,6 +544,15 @@
    "released": false,
    "released_on": null,
    "revisions": []
+  },
+  "V2 SW 16.11": {
+   "name": "V2 SW 16.11",
+   "first_seen": "2026-12-03",
+   "original_date": null,
+   "current_date": null,
+   "released": false,
+   "released_on": null,
+   "revisions": []
   }
  },
  "history_from": "2026-06-02",
