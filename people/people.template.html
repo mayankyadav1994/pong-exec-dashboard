@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>People Timeline</title>
+<title>Resource Allocation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -253,7 +253,7 @@ body.plan-on .pm-edit{display:inline-block}
 </head>
 <body>
 <header class="bar">
-  <h1 class="print-only">👥 People <span class="sub" id="printSub"></span></h1>
+  <h1 class="print-only">👥 Resource Allocation <span class="sub" id="printSub"></span></h1>
   <nav class="nav" id="nav"></nav>
   <div class="seg" id="viewSeg">
     <button data-view="person">By person</button>
@@ -1063,7 +1063,7 @@ function pmBar(){
     <button class="primary" id="pmSave" ${n && !PM.busy ? '' : 'disabled'}>${PM.busy ? 'Saving…' : 'Save'}</button>
     <button id="pmDiscard" ${n && !PM.busy ? '' : 'disabled'}>Discard</button>
     <button id="pmExit">Exit Plan mode</button>
-    <button class="lnk" id="pmOut" title="Signs this browser out of People, Game Pipeline and the Release Timelines">Sign out</button>`;
+    <button class="lnk" id="pmOut" title="Signs this browser out of Resource Allocation, Game Pipeline and the Release Timelines">Sign out</button>`;
   document.getElementById('pmSave').onclick = pmSave;
   document.getElementById('pmDiscard').onclick = async () => {
     if (!confirm(`Discard ${n} unsaved change(s)?`)) return;

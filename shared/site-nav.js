@@ -42,7 +42,7 @@
       { href: "netnew-vs-port.html", label: "Net-new vs port", desc: "What new games cost against ports" },
     ]},
     { title: "Teams", items: [
-      { href: "people.html",                label: "People",      desc: "Who works on what, week by week" },
+      { href: "people.html",                label: "Resource Allocation", desc: "Who works on what, week by week" },
       { href: "team-board.html",            label: "Team board",  desc: "Sprint planning calendar, Math and Art" },
       { href: "sprint-load/dashboard.html", label: "Sprint load", desc: "Remaining work against capacity" },
     ]},

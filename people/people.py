@@ -1008,7 +1008,7 @@ def build(today: date) -> dict:
 
     nav = [{"id": k, "title": s["title"], "file": s["file"]} for k, s in RM["spaces"].items()]
     nav += [n for n in RM.get("extra_nav", []) if n.get("id") != "people"]
-    nav.append({"id": "people", "title": "People", "file": OUTPUT.name})
+    nav.append({"id": "people", "title": "Resource Allocation", "file": OUTPUT.name})
     return {
         "generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "today": today.isoformat(), "cur_wi": cur_wi,
