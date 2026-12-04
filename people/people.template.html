@@ -112,6 +112,11 @@ body.lw-drag{cursor:col-resize;user-select:none}
   border-right:1px solid var(--border);flex-shrink:0}
 .grp-name small{font-size:11px;font-weight:500;color:var(--sub);margin-left:6px}
 .grp-line{flex:1;height:1px;background:var(--border);align-self:flex-end;margin-bottom:11px}
+/* QA: one dropdown, closed on landing (shown for reference, not planned here). */
+button.grp-tog{font:inherit;font-size:14px;font-weight:700;color:var(--text);text-align:left;border:0;border-right:1px solid var(--border);cursor:pointer}
+button.grp-tog:hover{background:var(--surf2)}
+.grp-tog .caret{display:inline-block;width:14px;color:var(--sub);font-size:11px}
+.grp-sub .grp-name{font-size:12.5px;font-weight:600;color:var(--sub);padding:10px 12px 3px 26px}
 .row{display:flex;border-bottom:1px solid var(--hair);position:relative;z-index:5}
 .row:hover .lbl{background:var(--surf2)}
 .lbl{position:sticky;left:0;z-index:30;flex-shrink:0;background:var(--surface);padding:5px 10px 5px 8px;border-right:1px solid var(--border);
@@ -172,7 +177,6 @@ a.uchip:hover{border-color:var(--muted)}
 .tip .tag{font-size:9px;color:var(--sub);margin-left:4px}
 
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 2px 16px;font-size:11px;color:var(--sub);line-height:1.5}
-.foot span:first-child{max-width:1100px}
 
 /* ── Plan mode ── */
 #planBtn.on{background:var(--violet-bg);border-color:var(--violet-bd);color:var(--violet);font-weight:600}
@@ -301,7 +305,7 @@ const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const LINE_ORDER = ['ig', 'v2', 'css', 'internal', 'away', 'other'];
 // Zoom = px per week. Lands at 72 (about four months on screen); goes to 200.
 const WK_MIN = 10, WK_MAX = 200, WK_DEFAULT = 72;
-const S = { view: 'person', wk: WK_DEFAULT, team: 'All', disc: 'All', q: '', inactive: false, print: false,
+const S = { view: 'person', wk: WK_DEFAULT, team: 'All', disc: 'All', q: '', inactive: false, print: false, qa: false,
             open: new Set(), trays: new Set(), older: new Set() };
 // Key bumped (v2) when the landing zoom changed, so older saved zooms don't override it.
 try { const v = JSON.parse(localStorage.getItem('people_view_v2') || '{}');
@@ -321,15 +325,6 @@ function parkTag(it){
   if (!it.parked) return '';
   const short = it.parked.replace(/ (in Jira|on the Game Pipeline board)$/, '');
   return `<span class="ptag" title="Epic is ${esc(it.parked)}: its open work is left off the plan. Hours already logged still show.">${esc(short)}</span>`;
-}
-// Footer: the remaining hours each parked epic would otherwise have put on people's plans.
-function parkedTxt(list){
-  if (!list || !list.length) return '';
-  const tot = list.reduce((s, x) => s + x.h, 0);
-  const top = list.slice(0, 10), rest = list.slice(10), restH = rest.reduce((s, x) => s + x.h, 0);
-  return ` (${hrs(tot)}h remaining on ${list.length} epics: ` + top.map(x =>
-    `<a href="${esc(D.browse + x.key)}" target="_blank" rel="noopener" title="${esc(x.why)} · ${esc(x.people.map(([n, h]) => n + ' ' + hrs(h) + 'h').join(', '))}">${esc(x.n)}</a> ${hrs(x.h)}h`).join(', ')
-    + (rest.length ? `, and ${rest.length} more (${hrs(restH)}h)` : '') + ')';
 }
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmt(s){ const d = dt(s); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
@@ -429,20 +424,7 @@ function renderChrome(){
     `</div></div>
      <div class="lg-foot">Logged hours from Tempo, open work from Jira, refreshed ${esc(genTxt)}.
        Teams and disciplines from Sprint Load (${esc((D.sprint_load_at || '').slice(0, 10))}).</div>`;
-  const st = D.stats, pl = st.planned || {};
-  document.getElementById('foot').innerHTML =
-    `<span><b>Logged</b> = Tempo worklogs (real author), rolled up to each ticket's epic; Pong Internal splits into Internal and Time off.
-     <b>Plan</b> = open Jira work with a remaining estimate, placed per person on working days: sprint tickets stay inside their sprint and run one after another in priority order (PMO order from Plan mode, else Jira rank), at ${hrs(D.hours_per_day || 7)}h a day or faster when the sprint holds more than its days (a next sprint Jira hasn't dated yet starts the day after the current one ends, two weeks a sprint), so an overloaded sprint shows as an overloaded week rather than running past the sprint;
-     whatever time is left each day (${hrs(D.hours_per_day || 7)}h a day) goes to game work on a Game Pipeline board, one ticket after another,
-     by the game's next release or Roadmap date (else the pipeline's own finish date). The grey marker is the Game Pipeline's velocity finish, for comparison.
-     Anything else is in the person's <i>unscheduled</i> tray, not on the chart. Meeting tickets ("Meetings", "QA Meeting and Discussion") are overhead, not allocated work, so their remaining hours are left off the plan; time logged on them still shows.
-     Planned hours land on working days only: weekends and public holidays${D.holidays_until ? ` (list runs to ${fmt(D.holidays_until)})` : ''} are skipped, and a week's shading is measured against ${hrs(D.hours_per_day || 7)}h per working day.
-     Work under an epic that is Closed, Canceled or On Hold in Jira, or On Hold or Cancelled on the Game Pipeline board, is left off the plan${parkedTxt(st.parked)}.
-     <b>PMO plan</b> (✎ Plan): an allocation puts a person on a game for a date range at a share of their day, working that game's own tickets first; next-up games follow their Jira work; time off and part-time take hours away; a parked game waits until its date${(D.plan_meta || {}).updated_at ? ` · last saved by ${esc(D.plan_meta.updated_by || '?')} ${esc(D.plan_meta.updated_at)}` : ''}.
-     Teams and disciplines from Sprint Load.
-     · ${hrs(st.logged_h)}h logged (${Math.round(st.epic_share * 100)}% on epics) · placed: ${hrs(pl['sprint'] || 0)}h sprint, ${hrs(pl['game work'] || 0)}h game work, ${hrs(pl['unscheduled tray'] || 0)}h unscheduled
-     · ${hrs(st.unstaffed_h)}h planned work unassigned · ${st.unestimated} planned tickets with no estimate</span>
-     <span>PONG GAME STUDIOS · CONFIDENTIAL</span>`;
+  document.getElementById('foot').innerHTML = `<span style="margin-left:auto">PONG GAME STUDIOS · CONFIDENTIAL</span>`;
 }
 function renderTools(){
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === S.view));
@@ -678,16 +660,25 @@ function discLabel(d){ return d === 'Creative' ? 'Art' : d; }
 function renderPersonView(){
   const ppl = visiblePeople();
   if (!ppl.length) return `<div class="empty" style="width:min(100%, calc(100vw - 80px))">No one matches these filters.</div>`;
-  let html = '';
-  const seen = new Set();
-  const groups = [...PERSON_GROUPS, ['Other', () => true]];
-  groups.forEach(([label, fit]) => {
+  const seen = new Set(), groups = [];
+  [...PERSON_GROUPS, ['Other', () => true]].forEach(([label, fit]) => {
     const grp = ppl.filter(p => !seen.has(p.id) && fit(p));
     if (!grp.length) return;
     grp.forEach(p => seen.add(p.id));
-    html += `<div class="grp"><div class="grp-name" style="min-width:${LW}px">${esc(label)}<small>${grp.length} ${grp.length === 1 ? 'person' : 'people'}</small></div><div class="grp-line"></div></div>`;
-    html += grp.map(personRow).join('');
+    groups.push([label, grp]);
   });
+  const n = k => `${k} ${k === 1 ? 'person' : 'people'}`;
+  const head = (label, k, cls) => `<div class="grp${cls ? ' ' + cls : ''}"><div class="grp-name" style="min-width:${LW}px">${esc(label)}<small>${n(k)}</small></div><div class="grp-line"></div></div>`;
+  let html = '';
+  groups.filter(([label]) => !label.startsWith('QA')).forEach(([label, grp]) => html += head(label, grp.length) + grp.map(personRow).join(''));
+  // QA allocation isn't planned on this board, so QA sits in one dropdown, closed
+  // when the page lands. A search or the QA discipline filter opens it.
+  const qa = groups.filter(([label]) => label.startsWith('QA'));
+  if (qa.length) {
+    const open = S.qa || !!S.q.trim() || S.disc === 'QA', k = qa.reduce((t, [, grp]) => t + grp.length, 0);
+    html += `<div class="grp"><button class="grp-name grp-tog" data-qa aria-expanded="${open}" style="min-width:${LW}px" title="QA allocation isn't planned here; shown for reference"><span class="caret">${open ? '▼' : '▶'}</span>QA<small>${n(k)}</small></button><div class="grp-line"></div></div>`;
+    if (open) qa.forEach(([label, grp]) => html += head(label.replace(/^QA · /, ''), grp.length, 'grp-sub') + grp.map(personRow).join(''));
+  }
   return html;
 }
 
@@ -882,6 +873,7 @@ legBtn.onclick = e => { e.stopPropagation(); legend(legPop.hidden); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') legend(false); });
 document.addEventListener('click', e => {
   if (!legPop.hidden && !e.target.closest('.legwrap')) legend(false);
+  if (e.target.closest('[data-qa]')) { S.qa = !S.qa; rerender(); return; }
   const o = e.target.closest('[data-open]');
   if (o) { const id = o.dataset.open; S.open.has(id) ? S.open.delete(id) : S.open.add(id); rerender(); return; }
   const t = e.target.closest('[data-tray]');
