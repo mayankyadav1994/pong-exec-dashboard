@@ -917,9 +917,15 @@
    "first_seen": "2026-12-02",
    "original_date": "2026-12-02",
    "current_date": "2026-12-02",
-   "released": false,
-   "released_on": null,
-   "revisions": []
+   "released": true,
+   "released_on": "2026-12-02",
+   "revisions": [
+    {
+     "observed": "2026-12-04",
+     "to": "2026-12-02",
+     "kind": "released"
+    }
+   ]
   }
  },
  "history_from": "2026-06-02",
