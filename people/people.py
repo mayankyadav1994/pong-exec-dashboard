@@ -132,6 +132,11 @@ QUEUE_YEARS = 5                         # stop queueing this far out (flagged, n
 TEAM_OF_SLUG = {"dams": "DAMS", "ig": "iGaming", "v2": "V2", "css": "Cloud Services"}
 TEAM_OF_PROJECT = {"IG": "iGaming", "V2": "V2", "CSS": "Cloud Services"}
 TEAM_ORDER = ["DAMS", "iGaming", "V2", "Cloud Services", "Other"]
+# People who log time but are not production capacity (PMO etc.): they get no
+# row on this page. Add an Atlassian account id here to leave someone off.
+NOT_ON_PAGE = {
+    "712020:da3fa0a4-1cce-4854-9a23-791c90e14429": "Mayank Yadav (PMO)",
+}
 LINES = {
     "ig":       {"label": "iGaming",        "color": "blue"},
     "v2":       {"label": "V2",             "color": "violet"},
@@ -922,6 +927,8 @@ def build(today: date) -> dict:
         u = info.get(acct) or {"name": names_from_jira.get(acct) or acct, "type": "atlassian", "active": True}
         if u.get("type") and u["type"] != "atlassian":
             continue                                       # apps / bots
+        if acct in NOT_ON_PAGE:
+            continue                                       # PMO, not production capacity
         cls = sl_people.get(acct) or fallback_class(acct, type_votes[acct], proj_hours[acct])
         a_rows = [[wi, iid, r1(h)] for wi, row in sorted(actual[acct].items()) for iid, h in row.items() if h >= 0.05]
         p_rows = [[wi, iid, r1(v[0]), v[1]] for wi, row in sorted(plan[acct].items())
