@@ -560,8 +560,29 @@
   "V2 SW 16.11": {
    "name": "V2 SW 16.11",
    "first_seen": "2026-12-03",
-   "original_date": null,
-   "current_date": null,
+   "original_date": "2026-12-04",
+   "current_date": "2026-12-04",
+   "released": true,
+   "released_on": "2026-12-04",
+   "revisions": [
+    {
+     "observed": "2026-12-05",
+     "from": null,
+     "to": "2026-12-04",
+     "kind": "planned"
+    },
+    {
+     "observed": "2026-12-05",
+     "to": "2026-12-04",
+     "kind": "released"
+    }
+   ]
+  },
+  "V2 P2P 16.10": {
+   "name": "V2 P2P 16.10",
+   "first_seen": "2026-12-05",
+   "original_date": "2026-12-31",
+   "current_date": "2026-12-31",
    "released": false,
    "released_on": null,
    "revisions": []

@@ -64,6 +64,15 @@
    "released": false,
    "released_on": null,
    "revisions": []
+  },
+  "V2 P2P 16.10": {
+   "name": "V2 P2P 16.10",
+   "first_seen": "2026-12-05",
+   "original_date": "2026-12-31",
+   "current_date": "2026-12-31",
+   "released": false,
+   "released_on": null,
+   "revisions": []
   }
  }
 }
