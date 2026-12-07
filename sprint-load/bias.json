@@ -30,11 +30,11 @@
       "name": "Christopher Coey",
       "boards": {
         "dams": {
-          "factor": 0.3956,
-          "closed_est_h": 127.4,
-          "closed_spent_h": 50.4,
-          "sprint": "V2 Sprint 15 + IG Sprint 21 + V2 Sprint 16",
-          "measured_at": "2026-12-07T20:52:58+00:00",
+          "factor": 0.2716,
+          "closed_est_h": 85.8,
+          "closed_spent_h": 23.3,
+          "sprint": "V2 Sprint 16 + IG Sprint 21",
+          "measured_at": "2026-12-07T21:22:00+00:00",
           "origin": "run"
         }
       }
@@ -246,11 +246,11 @@
       "name": "Aleksey Vorotilin",
       "boards": {
         "v2": {
-          "factor": 1.1481,
-          "closed_est_h": 233.0,
-          "closed_spent_h": 267.5,
-          "sprint": "V2 Sprint 15 + V2 Sprint 16",
-          "measured_at": "2026-12-07T20:52:58+00:00",
+          "factor": 0.9364,
+          "closed_est_h": 55.0,
+          "closed_spent_h": 51.5,
+          "sprint": "V2 Sprint 16",
+          "measured_at": "2026-12-07T21:22:00+00:00",
           "origin": "run"
         }
       }
@@ -399,6 +399,6 @@
       }
     }
   },
-  "updated": "2026-12-07T20:52:59+00:00",
+  "updated": "2026-12-07T21:22:01+00:00",
   "_note": "Estimate-bias factors (closed spent / closed estimate) per person per board. Written by sprint_load.py; carried forward when a person has < 40h closed this sprint."
 }
