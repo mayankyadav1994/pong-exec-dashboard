@@ -141,8 +141,6 @@ button.grp-tog:hover{background:var(--surf2)}
 .row.g .spark{top:33px}
 .lane{position:absolute;height:12px;border-radius:3px;font-size:9.5px;font-weight:600;line-height:10px;padding:0 4px;
   white-space:nowrap;overflow:hidden;overflow:clip;border:1px solid;border-left-width:3px;color:var(--text)}
-.more{position:absolute;height:12px;transform:translateX(-100%);font-family:var(--mono);font-size:9px;font-weight:700;line-height:10px;
-  padding:0 4px;border-radius:6px;background:var(--text);color:#fff;border:1px solid var(--text);z-index:4;white-space:nowrap}
 .gb{position:absolute;top:5px;height:13px;border-radius:3px;border:1px solid transparent}
 .gb.log{background:var(--done);opacity:.5}
 .gh{position:absolute;top:5px;font-family:var(--mono);font-size:9px;font-weight:600;line-height:13px;color:var(--text-mid);white-space:nowrap;pointer-events:none}
@@ -375,7 +373,12 @@ function derive(){
       const it = items[i] = items[i] || { a: 0, p: 0, w: {} };
       it.a += h; (it.w[w] = it.w[w] || [0, 0, null])[0] += h;
     });
+    // Work past its sprint's end (kind 'o' from people.py) keeps its own kind here.
+    const qk = {}, ik = {};
+    (p.q || []).forEach(r => { qk[r[0]] = r[5]; if (!ik[r[1]] || (KR[r[5]] || 0) > (KR[ik[r[1]]] || 0)) ik[r[1]] = r[5]; });
+    const own = (i, key) => (key && qk[key]) || (key ? null : 'p') || ik[i] || 'c';
     p.p.forEach(([w, i, h, k]) => {
+      if (k === 'o') k = ['c', 's', 'p'].includes(ik[i]) ? ik[i] : 'c';
       if (isLater(k, D.weeks[w])) return;
       (P[w] = P[w] || {})[i] = [h, k];
       const it = items[i] = items[i] || { a: 0, p: 0, w: {} };
@@ -394,17 +397,23 @@ function derive(){
     let laterH = 0, lastD = null;
     for (const i in (p.tk || {})) {
       const vis = [];
-      p.tk[i].forEach(t => { if (isLater(t[3], t[4])) { later[i] = (later[i] || 0) + t[2]; laterH += t[2]; } else vis.push(t); });
+      p.tk[i].forEach(t => {
+        if (t[3] === 'o') t = [t[0], t[1], t[2], own(i, t[0]), t[4], t[5], 1];
+        if (isLater(t[3], t[4])) { later[i] = (later[i] || 0) + t[2]; laterH += t[2]; } else vis.push(t);
+      });
       if (vis.length) tkv[i] = vis;
       const bs = [];
       vis.slice().sort((x, y) => x[4] < y[4] ? -1 : x[4] > y[4] ? 1 : 0).forEach(t => {
         const L = bs[bs.length - 1];
-        if (L && L.k === t[3] && t[4] <= isoAdd(L.d1, 3)) { if (t[5] > L.d1) L.d1 = t[5]; L.h += t[2]; L.n++; }
-        else bs.push({ k: t[3], d0: t[4], d1: t[5], h: t[2], n: 1 });
+        const o = t[6] ? t[2] : 0;
+        if (L && L.k === t[3] && t[4] <= isoAdd(L.d1, 3)) { if (t[5] > L.d1) L.d1 = t[5]; L.h += t[2]; L.o += o; L.n++; }
+        else bs.push({ k: t[3], d0: t[4], d1: t[5], h: t[2], o, n: 1 });
       });
       if (bs.length) { bars[i] = bs; bs.forEach(b => { if (!lastD || b.d1 > lastD) lastD = b.d1; }); }
     }
-    return { ...p, A, P, items, weekTot, trayH, tkv, bars, later, laterH, lastD };
+    const prio = {};
+    (p.q || []).forEach((r, n) => { if (!r[8] && prio[r[1]] == null) prio[r[1]] = n; });
+    return { ...p, A, P, items, weekTot, trayH, tkv, bars, later, laterH, lastD, prio };
   });
   // item -> { people: {pid: weeks{w:[a,p,k]}}, w: {w:[a,p,k,n]} }
   ITEMS = {};
@@ -443,14 +452,12 @@ function renderChrome(){
        <div class="leg"><span class="sw" style="background:var(--done)"></span>Done <small>hours logged in Tempo</small></div>
        <div class="leg"><span class="sw" style="${sw('grey','c')}"></span>Current sprint <small>7h a day, in priority order</small></div>
        <div class="leg"><span class="sw" style="${sw('grey','s')}"></span>Next sprint <small>from that sprint's start</small></div>
-       <div class="leg"><span class="sw" style="background:repeating-linear-gradient(135deg,var(--rose) 0 3px,var(--rose-bg) 3px 6px);border:1px solid var(--rose)"></span>Past sprint end <small>doesn't fit in the sprint at 7h a day</small></div>
        <div class="leg"><span class="sw" style="${sw('grey','f')}"></span>Game work, queued <small>after sprint work, by release date</small></div>
        <div class="leg"><span class="sw" style="background:var(--grey-bg);border:2px solid var(--text)"></span>PMO allocation / added work <small>planned in Plan mode</small></div>
        <div class="leg"><span class="sw" style="background:#fff;border:1.5px dotted var(--grey)"></span>Next up <small>after their Jira work</small></div>
        <div class="leg"><span class="sw" style="background:repeating-linear-gradient(45deg,rgba(100,116,139,.25) 0 3px,transparent 3px 6px);border:1px solid var(--grey-bd)"></span>Time off / part-time <small>from Plan mode</small></div>
        <div class="leg"><span style="width:16px;text-align:center">📝</span>PMO note <small>hover to read</small></div>
        <div class="leg"><span style="font-weight:700;width:16px;text-align:center">◌</span>Unscheduled hours <small>click the chip</small></div>
-       <div class="leg"><span class="more" style="position:static;transform:none;display:inline-block">+3</span>More games that week <small>the bar shows the two biggest</small></div>
      </div>
      <div class="lg-sec"><div class="lg-h">Hours per week · under each name</div>
        <div class="leg"><span class="sw" style="background:var(--done);opacity:.6"></span>Logged</div>
@@ -515,7 +522,6 @@ function rulerHTML(corner){
 
 /* ── person view ── */
 function segStyle(c, k){
-  if (k === 'o') return `background:var(--rose-bg);border:1px solid var(--rose);border-left:3px solid var(--rose);color:var(--rose)`;
   if (k === 'p') return `background:${cv(c,'bg')};border:2px solid var(--text);color:var(--text)`;
   if (k === 'c') return `background:${cv(c,'bg')};border:1.5px solid ${cv(c)};color:var(--text)`;
   if (k === 'n') return `background:#fff;border:1.5px dotted ${cv(c)};color:${cv(c)}`;
@@ -541,11 +547,8 @@ function sparkSVG(p){
 }
 function nowItem(p){
   for (const w of [CUR, CUR + 1]) {
-    const m = {};
-    if (p.A[w]) for (const i in p.A[w]) m[i] = (m[i] || 0) + p.A[w][i];
-    if (p.P[w]) for (const i in p.P[w]) m[i] = (m[i] || 0) + p.P[w][i][0];
-    const best = Object.keys(m).filter(i => !i.startsWith('PI:')).sort((x, y) => m[y] - m[x])[0];
-    if (best) return best;
+    const g = weekGames(p, w).find(x => !x.i.startsWith('PI:'));
+    if (g) return g.i;
   }
   return null;
 }
@@ -563,33 +566,34 @@ function logSpans(x, min = 0.05){
   });
   return out;
 }
-// A week's games, biggest first: logged before this week, planned after it,
-// both this week. Internal (meetings, admin) is overhead and left out.
+// A week's games, top first: planned weeks in priority order (Plan mode's ↑ ↓,
+// else Jira rank), past weeks by hours logged. Internal (meetings, admin) is
+// overhead and left out.
 function weekGames(p, w){
   const m = {}, k = {};
   if (w <= CUR && p.A[w]) for (const i in p.A[w]) { m[i] = (m[i] || 0) + p.A[w][i]; k[i] = 'a'; }
   if (w >= CUR && p.P[w]) for (const i in p.P[w]) { m[i] = (m[i] || 0) + p.P[w][i][0]; k[i] = p.P[w][i][1]; }
+  const pr = i => (w >= CUR && p.P[w] && p.P[w][i] && p.prio[i] != null) ? p.prio[i] : 1e6;
   return Object.keys(m).filter(i => i !== 'PI:internal' && m[i] >= 0.5)
-    .sort((x, y) => m[y] - m[x]).map(i => ({ i, h: m[i], k: k[i] }));
+    .sort((x, y) => pr(x) - pr(y) || m[y] - m[x]).map(i => ({ i, h: m[i], k: k[i] }));
 }
 const TOPN = 2;
 function personRow(p){
-  // Lane L shows each week's L-th biggest game; the same game in neighbouring weeks joins into one bar.
-  const runs = [], more = [];
+  // Lane L shows each week's L-th game; the same game in neighbouring weeks joins into one bar.
+  // The rest of the week is in the hover.
+  const runs = [];
   for (let w = 0; w < NW; w++) {
     const g = weekGames(p, w);
     for (let L = 0; L < TOPN && L < g.length; L++) {
       const r = runs.find(x => x.L === L && x.w1 === w - 1 && x.i === g[L].i && x.k === g[L].k);
       if (r) r.w1 = w; else runs.push({ L, i: g[L].i, k: g[L].k, w0: w, w1: w });
     }
-    if (g.length > TOPN) more.push([w, g.length - TOPN]);
   }
   let segs = '';
   runs.forEach(r => {
     const it = itemOf(r.i), c = line(it.l).color, w = (r.w1 - r.w0 + 1) * S.wk - 2;
     segs += `<div class="lane" style="left:${r.w0 * S.wk + 1}px;top:${5 + r.L * 14}px;width:${w}px;${segStyle(c, r.k)}">${w > 26 ? `<span class="seg-t" style="left:${LW + 6}px">${esc(it.n)}</span>` : ''}</div>`;
   });
-  more.forEach(([w, n]) => segs += `<span class="more" data-open="${esc(p.id)}" title="${n} more this week: open ${esc(p.n)} to see all" style="left:${(w + 1) * S.wk - 3}px;top:${5 + (TOPN - 1) * 14}px;cursor:pointer">+${n}</span>`);
   const now = nowItem(p);
   const meta = [now ? `<b>${esc(itemOf(now).n)}</b>` : (p.last ? `last logged ${fmtS(p.last)}` : ''),
                 planTxt(p),
@@ -650,7 +654,6 @@ function dates(p, i){
 // Task row (person view): logged runs in green, then one bar per run of planned
 // tickets in the kind's style, hours at the bar's end, roadmap markers.
 function barStyle(c, k){
-  if (k === 'o') return `background:repeating-linear-gradient(135deg,var(--rose) 0 3px,var(--rose-bg) 3px 6px);border-color:var(--rose)`;
   if (k === 'c') return `background:${cv(c)};border-color:${cv(c)}`;
   if (k === 's') return `background:repeating-linear-gradient(135deg,${cv(c)} 0 3px,${cv(c,'bg')} 3px 6px);border-color:${cv(c,'bd')}`;
   if (k === 'p') return `background:${cv(c,'bg')};border:2px solid var(--text)`;
@@ -667,13 +670,12 @@ function ganttRow(p, i){
     const x0 = xd(b.d0), x1 = xd(b.d1) + S.wk / 7, g = groups[groups.length - 1];
     if (x0 > TW()) return;
     h += `<div class="gb" style="left:${x0 + 1}px;width:${Math.max(3, x1 - x0 - 2)}px;${barStyle(c, b.k)}"></div>`;
-    if (g && x0 - g.x1 < 48) { g.x1 = Math.max(g.x1, x1); g.h += b.h; if (b.k === 'o') g.o += b.h; }
-    else groups.push({ x1, h: b.h, o: b.k === 'o' ? b.h : 0 });
+    if (g && x0 - g.x1 < 48) { g.x1 = Math.max(g.x1, x1); g.h += b.h; g.o += b.o; }
+    else groups.push({ x1, h: b.h, o: b.o });
   });
   groups.forEach(g => {
     if (g.h < 0.5) return;
-    const over = g.o >= 0.5 ? `<b style="color:var(--rose)">${g.h - g.o >= 0.5 ? ' · ' : ''}${hrs(g.o)}h over sprint</b>` : '';
-    h += `<span class="gh" style="left:${g.x1 + 3}px">${g.h - g.o >= 0.5 ? hrs(g.h) + 'h' : ''}${over}</span>`;
+    h += `<span class="gh" style="left:${g.x1 + 3}px">${hrs(g.h)}h</span>`;
   });
   return `<div class="subrow" style="height:24px"><div class="lbl" style="width:${LW}px">${itemLabel(i, x, p)}</div>
     <div class="body" style="width:${TW()}px" data-stip="${esc(i)}|${esc(p.id)}">${h}${markers(it, true)}</div></div>`;
@@ -699,7 +701,6 @@ function subRow(i, weeks, pid, label, cls = 'subrow', upcomingOnly = false){
       : kind === 's' ? `background:repeating-linear-gradient(135deg,${cv(c)} 0 3px,${cv(c,'bg')} 3px 6px);opacity:${op};color:var(--text)`
       : kind === 'c' ? `background:${cv(c)};opacity:${op};color:#fff`
       : kind === 'p' ? `background:${cv(c,'bg')};border:2px solid var(--text);color:var(--text)`
-      : kind === 'o' ? `background:var(--rose-bg);border:1.5px solid var(--rose);color:var(--rose)`
       : kind === 'n' ? `background:#fff;border:1.5px dotted ${cv(c)};color:${cv(c)}`
       : `background:${cv(c,'bg')};border:1.5px dashed ${cv(c)};color:${cv(c)}`;
     pills += `<div class="wp" style="left:${wi * S.wk + 1.5}px;width:${S.wk - 3}px;${st}">${S.wk >= 30 ? hrs(h) : ''}</div>`;
@@ -805,7 +806,6 @@ function itemRow(i, ppl){
       : kind === 's' ? `background:repeating-linear-gradient(135deg,${cv(c)} 0 3px,${cv(c,'bg')} 3px 6px);opacity:${op};color:var(--text)`
       : kind === 'c' ? `background:${cv(c)};opacity:${op};color:#fff`
       : kind === 'p' ? `background:${cv(c,'bg')};border:2px solid var(--text);color:var(--text)`
-      : kind === 'o' ? `background:var(--rose-bg);border:1.5px solid var(--rose);color:var(--rose)`
       : kind === 'n' ? `background:#fff;border:1.5px dotted ${cv(c)};color:${cv(c)}`
       : `background:${cv(c,'bg')};border:1.5px dashed ${cv(c)};color:${cv(c)}`;
     pills += `<div class="wp" style="left:${wi * S.wk + 1.5}px;width:${S.wk - 3}px;top:13px;height:16px;line-height:14px;${st}">${S.wk >= 22 ? n : ''}</div>`;
@@ -839,7 +839,7 @@ function rerender(){ const l = tl.scrollLeft, t = tl.scrollTop; renderTools(); r
 /* ── tooltips ── */
 const tip = document.getElementById('tip');
 function weekLabel(w){ const d = dt(D.weeks[w]); const e = new Date(d.getTime() + 4 * DAY); return `Week of ${d.getDate()} ${MON[d.getMonth()]} – ${e.getDate()} ${MON[e.getMonth()]} ${e.getFullYear()}${holTxt(w)}`; }
-function kindTag(k){ return k === 'f' ? '<span class="tag">queued</span>' : k === 'c' ? '<span class="tag">current sprint</span>' : k === 's' ? '<span class="tag">next sprint</span>' : k === 'p' ? '<span class="tag">PMO plan</span>' : k === 'n' ? '<span class="tag">next up</span>' : k === 'o' ? '<span class="tag" style="color:var(--rose)">past sprint end</span>' : ''; }
+function kindTag(k){ return k === 'f' ? '<span class="tag">queued</span>' : k === 'c' ? '<span class="tag">current sprint</span>' : k === 's' ? '<span class="tag">next sprint</span>' : k === 'p' ? '<span class="tag">PMO plan</span>' : k === 'n' ? '<span class="tag">next up</span>' : ''; }
 function personTip(p, w){
   const rows = [];
   if (p.A[w]) for (const i in p.A[w]) rows.push([i, p.A[w][i], 'a']);
@@ -848,11 +848,12 @@ function personTip(p, w){
   const offs = (pmOf(p).off || []).filter(o => o.from <= we && o.to >= ws)
     .map(o => `<div class="tsub">${+o.pct >= 100 ? 'Off' : o.pct + '% unavailable'} ${fmtS(o.from)} – ${fmtS(o.to)}${o.why ? ': ' + esc(o.why) : ''}</div>`).join('');
   if (!rows.length) return `<h4>${esc(p.n)}</h4><div class="tsub">${weekLabel(w)}</div>${offs}${w > CUR ? 'Nothing planned' : 'No time logged'}`;
-  rows.sort((x, y) => y[1] - x[1]);
+  const pr = i => (w >= CUR && p.prio[i] != null) ? p.prio[i] : 1e6;
+  rows.sort((x, y) => (x[2] === 'a') - (y[2] === 'a') || pr(x[0]) - pr(y[0]) || y[1] - x[1]);
   const [a, pl] = p.weekTot[w];
   return `<h4>${esc(p.n)}</h4>${offs}<div class="tsub">${weekLabel(w)} · ${a >= 0.05 ? hrs(a) + 'h logged' : ''}${a >= 0.05 && pl >= 0.05 && w >= CUR ? ' · ' : ''}${pl >= 0.05 && w >= CUR ? hrs(pl) + 'h planned' : ''}</div>
-    <table>${rows.slice(0, 8).map(([i, h, k]) => `<tr><td><span class="ldot" style="display:inline-block;margin-right:5px;background:${cv(line(itemOf(i).l).color)}"></span>${esc(k === 'a' ? itemOf(i).n : gameTask(p, i, w))}${kindTag(k)}</td><td class="h">${hrs(h)}h</td></tr>`).join('')}
-    ${rows.length > 8 ? `<tr><td class="tag">+${rows.length - 8} more</td><td></td></tr>` : ''}</table>`;
+    <table>${rows.slice(0, 14).map(([i, h, k]) => `<tr><td><span class="ldot" style="display:inline-block;margin-right:5px;background:${cv(line(itemOf(i).l).color)}"></span>${esc(k === 'a' ? itemOf(i).n : gameTask(p, i, w))}${kindTag(k)}</td><td class="h">${hrs(h)}h</td></tr>`).join('')}
+    ${rows.length > 14 ? `<tr><td class="tag">+${rows.length - 14} more</td><td></td></tr>` : ''}</table>`;
 }
 function itemTip(i, w){
   const it = itemOf(i), x = ITEMS[i], rows = [];
@@ -1000,7 +1001,7 @@ function ticketLink(p, i, it){
 function taskTable(p, i){
   const ts = tasksOf(p, i);
   if (!ts.length) return '';
-  return `<table style="margin-top:6px">${ts.slice(0, 8).map(t => `<tr><td>${esc(t[1])}${t[0] ? ` <span class="tag">${esc(t[0])}</span>` : ''}${kindTag(t[3])}<div class="tag" style="margin:0">${fmtS(t[4])}${t[5] !== t[4] ? ' – ' + fmtS(t[5]) : ''}</div></td><td class="h">${hrs(t[2])}h</td></tr>`).join('')}${ts.length > 8 ? `<tr><td class="tag">+${ts.length - 8} more</td><td></td></tr>` : ''}</table>`;
+  return `<table style="margin-top:6px">${ts.slice(0, 8).map(t => `<tr><td>${esc(t[1])}${t[0] ? ` <span class="tag">${esc(t[0])}</span>` : ''}${kindTag(t[3])}${t[6] ? '<span class="tag">· after sprint end</span>' : ''}<div class="tag" style="margin:0">${fmtS(t[4])}${t[5] !== t[4] ? ' – ' + fmtS(t[5]) : ''}</div></td><td class="h">${hrs(t[2])}h</td></tr>`).join('')}${ts.length > 8 ? `<tr><td class="tag">+${ts.length - 8} more</td><td></td></tr>` : ''}</table>`;
 }
 
 /* ── PMO plan: shown to everyone ── */
@@ -1216,7 +1217,7 @@ function pmDrawer(pid){
     <div class="who">${esc(p ? discLabel(p.disc) + ' · ' + p.team : '')}${p && p.clears ? ' · plan clears ' + fmt(p.clears) : ''}</div>
     ${pmTicketsSection(pid, e)}
 
-    <section><h3>Add work</h3><div class="hint">Work that isn't in Jira yet (or isn't on ${nm}'s tickets): pick the game, say what it is, the hours and the sprint. It's planned inside that sprint with their other work, in the priority order above; whatever doesn't fit shows red.</div>
+    <section><h3>Add work</h3><div class="hint">Work that isn't in Jira yet (or isn't on ${nm}'s tickets): pick the game, say what it is, the hours and the sprint. It's planned inside that sprint with their other work, in the priority order above; whatever doesn't fit runs past the sprint's end.</div>
       ${list('work', x => li('work', x, `<b>${esc(pmName(x))}</b>${x.task ? ' – ' + esc(x.task) : ''} · ${hrs(+x.h)}h · ${x.sprint ? esc(x.sprint) + ', ' : ''}${fmtS(x.from)} – ${fmtS(x.to)}`))}
       <div class="row2"><input class="game" id="pwG" list="pmGames" placeholder="Game or project (pick, or type a new name)"></div>
       <div class="row2"><input id="pwT" placeholder="What: GDD, Review, Art, Math sheet…" style="flex:1"><input type="number" id="pwH" value="8" min="0.5" step="0.5" style="width:70px"> h</div>
@@ -1333,7 +1334,7 @@ function pmTicketsSection(pid, e){
           <button data-tkhide="${esc(r.key)}">${r.hide ? 'Unhide' : 'Hide'}</button></div></li>`;
     }).join('')}</ul>`;
   }).join('');
-  return `<section><h3>Priority &amp; tickets</h3><div class="hint">${nm}'s tickets in the order the plan works them. ↑ ↓ sets the priority: work runs one ticket after another in this order at 7h a day; anything still going after its sprint's last day shows red. A start date holds a ticket back until then (and puts an unscheduled one on the plan). Hours, start date and Hide change the plan only, never Jira. The chart updates after Save (about 5 minutes).</div>
+  return `<section><h3>Priority &amp; tickets</h3><div class="hint">${nm}'s tickets in the order the plan works them. ↑ ↓ sets the priority: work runs one ticket after another in this order at 7h a day; anything that doesn't fit runs past its sprint's last day. A start date holds a ticket back until then (and puts an unscheduled one on the plan). Hours, start date and Hide change the plan only, never Jira. The chart updates after Save (about 5 minutes).</div>
     ${body || '<div class="none">No open tickets with hours.</div>'}</section>`;
 }
 function pmWireTickets(pid, e){
