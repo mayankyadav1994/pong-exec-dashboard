@@ -14,20 +14,21 @@ Builds people.html: where everyone works, week by week, on the roadmap's items.
           working days (public holidays skipped):
             1. PMO allocations from Plan mode (people-plan.json) take their
                share of each day first, working that game's own tickets;
-            2. sprint tickets stay inside their sprint and run one after another
-               in priority order (the PMO order from Plan mode, else Jira rank):
-               each day a sprint gets the pace that finishes it by its last day,
-               or more of the 7h when the day has room (active sprint from today;
-               a future sprint from its start; a next sprint Jira hasn't dated
-               yet, e.g. "IG Sprint 21", starts the day after the active
-               "IG Sprint 20" ends, two weeks a sprint). A sprint holding more
-               than 7h a day shows as an overloaded week, not a later finish.
-               Plan mode can also override a ticket's hours, hold it until a
-               date, or hide it (people-plan.json "tix"; Jira untouched);
-            3. what is left of each 7h day goes to game work on a Game Pipeline
-               board, one ticket after another, by the game's next Roadmap date
-               (dated fix version / release / epic due), else the pipeline's own
-               velocity finish date; then next-up games from Plan mode.
+            2. everything else runs one ticket after another at 7h a day in
+               priority order (the PMO order from Plan mode, else: current sprint
+               by Jira rank, next sprint, PMO-added work, game work, next up).
+               A next-sprint ticket waits for its sprint to start (a next sprint
+               Jira hasn't dated yet, e.g. "IG Sprint 21", starts the day after
+               the active "IG Sprint 20" ends, two weeks a sprint). Hours still
+               going after their sprint's last day are spill-over (kind 'o', red
+               on the page): the sprint holds more than the person can do.
+               Game work on a Game Pipeline board queues by the game's next
+               Roadmap date (dated fix version / release / epic due), else the
+               pipeline's own velocity finish date.
+            Plan mode (people-plan.json, Jira untouched) can also override a
+            ticket's hours, hold it until a date (a date on an unscheduled ticket
+            puts it on the plan), hide it ("tix"), and add work Jira doesn't
+            have yet: hours on a game inside a sprint or date range ("work").
           Each planned ticket's task (from its title) is kept per person so the
           page can say "Sizzling Deluxe – Review", not just the game.
           Anything else sits in the person's unscheduled tray (counted, not
@@ -75,7 +76,7 @@ if sys.platform == "win32":
 HERE = Path(__file__).resolve().parent     # people/ — template + page
 PLAN_FILE = HERE / "people-plan.json"      # PMO plan, written by the page's Plan mode
 GH_REPO = "mayankyadav1994/pong-exec-dashboard"
-KIND_RANK = {"s": 0, "f": 1, "c": 2, "n": 3, "p": 4}  # a week cell shows its strongest kind
+KIND_RANK = {"s": 0, "f": 1, "c": 2, "n": 3, "p": 4, "o": 5}  # a week cell shows its strongest kind
 # kinds: c = current (active) sprint, s = a future sprint, f = game work queued,
 #        n = next up (Plan mode), p = PMO allocation (Plan mode)
 ROOT = HERE.parent                         # repo root — config/, shared/, other dashboards
@@ -436,6 +437,32 @@ def sprint_window(f: dict, today: date, active: dict):
     return act or fut
 
 
+def sprint_calendar(issues: list, active: dict, today: date, ahead: int = 6) -> list:
+    """The active sprint of each board ("IG Sprint 20", "V2 Sprint 15" ...) and the
+    next few after it, with Jira's dates where a ticket carries them, else the
+    two-week cadence from the active one. Plan mode's "Add work" offers these."""
+    seen, act_name = {}, {}
+    for it in issues:
+        for fld in SPRINT_FIELDS:
+            for sp in it["fields"].get(fld) or []:
+                if not isinstance(sp, dict) or not (sn := sprint_number(sp.get("name"))):
+                    continue
+                sd, ed = pd(sp.get("startDate")), pd(sp.get("endDate"))
+                if sd and ed:
+                    seen[sn] = (sp["name"], sd, ed)
+                if sp.get("state") == "active":
+                    act_name[sn[0]] = sp["name"]
+    out = []
+    for stem, (num, _end) in sorted(active.items()):
+        m = re.match(r"^(.*?)\s*\d+\s*$", act_name.get(stem) or "")
+        prefix = m.group(1) if m else stem.title()
+        for n in range(num, num + ahead + 1):
+            name, sd, ed = seen.get((stem, n)) or (f"{prefix} {n}", *(assumed_sprint_dates(f"{prefix} {n}", active) or (None, None)))
+            if sd and ed and ed >= today:
+                out.append({"n": name, "s": sd.isoformat(), "e": ed.isoformat()})
+    return out
+
+
 # ── Sprint Load: team + discipline ───────────────────────────────────────────
 def sprint_load_people() -> tuple[dict, str]:
     """accountId -> {team, disc, src, boards[]} from the Sprint Load snapshot.
@@ -659,6 +686,7 @@ def build(today: date) -> dict:
     meeting_h = Counter()                                  # person name -> meeting-ticket remaining h left out
 
     units = defaultdict(list)                              # acct -> [{iid, h, k, nb, o}]
+    tray_units = defaultdict(list)                         # acct -> unscheduled tickets (no sprint, no board)
     act_sprints = active_sprints(open_iss)                 # undated next sprints follow these
 
     def target(rk, f) -> date:
@@ -702,7 +730,7 @@ def build(today: date) -> dict:
             continue
         rank = f.get(RANK_FIELD) or "~"
         task = task_of(f.get("summary"), (items.get(iid) or {}).get("n"))
-        if sw:                                             # sprint work sits inside its sprint
+        if sw:                                             # sprint work: its sprint's window
             tier = 0 if sw[3] == "active" else 1
             units[acct].append({"iid": iid, "h": rem_h, "k": "c" if tier == 0 else "s",
                                 "nb": today if tier == 0 else sw[0], "ne": sw[1],
@@ -715,6 +743,8 @@ def build(today: date) -> dict:
             planned_by["game work"] += rem_h
         else:
             tray[acct][iid] += rem_h
+            tray_units[acct].append({"iid": iid, "h": rem_h, "k": "u", "nb": today, "key": it["key"], "task": task,
+                                     "o": (2, date.max, rank, it["key"])})
             planned_by["unscheduled tray"] += rem_h
 
     # Queue: each person, HOURS_PER_DAY per working day, highest priority first.
@@ -729,6 +759,7 @@ def build(today: date) -> dict:
     #   next   games to pick up after their Jira work (hours beyond what Jira has)
     #   off    leave or part-time: takes a share of the day away
     #   park   a game not before a date for this person (Jira untouched)
+    #   work   hours on a game in a window (a sprint or dates) that Jira doesn't have yet
     pmo_meta = load_pmo_plan()
     pmo_people = pmo_meta.get("people") or {}
 
@@ -762,6 +793,12 @@ def build(today: date) -> dict:
                 for u in units.get(acct, []):
                     if u["iid"] == iid:
                         u["nb"] = max(u["nb"], until)
+        for x in e.get("work") or []:
+            f, t, iid, h = pd(x.get("from")), pd(x.get("to")), pmo_item(x), float(x.get("h") or 0)
+            if f and t and iid and h > 0.05 and t >= max(f, today):
+                units[acct].append({"iid": iid, "h": h, "k": "p", "nb": max(f, today), "ne": t,
+                                    "key": "W:" + str(x.get("id")), "task": (x.get("task") or "").strip() or "PMO plan",
+                                    "sn": x.get("sprint") or "", "o": (1, f, "~", str(x.get("id")))})
         for n, x in enumerate(e.get("next") or []):
             iid, h = pmo_item(x), float(x.get("h") or 0)
             have = sum(u["h"] for u in units.get(acct, []) if u["iid"] == iid)
@@ -771,6 +808,17 @@ def build(today: date) -> dict:
     # Ticket overrides from Plan mode (Jira untouched): tix = {key: {h, nb, hide}};
     # order = the person's tickets in PMO priority order (top first).
     hidden_units, pm_tix = defaultdict(list), Counter()
+    unsched = defaultdict(list)                            # acct -> unscheduled tickets still off the plan
+    for acct, us in tray_units.items():
+        tix = (pmo_people.get(acct) or {}).get("tix") or {}
+        for u in us:
+            o = tix.get(u["key"]) or {}
+            if o.get("nb") and pd(o["nb"]) and not o.get("hide"):
+                tray[acct][u["iid"]] -= u["h"]             # scheduled by PMO: off the tray, onto the queue
+                u["k"] = "f"
+                units[acct].append(u)
+            else:
+                unsched[acct].append(u)
     for acct, e in pmo_people.items():
         tix = e.get("tix") or {}
         if not tix or acct not in units:
@@ -799,10 +847,14 @@ def build(today: date) -> dict:
         return HOURS_PER_DAY * (1 - off_frac(acct, d))
 
     tasks = defaultdict(lambda: defaultdict(dict))         # acct -> item -> ticket -> [task, h, kind, first, last]
+    spill = Counter()                                      # acct -> hours placed after their sprint's end
 
     def put(acct, d, iid, use, k, u=None):
         if use <= 1e-9:
             return
+        if u and u.get("ne") and d > u["ne"]:
+            k = "o"                                        # past its sprint's end: spill-over
+            spill[acct] += use
         wi = widx.get(monday(d))
         if wi is not None and d <= win_end:
             cell = plan[acct][wi].setdefault(iid, [0.0, k])
@@ -813,7 +865,7 @@ def build(today: date) -> dict:
             beyond[acct] += use
         if k in ("p", "n"):
             pm_h[k] += use
-        tkey = (u or {}).get("key") or k
+        tkey = ((u or {}).get("key") or k) + ("~o" if k == "o" and u else "")
         t = tasks[acct][iid].setdefault(tkey, [(u or {}).get("task") or ("PMO plan" if k == "p" else "Next up"), 0.0, k, d, d])
         t[1] += use
         t[3], t[4] = min(t[3], d), max(t[4], d)
@@ -853,38 +905,10 @@ def build(today: date) -> dict:
                     give -= use
                     put(acct, d, iid, use, "p", u)
                 put(acct, d, iid, give, "p")               # PMO-planned hours beyond the tickets
-        # 2. Sprint tickets stay inside their sprint and run one after another in
-        #    priority order. Each day a sprint gets the pace that finishes it by its
-        #    last day (more than 7h when overloaded) or, when the day has room, its
-        #    share of the 7h, so it finishes early and frees time for queued work.
-        groups = defaultdict(list)                         # (start, end) -> ticket indexes, in priority order
-        for n, u in enumerate(us):
-            if u["k"] in ("c", "s") and left[n] > 1e-6 and workdays_in(acct, max(u["nb"], first_day), u["ne"]):
-                groups[(max(u["nb"], first_day), u["ne"])].append(n)
-        if groups:
-            d, last = first_day, max(g[1] for g in groups)
-            while d <= last:
-                cap = max(0.0, day_cap(acct, d) - used[d])
-                need = {}
-                for (g0, g1), ns in groups.items():
-                    rem = sum(left[n] for n in ns)
-                    if g0 <= d <= g1 and rem > 1e-6 and day_cap(acct, d) > 1e-6:
-                        need[(g0, g1)] = rem / len(workdays_in(acct, d, g1))
-                tot = sum(need.values())
-                for g, nd in need.items():
-                    give = nd * max(1.0, cap / tot) if tot > 1e-9 else 0.0
-                    used[d] += give
-                    for n in groups[g]:
-                        if give <= 1e-6:
-                            break
-                        if left[n] <= 1e-6:
-                            continue
-                        use = min(left[n], give)
-                        left[n] -= use
-                        give -= use
-                        put(acct, d, us[n]["iid"], use, us[n]["k"], us[n])
-                d = next_workday(d)
-        # 3. Everything else queues into what is left of each day, highest priority first.
+        # 2. Everything else, 7h per working day in priority order (PMO order, then
+        #    current sprint, next sprint, game work, next up). A next-sprint ticket
+        #    waits for its sprint to start. Work still going after its sprint's last
+        #    day is spill-over (kind 'o'): the sprint holds more than the person can do.
         todo, d = sum(left), first_day
         while todo > 1e-6 and d <= horizon:
             cap = day_cap(acct, d) - used[d]
@@ -902,13 +926,18 @@ def build(today: date) -> dict:
         if todo > 1e-6:
             overflow[acct] += todo                         # past the horizon: flagged
 
+    def jira_key(tkey: str):
+        """The Jira key behind a task key ("V2-1~o" -> "V2-1"); None for PMO-planned work."""
+        k = tkey.split("~")[0]
+        return None if k in ("p", "n", "o") or k.startswith("W:") else k
+
     def pmo_view(e):
         """This person's PMO plan for the page, items resolved to ids."""
         out = {}
-        for k in ("alloc", "next", "off", "park", "notes"):
+        for k in ("alloc", "next", "off", "park", "notes", "work"):
             xs = [dict(x) for x in (e or {}).get(k) or []]
             for x in xs:
-                if k in ("alloc", "next", "park"):
+                if k in ("alloc", "next", "park", "work"):
                     x["item"] = pmo_item(x) or x.get("item")
             if xs:
                 out[k] = xs
@@ -951,10 +980,11 @@ def build(today: date) -> dict:
             "q": [[u["key"], u["iid"], u.get("task") or "", r1(u.get("jh", u["h"])), r1(u["h"]), u["k"],
                    u.get("sn") or "", u.get("pnb") or "", 1 if hid else 0]
                   for u, hid in sorted([(u, 0) for u in units.get(acct, []) if u.get("key")]
-                                       + [(u, 1) for u in hidden_units.get(acct, [])],
+                                       + [(u, 1) for u in hidden_units.get(acct, [])]
+                                       + [(u, 0) for u in unsched.get(acct, [])],
                                        key=lambda x: prio_key(acct)(x[0]))],
             # item -> planned tickets: [Jira key or None, task, hours, kind, first day, last day]
-            "tk": {iid: [[k if k not in ("p", "n") else None, t[0], r1(t[1]), t[2], t[3].isoformat(), t[4].isoformat()]
+            "tk": {iid: [[jira_key(k), t[0], r1(t[1]), t[2], t[3].isoformat(), t[4].isoformat()]
                          for k, t in sorted(per.items(), key=lambda kv: (kv[1][3], -kv[1][1]))]
                    for iid, per in tasks[acct].items()},
         })
@@ -998,6 +1028,8 @@ def build(today: date) -> dict:
     print(f"  PMO plan: {len(pmo_people)} people · {r1(pm_h['p'])}h allocated · {r1(pm_h['n'])}h next up"
           f" · {sum(len(v) for v in offs.values())} time-off entries · ticket overrides: {dict(pm_tix)}"
           f" · {sum(1 for e in pmo_people.values() if e.get('order'))} people with a priority order")
+    print(f"  Spill-over (sprint work past the sprint's end at 7h a day): {r1(sum(spill.values()))}h for {len(spill)} people; "
+          + ", ".join(f"{(info.get(a) or {}).get('name', a)} {r1(h)}h" for a, h in spill.most_common(6)))
     print(f"  Left off the plan (meeting tickets): {r1(sum(meeting_h.values()))}h · "
           + ", ".join(f"{n} {r1(h)}h" for n, h in meeting_h.most_common(6)))
     print(f"  Left off the plan (Closed / Canceled / On Hold epics): {r1(sum(x['h'] for x in parked))}h on {len(parked)} epics")
@@ -1026,6 +1058,7 @@ def build(today: date) -> dict:
         "nav": nav, "browse": f"{SITE}/browse/", "site": SITE,
         "lines": LINES, "teams": TEAM_ORDER, "disciplines": SL.DISCIPLINE_ORDER,
         "sprint_load_at": sl_gen,
+        "sprints": sprint_calendar(open_iss, act_sprints, today),
         "plan_meta": {"repo": GH_REPO, "path": "people/people-plan.json",
                       "updated_by": pmo_meta.get("updated_by"), "updated_at": pmo_meta.get("updated_at")},
         "items": out_items, "people": people,

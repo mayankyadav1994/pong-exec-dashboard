@@ -22,7 +22,7 @@ async function check(file) {
   const d = dom.window.document, fails = [];
 
   const rows = d.querySelectorAll('.row[data-p]').length;
-  const segs = d.querySelectorAll('.seg-b').length;
+  const segs = d.querySelectorAll('.seg-b, .lane').length;
   if (rows < MIN_PEOPLE) fails.push(`expected ≥${MIN_PEOPLE} person rows, got ${rows}`);
   if (!segs) fails.push('no project segments drawn');
 
