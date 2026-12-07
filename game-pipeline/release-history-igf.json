@@ -142,8 +142,8 @@
    "first_seen": "2026-08-26",
    "original_date": "2026-10-15",
    "current_date": "2026-12-04",
-   "released": false,
-   "released_on": null,
+   "released": true,
+   "released_on": "2026-12-04",
    "revisions": [
     {
      "observed": "2026-09-11",
@@ -185,6 +185,11 @@
      "to": "2026-12-04",
      "kind": "moved",
      "slip_days": 4
+    },
+    {
+     "observed": "2026-12-07",
+     "to": "2026-12-04",
+     "kind": "released"
     }
    ]
   },
