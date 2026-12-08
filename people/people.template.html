@@ -99,12 +99,22 @@ input[type=search]{width:170px}
 .lw-grip::after{content:'';position:absolute;top:10px;bottom:10px;left:3px;width:2px;border-radius:1px;background:var(--border2)}
 .lw-grip:hover::after,body.lw-drag .lw-grip::after{background:var(--violet)}
 body.lw-drag{cursor:col-resize;user-select:none}
-.mcell{position:absolute;top:0;height:22px;display:flex;align-items:center;padding-left:6px;
-  font-size:11px;font-weight:600;color:var(--muted);border-left:1px solid var(--border);white-space:nowrap;overflow:hidden}
-.wcell{position:absolute;top:22px;height:20px;font-family:var(--mono);font-size:9px;color:var(--sub);text-align:center;line-height:20px;border-left:1px solid var(--hair)}
+.mcell{position:absolute;top:0;height:22px;display:flex;align-items:center;
+  font-size:11px;font-weight:600;color:var(--muted);border-left:1px solid var(--border);white-space:nowrap}
+.mcell span{position:sticky;padding-left:6px;max-width:100%;overflow:hidden;box-sizing:border-box}
+.wcell{position:absolute;top:22px;height:20px;box-sizing:border-box;font-family:var(--mono);font-size:9px;color:var(--sub);
+  text-align:left;padding-left:4px;line-height:20px;border-left:1px solid var(--hair)}
 .wcell.hol{color:var(--amber);font-weight:700;background:var(--amber-bg)}
+.wcell.days{padding-left:0}
+.dnum{position:absolute;top:0;height:20px;text-align:center;color:var(--muted)}
+.dnum+.dnum{border-left:1px dotted var(--hair)}
+.dnum.mon{color:var(--text);font-weight:700}
+.dnum.we{opacity:.5}
+.dnum.hol{color:var(--amber);font-weight:700;background:var(--amber-bg);opacity:1}
+.dnum.now{color:#fff;background:var(--today);font-weight:700;border-radius:3px;opacity:1}
 .today-lbl{position:absolute;bottom:2px;transform:translateX(-50%);z-index:3;font-family:var(--mono);font-size:9px;font-weight:700;
   color:var(--today);background:#fff;padding:1px 6px;border:1px solid var(--today-bd);border-radius:3px;white-space:nowrap}
+.today-lbl.top{bottom:auto;top:3px}
 
 /* ── groups & rows ── */
 .grp{display:flex;align-items:stretch;position:relative;z-index:5}
@@ -527,15 +537,28 @@ function rulerHTML(corner){
     const nx = new Date(d.getFullYear(), d.getMonth() + 1, 1);
     const x0 = Math.max(0, (d - W0) / WK * S.wk), x1 = Math.min(tw, (nx - W0) / WK * S.wk);
     if (x1 <= 0) continue;
-    months += `<div class="mcell" style="left:${x0}px;width:${x1 - x0}px">${MON[d.getMonth()]} ${d.getFullYear()}</div>`;
+    months += `<div class="mcell" style="left:${x0}px;width:${x1 - x0}px"><span style="left:${LW}px">${MON[d.getMonth()]} ${d.getFullYear()}</span></div>`;
     lines += `<div class="mline" style="left:${x0}px"></div>`;
   }
-  if (S.wk >= 18) D.weeks.forEach((w, i) => { weeks += `<div class="wcell${HOLW[i] ? ' hol' : ''}" style="left:${i * S.wk}px;width:${S.wk}px"${HOLW[i] ? ` title="${esc(holTxt(i).slice(3))}"` : ''}>${dt(w).getDate()}</div>`; });
+  const dw = S.wk / 7, days = dw >= 13, hol = new Set(D.holidays || []);
+  if (S.wk >= 18) D.weeks.forEach((w, i) => {
+    let inner = String(dt(w).getDate());
+    if (days) {
+      inner = '';
+      for (let k = 0; k < 7; k++) {
+        const iso = isoAdd(w, k), h = hol.has(iso);
+        const cls = ['dnum', k === 0 && 'mon', k >= 5 && 'we', h && 'hol', iso === D.today && 'now'].filter(Boolean).join(' ');
+        inner += `<span class="${cls}" style="left:${k * dw}px;width:${dw}px"${h ? ` title="Public holiday ${DOW[dt(iso).getDay()]} ${fmtS(iso)}"` : ''}>${dt(iso).getDate()}</span>`;
+      }
+    }
+    const wh = HOLW[i] && !days;
+    weeks += `<div class="wcell${days ? ' days' : ''}${wh ? ' hol' : ''}" style="left:${i * S.wk}px;width:${S.wk}px"${wh ? ` title="${esc(holTxt(i).slice(3))}"` : ''}>${inner}</div>`;
+  });
   const hdays = (D.holidays || []).map(h => `<div class="hday" style="left:${xd(h)}px;width:${Math.max(2, S.wk / 7)}px"></div>`).join('');
-  const tx = xd(D.today);
+  const tx = xd(D.today) + dw / 2;
   return { ruler: `<div class="ruler"><div class="ruler-corner" style="width:${LW}px">${corner}<div class="lw-grip" id="lwGrip" title="Drag to widen or narrow the names column"></div></div>
-             <div class="ruler-body" style="width:${tw}px">${months}${weeks}<div class="today-lbl" style="left:${tx}px">▼ TODAY</div></div></div>`,
-           grid: `<div class="gridlines" style="left:${LW}px;width:${tw}px"><div class="future" style="left:${CUR * S.wk}px"></div>${hdays}${lines}<div class="tline" style="left:${tx}px"></div></div>` };
+             <div class="ruler-body" style="width:${tw}px">${months}${weeks}<div class="today-lbl${days ? ' top' : ''}" style="left:${tx}px">▼ TODAY</div></div></div>`,
+           grid: `<div class="gridlines" style="left:${LW}px;width:${tw}px"><div class="future" style="left:${CUR * S.wk}px"></div>${hdays}${lines}<div class="tline" style="left:${tx - 1}px"></div></div>` };
 }
 
 /* ── person view ── */
