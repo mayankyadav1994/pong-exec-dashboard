@@ -137,6 +137,7 @@ TEAM_ORDER = ["DAMS", "iGaming", "V2", "Cloud Services", "Other"]
 # row on this page. Add an Atlassian account id here to leave someone off.
 NOT_ON_PAGE = {
     "712020:da3fa0a4-1cce-4854-9a23-791c90e14429": "Mayank Yadav (PMO)",
+    "712020:01b677be-cd90-4124-a966-d26c4fd2f4fe": "Vladimir Kolotilenko",
 }
 LINES = {
     "ig":       {"label": "iGaming",        "color": "blue"},
