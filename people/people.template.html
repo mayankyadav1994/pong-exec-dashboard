@@ -353,6 +353,20 @@ function itemUrl(it){
   if (it.jql) return D.site + '/issues/?jql=' + encodeURIComponent(it.jql);
   return null;
 }
+// A Jira link to exactly these tickets: one opens the ticket, several open a search.
+function keysUrl(keys){
+  if (!keys || !keys.length) return null;
+  if (keys.length === 1) return D.browse + keys[0];
+  return D.site + '/issues/?jql=' + encodeURIComponent(`key in (${keys.join(', ')}) ORDER BY Rank`);
+}
+// A Later / Unscheduled chip: opens the person's tickets in that game, else the epic.
+function uchip(it, h, keys){
+  keys = [...new Set(keys || [])];
+  const u = keysUrl(keys) || itemUrl(it);
+  const tip = keys.length ? `Open ${keys.length === 1 ? keys[0] : `these ${keys.length} tickets`} in Jira: ${keys.join(', ')}` : 'Open in Jira';
+  return u ? `<a class="uchip" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(tip)}">${esc(it.n)}<small>${hrs(h)}h</small></a>`
+    : `<span class="uchip">${esc(it.n)}<small>${hrs(h)}h</small></span>`;
+}
 function jl(it){ const u = itemUrl(it); return u ? `<a class="jira" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.key || 'Jira')} ↗</a>` : ''; }
 
 /* ── derived data ── */
@@ -393,13 +407,17 @@ function derive(){
     const weekTot = Array.from({ length: NW }, (_, w) => tot(w));
     const trayH = p.tray.reduce((s, t) => s + t[1], 0);
     // Tickets -> bars: one bar per run of same-kind tickets (gaps up to 3 days close).
-    const tkv = {}, bars = {}, later = {};
+    const tkv = {}, bars = {}, later = {}, laterK = {}, trayK = {};
+    (p.q || []).forEach(r => { if (r[5] === 'u') (trayK[r[1]] = trayK[r[1]] || []).push(r[0]); });
     let laterH = 0, lastD = null;
     for (const i in (p.tk || {})) {
       const vis = [];
       p.tk[i].forEach(t => {
         if (t[3] === 'o') t = [t[0], t[1], t[2], own(i, t[0]), t[4], t[5], 1];
-        if (isLater(t[3], t[4])) { later[i] = (later[i] || 0) + t[2]; laterH += t[2]; } else vis.push(t);
+        if (isLater(t[3], t[4])) {
+          later[i] = (later[i] || 0) + t[2]; laterH += t[2];
+          if (t[0]) (laterK[i] = laterK[i] || []).push(t[0]);
+        } else vis.push(t);
       });
       if (vis.length) tkv[i] = vis;
       const bs = [];
@@ -413,7 +431,7 @@ function derive(){
     }
     const prio = {};
     (p.q || []).forEach((r, n) => { if (!r[8] && prio[r[1]] == null) prio[r[1]] = n; });
-    return { ...p, A, P, items, weekTot, trayH, tkv, bars, later, laterH, lastD, prio };
+    return { ...p, A, P, items, weekTot, trayH, tkv, bars, later, laterK, trayK, laterH, lastD, prio };
   });
   // item -> { people: {pid: weeks{w:[a,p,k]}}, w: {w:[a,p,k,n]} }
   ITEMS = {};
@@ -684,8 +702,7 @@ function laterRow(p){
   const ids = Object.keys(p.later).sort((a, b) => p.later[b] - p.later[a]);
   return `<div class="tray-row"><div class="tray-in" style="width:min(100%, calc(100vw - 80px))">
       <div class="tray-ttl">Later · queued after ${fmt(HZ)} · ${hrs(p.laterH)}h · not drawn</div>
-      ${ids.map(i => { const it = itemOf(i), u = itemUrl(it);
-        return `<${u ? 'a' : 'span'} class="uchip" ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ''}>${esc(it.n)}<small>${hrs(p.later[i])}h</small></${u ? 'a' : 'span'}>`; }).join('')}
+      ${ids.map(i => uchip(itemOf(i), p.later[i], p.laterK[i])).join('')}
     </div></div>`;
 }
 // One project line: weekly pills (solid logged, hatched sprint, dashed forecast) + roadmap markers.
@@ -722,8 +739,7 @@ function markers(it, upcomingOnly){
 function trayRow(p){
   return `<div class="tray-row"><div class="tray-in" style="width:min(100%, calc(100vw - 80px))">
       <div class="tray-ttl">Unscheduled · ${esc(p.n)} — remaining estimate with no sprint and not on a Game Pipeline board (not drawn)</div>
-      ${p.tray.map(([i, h]) => { const it = itemOf(i), u = itemUrl(it);
-        return `<${u ? 'a' : 'span'} class="uchip" ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ''}>${esc(it.n)}<small>${hrs(h)}h</small></${u ? 'a' : 'span'}>`; }).join('')}
+      ${p.tray.map(([i, h]) => uchip(itemOf(i), h, p.trayK[i])).join('')}
     </div></div>`;
 }
 // Person view runs in production order: design, art, math, sound, then the
@@ -995,7 +1011,7 @@ function ticketLink(p, i, it){
   const keys = [...new Set(tasksOf(p, i).map(t => t[0]).filter(Boolean))];
   if (!keys.length) return it ? jl(it) : '';
   if (keys.length === 1) return `<a class="jira" href="${esc(D.browse + keys[0])}" target="_blank" rel="noopener" title="Open ${esc(keys[0])} in Jira">${esc(keys[0])} ↗</a>`;
-  const url = D.site + '/issues/?jql=' + encodeURIComponent(`key in (${keys.join(', ')}) ORDER BY Rank`);
+  const url = keysUrl(keys);
   return `<a class="jira" href="${esc(url)}" target="_blank" rel="noopener" title="Open these ${keys.length} tickets in Jira: ${esc(keys.join(', '))}">${esc(keys[0])} +${keys.length - 1} ↗</a>`;
 }
 function taskTable(p, i){
