@@ -6,11 +6,23 @@
   "CS CRM 9.00": {
    "name": "CS CRM 9.00",
    "first_seen": "2026-11-25",
-   "original_date": null,
-   "current_date": null,
-   "released": false,
-   "released_on": null,
-   "revisions": []
+   "original_date": "2026-12-07",
+   "current_date": "2026-12-07",
+   "released": true,
+   "released_on": "2026-12-07",
+   "revisions": [
+    {
+     "observed": "2026-12-08",
+     "from": null,
+     "to": "2026-12-07",
+     "kind": "planned"
+    },
+    {
+     "observed": "2026-12-08",
+     "to": "2026-12-07",
+     "kind": "released"
+    }
+   ]
   },
   "CS GCP 2.20": {
    "name": "CS GCP 2.20",
