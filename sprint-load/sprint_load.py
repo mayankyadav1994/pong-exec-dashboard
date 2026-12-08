@@ -90,6 +90,7 @@ BOARD_EXCLUSIONS: dict[str, dict[str, str]] = {
         "61d344270586a2006940c9eb": "Ehsan Mamakani",
         "5e6540a338b8bd0cf890e9f4": "Yves Griber",
         "5b96f67963c47c2c7d3e5f46": "Boris Itskov",
+        "712020:01b677be-cd90-4124-a966-d26c4fd2f4fe": "Vladimir Kolotilenko",   # PMO: off the page (2026-12-08)
     },
 }
 
