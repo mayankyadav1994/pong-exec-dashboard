@@ -34,7 +34,7 @@
           "closed_est_h": 85.8,
           "closed_spent_h": 23.3,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-07T21:22:00+00:00",
+          "measured_at": "2026-12-08T16:36:01+00:00",
           "origin": "run"
         }
       }
@@ -194,11 +194,11 @@
       "name": "Linda Zhang",
       "boards": {
         "v2": {
-          "factor": 0.8127,
-          "closed_est_h": 151.1,
-          "closed_spent_h": 122.8,
-          "sprint": "V2 Sprint 15 + V2 Sprint 16",
-          "measured_at": "2026-12-07T20:52:58+00:00",
+          "factor": 1.944,
+          "closed_est_h": 50.0,
+          "closed_spent_h": 97.2,
+          "sprint": "V2 Sprint 16",
+          "measured_at": "2026-12-08T16:36:01+00:00",
           "origin": "run"
         }
       }
@@ -220,11 +220,11 @@
       "name": "Rejosh Samuel",
       "boards": {
         "v2": {
-          "factor": 0.304,
-          "closed_est_h": 50.0,
-          "closed_spent_h": 15.2,
-          "sprint": "V2 Sprint 15 + V2 Sprint 16",
-          "measured_at": "2026-12-07T20:52:58+00:00",
+          "factor": 2.9057,
+          "closed_est_h": 53.0,
+          "closed_spent_h": 154.0,
+          "sprint": "V2 Sprint 16",
+          "measured_at": "2026-12-08T16:36:01+00:00",
           "origin": "run"
         }
       }
@@ -350,11 +350,11 @@
       "name": "Jen Johnson",
       "boards": {
         "dams": {
-          "factor": 1.3293,
-          "closed_est_h": 82.0,
-          "closed_spent_h": 109.0,
-          "sprint": "V2 Sprint 14 + IG Sprint 19",
-          "measured_at": "2026-11-18T15:01:21+00:00",
+          "factor": 1.39,
+          "closed_est_h": 50.0,
+          "closed_spent_h": 69.5,
+          "sprint": "V2 Sprint 16 + IG Sprint 21",
+          "measured_at": "2026-12-08T16:36:01+00:00",
           "origin": "run"
         }
       }
@@ -399,6 +399,6 @@
       }
     }
   },
-  "updated": "2026-12-07T21:22:01+00:00",
+  "updated": "2026-12-08T16:36:01+00:00",
   "_note": "Estimate-bias factors (closed spent / closed estimate) per person per board. Written by sprint_load.py; carried forward when a person has < 40h closed this sprint."
 }
