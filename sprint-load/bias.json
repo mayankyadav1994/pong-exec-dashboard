@@ -34,7 +34,7 @@
           "closed_est_h": 85.8,
           "closed_spent_h": 23.3,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-08T16:36:01+00:00",
+          "measured_at": "2026-12-08T18:29:43+00:00",
           "origin": "run"
         }
       }
@@ -43,11 +43,11 @@
       "name": "Sonali Mehra",
       "boards": {
         "dams": {
-          "factor": 0.4974,
-          "closed_est_h": 78.0,
-          "closed_spent_h": 38.8,
-          "sprint": "V2 Sprint 15 + IG Sprint 20",
-          "measured_at": "2026-12-06T15:51:25+00:00",
+          "factor": 1.6938,
+          "closed_est_h": 80.0,
+          "closed_spent_h": 135.5,
+          "sprint": "V2 Sprint 16 + IG Sprint 21",
+          "measured_at": "2026-12-08T18:29:43+00:00",
           "origin": "run"
         }
       }
@@ -168,11 +168,11 @@
       "name": "Antonio Tran",
       "boards": {
         "ig": {
-          "factor": 0.5068,
-          "closed_est_h": 74.0,
-          "closed_spent_h": 37.5,
-          "sprint": "IG Sprint 19",
-          "measured_at": "2026-11-12T17:04:28+00:00",
+          "factor": 1.2176,
+          "closed_est_h": 77.2,
+          "closed_spent_h": 94.0,
+          "sprint": "IG Sprint 21",
+          "measured_at": "2026-12-08T18:29:43+00:00",
           "origin": "run"
         }
       }
@@ -194,11 +194,11 @@
       "name": "Linda Zhang",
       "boards": {
         "v2": {
-          "factor": 1.944,
-          "closed_est_h": 50.0,
+          "factor": 1.9059,
+          "closed_est_h": 51.0,
           "closed_spent_h": 97.2,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-08T16:36:01+00:00",
+          "measured_at": "2026-12-08T18:29:43+00:00",
           "origin": "run"
         }
       }
@@ -224,7 +224,7 @@
           "closed_est_h": 53.0,
           "closed_spent_h": 154.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-08T16:36:01+00:00",
+          "measured_at": "2026-12-08T18:29:43+00:00",
           "origin": "run"
         }
       }
@@ -311,11 +311,11 @@
       "name": "Yves Griber",
       "boards": {
         "v2": {
-          "factor": 0.7765,
-          "closed_est_h": 85.0,
-          "closed_spent_h": 66.0,
-          "sprint": "V2 Sprint 15 + V2 Sprint 16",
-          "measured_at": "2026-12-07T20:52:58+00:00",
+          "factor": 0.76,
+          "closed_est_h": 50.0,
+          "closed_spent_h": 38.0,
+          "sprint": "V2 Sprint 16",
+          "measured_at": "2026-12-08T18:29:43+00:00",
           "origin": "run"
         }
       }
@@ -337,11 +337,11 @@
       "name": "John Di Mauro",
       "boards": {
         "dams": {
-          "factor": 1.1654,
-          "closed_est_h": 50.8,
-          "closed_spent_h": 59.2,
-          "sprint": "V2 Sprint 15 + IG Sprint 21 + V2 Sprint 16",
-          "measured_at": "2026-12-07T20:52:58+00:00",
+          "factor": 0.3457,
+          "closed_est_h": 40.5,
+          "closed_spent_h": 14.0,
+          "sprint": "V2 Sprint 16 + IG Sprint 21",
+          "measured_at": "2026-12-08T18:29:43+00:00",
           "origin": "run"
         }
       }
@@ -354,7 +354,7 @@
           "closed_est_h": 50.0,
           "closed_spent_h": 69.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-08T16:36:01+00:00",
+          "measured_at": "2026-12-08T18:29:43+00:00",
           "origin": "run"
         }
       }
@@ -397,8 +397,21 @@
           "origin": "run"
         }
       }
+    },
+    "557058:b6a5af78-ca25-479e-8409-4867599d1974": {
+      "name": "Amanda Langford",
+      "boards": {
+        "dams": {
+          "factor": 1.5804,
+          "closed_est_h": 56.0,
+          "closed_spent_h": 88.5,
+          "sprint": "V2 Sprint 16 + IG Sprint 21",
+          "measured_at": "2026-12-08T18:29:43+00:00",
+          "origin": "run"
+        }
+      }
     }
   },
-  "updated": "2026-12-08T16:36:01+00:00",
+  "updated": "2026-12-08T18:29:44+00:00",
   "_note": "Estimate-bias factors (closed spent / closed estimate) per person per board. Written by sprint_load.py; carried forward when a person has < 40h closed this sprint."
 }
