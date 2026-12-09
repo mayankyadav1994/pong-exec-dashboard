@@ -938,6 +938,15 @@
      "kind": "released"
     }
    ]
+  },
+  "PFH Games 3.30": {
+   "name": "PFH Games 3.30",
+   "first_seen": "2026-12-09",
+   "original_date": "2027-01-20",
+   "current_date": "2027-01-20",
+   "released": false,
+   "released_on": null,
+   "revisions": []
   }
  },
  "history_from": "2026-06-02",
