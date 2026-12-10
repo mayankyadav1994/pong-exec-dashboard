@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-10",
+  "fvs": {
+    "ELG Game Configs": {
+      "devEnd": "2026-12-14",
+      "qaEnd": "2026-12-28",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-28",
+      "totalEstH": 624,
+      "spentH": 445
+    },
+    "ELG Website": {
+      "devEnd": "2026-12-10",
+      "qaEnd": "2026-12-24",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-24",
+      "totalEstH": 31,
+      "spentH": 40
+    },
+    "ELG Feature Backlog": {
+      "devEnd": "2027-02-24",
+      "qaEnd": "2027-03-10",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-03-10",
+      "totalEstH": 1350,
+      "spentH": 1103
+    },
+    "New Games - iGaming": {
+      "devEnd": "2028-02-15",
+      "qaEnd": "2028-02-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2028-02-29",
+      "totalEstH": 9646,
+      "spentH": 1569
+    },
+    "ELG 5.60": {
+      "devEnd": "2026-12-10",
+      "qaEnd": "2026-12-24",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-24",
+      "totalEstH": 504,
+      "spentH": 373
+    },
+    "PFH Games 3.10": {
+      "devEnd": "2026-12-10",
+      "qaEnd": "2026-12-24",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-24",
+      "totalEstH": 5,
+      "spentH": 2
+    },
+    "PFH Games 3.20": {
+      "devEnd": "2026-12-11",
+      "qaEnd": "2026-12-25",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-25",
+      "totalEstH": 2,
+      "spentH": 0
+    },
+    "ELG 6.00": {
+      "devEnd": "2026-12-10",
+      "qaEnd": "2026-12-24",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-24",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "PFH Games 3.30": {
+      "devEnd": "2026-12-11",
+      "qaEnd": "2026-12-25",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-25",
+      "totalEstH": 407,
+      "spentH": 280
+    },
+    "PFH Games 4.00": {
+      "devEnd": "2026-12-18",
+      "qaEnd": "2027-01-01",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-01",
+      "totalEstH": 230,
+      "spentH": 128
+    },
+    "PFH Games 5.00": {
+      "devEnd": "2026-12-30",
+      "qaEnd": "2027-01-13",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-13",
+      "totalEstH": 531,
+      "spentH": 376
+    },
+    "Horse Play 2.00": {
+      "devEnd": "2026-12-11",
+      "qaEnd": "2026-12-25",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-25",
+      "totalEstH": 46,
+      "spentH": 18
+    },
+    "New Features - iGaming": {
+      "devEnd": "2027-01-01",
+      "qaEnd": "2027-01-15",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-15",
+      "totalEstH": 80,
+      "spentH": 90
+    },
+    "New Games - PFH": {
+      "devEnd": "2027-02-04",
+      "qaEnd": "2027-02-18",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-02-18",
+      "totalEstH": 2426,
+      "spentH": 901
+    },
+    "PFH - Features": {
+      "devEnd": "2026-12-10",
+      "qaEnd": "2026-12-24",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-24",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "PFH Games Backlog": {
+      "devEnd": "2026-12-30",
+      "qaEnd": "2027-01-13",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-13",
+      "totalEstH": 3221,
+      "spentH": 2869
+    },
+    "PFH Services 3.00": {
+      "devEnd": "2026-12-10",
+      "qaEnd": "2026-12-24",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-24",
+      "totalEstH": 26,
+      "spentH": 30
+    },
+    "iGaming - R&D": {
+      "devEnd": "2026-12-18",
+      "qaEnd": "2027-01-01",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-01",
+      "totalEstH": 108,
+      "spentH": 73
+    }
+  }
+}
