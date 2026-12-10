@@ -34,7 +34,7 @@
           "closed_est_h": 85.8,
           "closed_spent_h": 23.3,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-09T21:27:30+00:00",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
@@ -47,7 +47,7 @@
           "closed_est_h": 81.0,
           "closed_spent_h": 136.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-09T21:27:30+00:00",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
@@ -168,11 +168,11 @@
       "name": "Antonio Tran",
       "boards": {
         "ig": {
-          "factor": 1.2176,
-          "closed_est_h": 77.2,
-          "closed_spent_h": 94.0,
+          "factor": 1.1314,
+          "closed_est_h": 101.2,
+          "closed_spent_h": 114.5,
           "sprint": "IG Sprint 21",
-          "measured_at": "2026-12-09T21:27:30+00:00",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
@@ -194,11 +194,11 @@
       "name": "Linda Zhang",
       "boards": {
         "v2": {
-          "factor": 1.56,
-          "closed_est_h": 80.0,
-          "closed_spent_h": 124.8,
+          "factor": 1.5341,
+          "closed_est_h": 82.0,
+          "closed_spent_h": 125.8,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-09T21:27:30+00:00",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
@@ -224,7 +224,7 @@
           "closed_est_h": 53.0,
           "closed_spent_h": 154.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-09T21:27:30+00:00",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
@@ -272,11 +272,11 @@
       "name": "Ehsan Mamakani",
       "boards": {
         "css": {
-          "factor": 0.8556,
-          "closed_est_h": 45.0,
-          "closed_spent_h": 38.5,
-          "sprint": "CSS Sprint 17 + IG Sprint 20",
-          "measured_at": "2026-12-04T15:08:41+00:00",
+          "factor": 0.4852,
+          "closed_est_h": 54.0,
+          "closed_spent_h": 26.2,
+          "sprint": "CSS Sprint 18 + IG Sprint 21",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
@@ -315,7 +315,7 @@
           "closed_est_h": 50.0,
           "closed_spent_h": 38.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-09T21:27:30+00:00",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
@@ -337,11 +337,11 @@
       "name": "John Di Mauro",
       "boards": {
         "dams": {
-          "factor": 0.4045,
-          "closed_est_h": 44.5,
-          "closed_spent_h": 18.0,
+          "factor": 0.5,
+          "closed_est_h": 61.0,
+          "closed_spent_h": 30.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-09T21:27:30+00:00",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
@@ -354,7 +354,7 @@
           "closed_est_h": 50.0,
           "closed_spent_h": 69.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-09T21:27:30+00:00",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
@@ -406,12 +406,12 @@
           "closed_est_h": 57.0,
           "closed_spent_h": 88.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-09T21:27:30+00:00",
+          "measured_at": "2026-12-10T23:14:12+00:00",
           "origin": "run"
         }
       }
     }
   },
-  "updated": "2026-12-09T21:27:31+00:00",
+  "updated": "2026-12-10T23:14:13+00:00",
   "_note": "Estimate-bias factors (closed spent / closed estimate) per person per board. Written by sprint_load.py; carried forward when a person has < 40h closed this sprint."
 }
