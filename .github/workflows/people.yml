@@ -2,10 +2,10 @@ name: People
 
 on:
   schedule:
-    # 07:15 UTC — after the Game Pipeline (06:00, its velocity forecast feeds the
-    # plan) and the Roadmap (06:45, its cards label each project). Shares their
-    # concurrency group so the commits serialize cleanly.
-    - cron: "15 7 * * *"
+    # Every 2 hours at :15 UTC (01:15, 03:15 … 07:15 … 23:15). One daily run
+    # wasn't enough: GitHub starts scheduled runs on this repo 2–21h late
+    # (seen Nov–Dec 2026), so the "morning" page often held last night's data.
+    - cron: "15 1-23/2 * * *"
   workflow_dispatch:
   push:
     # Rebuild straight away when the builder, template, nav config or the PMO
@@ -18,8 +18,12 @@ on:
       - "shared/plan_rules.py"
       - "config/roadmap.json"
 
+# Own group, not refresh-dashboards: that group has a single pending slot, so a
+# run this frequent would cancel the other dashboards' once-a-day refresh. Only
+# this workflow writes people/people.html; a newer People run replacing a
+# waiting one is fine. The push below retries for the rare simultaneous push.
 concurrency:
-  group: refresh-dashboards
+  group: people-refresh
   cancel-in-progress: false
 
 permissions:
@@ -77,5 +81,11 @@ jobs:
             exit 0
           fi
           git commit -m "chore: people refresh $(date -u +%Y-%m-%d)"
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          git push
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push; then
+              exit 0
+            fi
+            echo "Push attempt $i failed (another dashboard pushed at the same time); retrying."
+            sleep $((i * 15))
+          done
+          exit 1
