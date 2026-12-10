@@ -65,6 +65,11 @@
    "first_seen": "2026-11-25",
    "original": "2026-11-24"
   },
+  "CS TH 7.12": {
+   "current": "2026-12-16",
+   "first_seen": "2026-12-10",
+   "original": "2026-12-16"
+  },
   "CS VGTC 7.00": {
    "current": "2026-05-06",
    "first_seen": "2026-11-17",
@@ -116,7 +121,7 @@
    "original": "2026-04-30"
   },
   "PFH2 Services 5.00": {
-   "current": "2026-12-31",
+   "current": "2027-01-28",
    "first_seen": "2026-12-01",
    "original": "2026-12-31"
   },
@@ -261,6 +266,11 @@
    "current": "2026-12-11",
    "first_seen": "2026-11-23",
    "original": "2026-12-11"
+  },
+  "ELG 6.00": {
+   "current": "2026-12-31",
+   "first_seen": "2026-12-10",
+   "original": "2026-12-31"
   },
   "Horse Play 1.00": {
    "current": "2026-09-28",
