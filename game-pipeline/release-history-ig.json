@@ -911,9 +911,15 @@
    "first_seen": "2026-11-20",
    "original_date": "2026-12-11",
    "current_date": "2026-12-11",
-   "released": false,
-   "released_on": null,
-   "revisions": []
+   "released": true,
+   "released_on": "2026-12-11",
+   "revisions": [
+    {
+     "observed": "2026-12-11",
+     "to": "2026-12-11",
+     "kind": "released"
+    }
+   ]
   },
   "PFH Games 3.20": {
    "name": "PFH Games 3.20",
@@ -944,6 +950,24 @@
    "first_seen": "2026-12-09",
    "original_date": "2027-01-20",
    "current_date": "2027-01-20",
+   "released": false,
+   "released_on": null,
+   "revisions": []
+  },
+  "ELG 5.61": {
+   "name": "ELG 5.61",
+   "first_seen": "2026-12-11",
+   "original_date": "2026-12-14",
+   "current_date": "2026-12-14",
+   "released": false,
+   "released_on": null,
+   "revisions": []
+  },
+  "PFH Games 3.01": {
+   "name": "PFH Games 3.01",
+   "first_seen": "2026-12-11",
+   "original_date": "2026-12-14",
+   "current_date": "2026-12-14",
    "released": false,
    "released_on": null,
    "revisions": []
