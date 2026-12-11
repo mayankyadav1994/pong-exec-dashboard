@@ -501,6 +501,10 @@
     "date": "2026-11-12",
     "orig_hours_by_key": {}
   },
+  "ELG 5.61": {
+    "date": "2026-12-11",
+    "orig_hours_by_key": {}
+  },
   "ELG 6.00": {
     "date": "2026-12-10",
     "orig_hours_by_key": {}
@@ -1978,6 +1982,12 @@
       "IG-5278": 2.0,
       "IG-5291": 80.0,
       "IG-5568": 8.0
+    }
+  },
+  "PFH Games 3.01": {
+    "date": "2026-12-11",
+    "orig_hours_by_key": {
+      "IG-10655": 5.0
     }
   },
   "PFH Games 3.10": {
