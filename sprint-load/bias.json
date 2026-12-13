@@ -21,7 +21,7 @@
           "closed_est_h": 43.0,
           "closed_spent_h": 21.0,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -34,7 +34,7 @@
           "closed_est_h": 85.8,
           "closed_spent_h": 23.3,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -47,7 +47,7 @@
           "closed_est_h": 81.0,
           "closed_spent_h": 136.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -99,7 +99,7 @@
           "closed_est_h": 59.0,
           "closed_spent_h": 74.0,
           "sprint": "IG Sprint 21",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -172,7 +172,7 @@
           "closed_est_h": 113.2,
           "closed_spent_h": 127.0,
           "sprint": "IG Sprint 21",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -198,7 +198,7 @@
           "closed_est_h": 82.0,
           "closed_spent_h": 125.8,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -224,7 +224,7 @@
           "closed_est_h": 53.0,
           "closed_spent_h": 154.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -276,7 +276,7 @@
           "closed_est_h": 70.0,
           "closed_spent_h": 44.2,
           "sprint": "CSS Sprint 18 + IG Sprint 21",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -315,7 +315,7 @@
           "closed_est_h": 50.0,
           "closed_spent_h": 38.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -341,7 +341,7 @@
           "closed_est_h": 62.5,
           "closed_spent_h": 32.0,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -354,7 +354,7 @@
           "closed_est_h": 50.0,
           "closed_spent_h": 69.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
@@ -406,12 +406,12 @@
           "closed_est_h": 81.0,
           "closed_spent_h": 113.0,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-12T22:32:49+00:00",
+          "measured_at": "2026-12-13T21:59:39+00:00",
           "origin": "run"
         }
       }
     }
   },
-  "updated": "2026-12-12T22:32:50+00:00",
+  "updated": "2026-12-13T21:59:40+00:00",
   "_note": "Estimate-bias factors (closed spent / closed estimate) per person per board. Written by sprint_load.py; carried forward when a person has < 40h closed this sprint."
 }
