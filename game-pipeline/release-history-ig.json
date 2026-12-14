@@ -967,7 +967,29 @@
    "name": "PFH Games 3.01",
    "first_seen": "2026-12-11",
    "original_date": "2026-12-14",
-   "current_date": "2026-12-14",
+   "current_date": "2026-12-11",
+   "released": true,
+   "released_on": "2026-12-11",
+   "revisions": [
+    {
+     "observed": "2026-12-14",
+     "from": "2026-12-14",
+     "to": "2026-12-11",
+     "kind": "moved",
+     "slip_days": -3
+    },
+    {
+     "observed": "2026-12-14",
+     "to": "2026-12-11",
+     "kind": "released"
+    }
+   ]
+  },
+  "ELG 6.00": {
+   "name": "ELG 6.00",
+   "first_seen": "2026-12-14",
+   "original_date": "2026-12-31",
+   "current_date": "2026-12-31",
    "released": false,
    "released_on": null,
    "revisions": []
