@@ -7,8 +7,8 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": "2026-12-31",
-      "totalEstH": 627,
-      "spentH": 452
+      "totalEstH": 628,
+      "spentH": 453
     },
     "ELG Website": {
       "devEnd": "2026-12-15",
@@ -16,7 +16,7 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": "2026-12-29",
-      "totalEstH": 31,
+      "totalEstH": 55,
       "spentH": 40
     },
     "ELG Feature Backlog": {
@@ -37,15 +37,6 @@
       "totalEstH": 8307,
       "spentH": 1418
     },
-    "PFH Games 3.10": {
-      "devEnd": "2026-12-15",
-      "qaEnd": "2026-12-29",
-      "lab1End": null,
-      "pilotEnd": null,
-      "finalEnd": "2026-12-29",
-      "totalEstH": 5,
-      "spentH": 2
-    },
     "ELG 5.61": {
       "devEnd": "2026-12-15",
       "qaEnd": "2026-12-29",
@@ -54,6 +45,15 @@
       "finalEnd": "2026-12-29",
       "totalEstH": 0,
       "spentH": 0
+    },
+    "PFH Games 3.10": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-29",
+      "totalEstH": 5,
+      "spentH": 2
     },
     "PFH Games 3.20": {
       "devEnd": "2026-12-16",
@@ -71,16 +71,16 @@
       "pilotEnd": null,
       "finalEnd": "2027-01-11",
       "totalEstH": 180,
-      "spentH": 191
+      "spentH": 193
     },
     "PFH Games 3.30": {
-      "devEnd": "2026-12-17",
-      "qaEnd": "2026-12-31",
+      "devEnd": "2026-12-22",
+      "qaEnd": "2027-01-05",
       "lab1End": null,
       "pilotEnd": null,
-      "finalEnd": "2026-12-31",
-      "totalEstH": 407,
-      "spentH": 285
+      "finalEnd": "2027-01-05",
+      "totalEstH": 614,
+      "spentH": 397
     },
     "PFH Games 4.00": {
       "devEnd": "2026-12-23",
@@ -88,8 +88,8 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": "2027-01-06",
-      "totalEstH": 230,
-      "spentH": 128
+      "totalEstH": 254,
+      "spentH": 131
     },
     "PFH Games 5.00": {
       "devEnd": "2026-12-31",
@@ -115,17 +115,17 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": "2027-01-18",
-      "totalEstH": 80,
-      "spentH": 92
+      "totalEstH": 344,
+      "spentH": 166
     },
     "New Games - PFH": {
-      "devEnd": "2027-03-05",
-      "qaEnd": "2027-03-19",
+      "devEnd": "2027-03-04",
+      "qaEnd": "2027-03-18",
       "lab1End": null,
       "pilotEnd": null,
-      "finalEnd": "2027-03-19",
-      "totalEstH": 3730,
-      "spentH": 1161
+      "finalEnd": "2027-03-18",
+      "totalEstH": 3524,
+      "spentH": 1060
     },
     "PFH - Features": {
       "devEnd": "2026-12-15",
