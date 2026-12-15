@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-15",
+  "fvs": {
+    "CS VGTC 7.11": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-29",
+      "totalEstH": 0,
+      "spentH": 7
+    },
+    "PFH Services 3.00": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-29",
+      "totalEstH": 2,
+      "spentH": 2
+    },
+    "CS TH 7.12": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-29",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "CS GCP 2.30": {
+      "devEnd": "2026-12-18",
+      "qaEnd": "2027-01-01",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-01",
+      "totalEstH": 78,
+      "spentH": 74
+    },
+    "CS GCP 2.40": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-29",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "Central Server 1.00": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-29",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "PFH2 Services 5.00": {
+      "devEnd": "2026-12-17",
+      "qaEnd": "2026-12-31",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-31",
+      "totalEstH": 1655,
+      "spentH": 1774
+    },
+    "PFH2 Services 5.10": {
+      "devEnd": "2026-12-17",
+      "qaEnd": "2026-12-31",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-31",
+      "totalEstH": 32,
+      "spentH": 24
+    },
+    "CRM Backlog": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-29",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "CS BD 1.00": {
+      "devEnd": "2027-02-01",
+      "qaEnd": "2027-02-15",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-02-15",
+      "totalEstH": 654,
+      "spentH": 381
+    },
+    "CS GCP 3.00": {
+      "devEnd": "2026-12-31",
+      "qaEnd": "2027-01-14",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-14",
+      "totalEstH": 132,
+      "spentH": 12
+    },
+    "CS TH 8.00": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-29",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "CS VGTC 8.00": {
+      "devEnd": "2026-12-17",
+      "qaEnd": "2026-12-31",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2026-12-31",
+      "totalEstH": 16,
+      "spentH": 30
+    }
+  }
+}
