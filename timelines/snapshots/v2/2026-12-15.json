@@ -16,8 +16,8 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": null,
-      "totalEstH": 27880,
-      "spentH": 11309
+      "totalEstH": 27888,
+      "spentH": 11324
     },
     "V2 C2 Backlog": {
       "devEnd": "2026-12-22",
@@ -82,6 +82,15 @@
       "totalEstH": 0,
       "spentH": 0
     },
+    "V2 C2 5.30": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-31",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 0,
+      "spentH": 0
+    },
     "V2 P2P 16.10": {
       "devEnd": "2026-12-22",
       "qaEnd": "2027-01-08",
@@ -91,23 +100,14 @@
       "totalEstH": 64,
       "spentH": 99
     },
-    "V2 C2 5.30": {
-      "devEnd": "2027-01-12",
-      "qaEnd": "2027-01-26",
-      "lab1End": null,
-      "pilotEnd": null,
-      "finalEnd": null,
-      "totalEstH": 174,
-      "spentH": 26
-    },
     "V2 P2P 16.20": {
-      "devEnd": "2026-12-30",
-      "qaEnd": "2027-01-14",
+      "devEnd": "2026-12-23",
+      "qaEnd": "2027-01-11",
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": null,
-      "totalEstH": 71,
-      "spentH": 61
+      "totalEstH": 75,
+      "spentH": 68
     },
     "V2 P2P 16.30": {
       "devEnd": "2027-01-14",
@@ -117,6 +117,15 @@
       "finalEnd": null,
       "totalEstH": 1174,
       "spentH": 1744
+    },
+    "V2 C2 5.40": {
+      "devEnd": "2027-01-12",
+      "qaEnd": "2027-01-26",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 174,
+      "spentH": 26
     },
     "V2 PT 13.50": {
       "devEnd": "2026-12-21",
