@@ -34,17 +34,8 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": "2028-02-22",
-      "totalEstH": 8307,
-      "spentH": 1418
-    },
-    "ELG 5.61": {
-      "devEnd": "2026-12-15",
-      "qaEnd": "2026-12-29",
-      "lab1End": null,
-      "pilotEnd": null,
-      "finalEnd": "2026-12-29",
-      "totalEstH": 0,
-      "spentH": 0
+      "totalEstH": 8301,
+      "spentH": 1420
     },
     "PFH Games 3.10": {
       "devEnd": "2026-12-15",
@@ -124,8 +115,8 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": "2027-03-18",
-      "totalEstH": 3524,
-      "spentH": 1060
+      "totalEstH": 3518,
+      "spentH": 1062
     },
     "PFH - Features": {
       "devEnd": "2026-12-15",
