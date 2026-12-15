@@ -8,7 +8,7 @@
       "pilotEnd": "2027-03-08",
       "finalEnd": "2027-04-05",
       "totalEstH": 1456,
-      "spentH": 1232
+      "spentH": 1234
     },
     "New Games": {
       "devEnd": "2030-04-05",
@@ -17,7 +17,7 @@
       "pilotEnd": null,
       "finalEnd": null,
       "totalEstH": 27888,
-      "spentH": 11324
+      "spentH": 11327
     },
     "V2 C2 Backlog": {
       "devEnd": "2026-12-22",
@@ -82,15 +82,6 @@
       "totalEstH": 0,
       "spentH": 0
     },
-    "V2 C2 5.30": {
-      "devEnd": "2026-12-15",
-      "qaEnd": "2026-12-31",
-      "lab1End": null,
-      "pilotEnd": null,
-      "finalEnd": null,
-      "totalEstH": 0,
-      "spentH": 0
-    },
     "V2 P2P 16.10": {
       "devEnd": "2026-12-22",
       "qaEnd": "2027-01-08",
@@ -99,6 +90,15 @@
       "finalEnd": null,
       "totalEstH": 64,
       "spentH": 99
+    },
+    "V2 C2 5.30": {
+      "devEnd": "2026-12-15",
+      "qaEnd": "2026-12-31",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 0,
+      "spentH": 0
     },
     "V2 P2P 16.20": {
       "devEnd": "2026-12-23",
