@@ -16,8 +16,8 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": null,
-      "totalEstH": 27792,
-      "spentH": 11357
+      "totalEstH": 27776,
+      "spentH": 11368
     },
     "V2 C2 Backlog": {
       "devEnd": "2026-12-23",
@@ -97,8 +97,8 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": null,
-      "totalEstH": 0,
-      "spentH": 0
+      "totalEstH": 8,
+      "spentH": 4
     },
     "V2 P2P 16.20": {
       "devEnd": "2026-12-24",
@@ -107,7 +107,7 @@
       "pilotEnd": null,
       "finalEnd": null,
       "totalEstH": 75,
-      "spentH": 68
+      "spentH": 69
     },
     "V2 P2P 16.30": {
       "devEnd": "2027-01-15",
