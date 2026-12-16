@@ -16,10 +16,18 @@
    "name": "V2 HHR 3.20",
    "first_seen": "2026-11-25",
    "original_date": "2026-10-30",
-   "current_date": "2026-10-30",
+   "current_date": "2026-12-01",
    "released": false,
    "released_on": null,
-   "revisions": []
+   "revisions": [
+    {
+     "observed": "2026-12-16",
+     "from": "2026-10-30",
+     "to": "2026-12-01",
+     "kind": "moved",
+     "slip_days": 32
+    }
+   ]
   },
   "V2 P2P 16.00": {
    "name": "V2 P2P 16.00",
@@ -81,19 +89,34 @@
    "name": "V2 P2P 16.10",
    "first_seen": "2026-12-05",
    "original_date": "2026-12-31",
-   "current_date": "2026-12-31",
+   "current_date": "2026-12-18",
    "released": false,
    "released_on": null,
-   "revisions": []
+   "revisions": [
+    {
+     "observed": "2026-12-16",
+     "from": "2026-12-31",
+     "to": "2026-12-18",
+     "kind": "moved",
+     "slip_days": -13
+    }
+   ]
   },
   "V2 P2P 16.30": {
    "name": "V2 P2P 16.30",
    "first_seen": "2026-12-14",
-   "original_date": null,
-   "current_date": null,
+   "original_date": "2027-01-28",
+   "current_date": "2027-01-28",
    "released": false,
    "released_on": null,
-   "revisions": []
+   "revisions": [
+    {
+     "observed": "2026-12-16",
+     "from": null,
+     "to": "2027-01-28",
+     "kind": "planned"
+    }
+   ]
   }
  }
 }
