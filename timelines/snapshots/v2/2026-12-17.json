@@ -1,15 +1,6 @@
 {
   "date": "2026-12-17",
   "fvs": {
-    "V2 PT 14.00": {
-      "devEnd": "2026-12-24",
-      "qaEnd": "2027-01-26",
-      "lab1End": "2027-02-24",
-      "pilotEnd": "2027-03-10",
-      "finalEnd": "2027-04-07",
-      "totalEstH": 1479,
-      "spentH": 1251
-    },
     "New Games": {
       "devEnd": "2030-04-09",
       "qaEnd": "2030-04-23",
@@ -17,11 +8,11 @@
       "pilotEnd": null,
       "finalEnd": null,
       "totalEstH": 27750,
-      "spentH": 11404
+      "spentH": 11412
     },
     "V2 C2 Backlog": {
-      "devEnd": "2026-12-24",
-      "qaEnd": "2027-01-12",
+      "devEnd": "2026-12-17",
+      "qaEnd": "2027-01-05",
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": null,
@@ -29,8 +20,8 @@
       "spentH": 625
     },
     "V2 P2P Backlog": {
-      "devEnd": "2027-01-25",
-      "qaEnd": "2027-02-08",
+      "devEnd": "2027-01-22",
+      "qaEnd": "2027-02-05",
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": null,
@@ -47,8 +38,8 @@
       "spentH": 214
     },
     "V2 SW Backlog": {
-      "devEnd": "2026-12-29",
-      "qaEnd": "2027-01-13",
+      "devEnd": "2026-12-18",
+      "qaEnd": "2027-01-06",
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": null,
@@ -73,6 +64,15 @@
       "totalEstH": 38,
       "spentH": 30
     },
+    "V2 SW 16.12": {
+      "devEnd": "2026-12-17",
+      "qaEnd": "2027-01-05",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 0,
+      "spentH": 0
+    },
     "V2 P2P 16.10": {
       "devEnd": "2026-12-17",
       "qaEnd": "2027-01-05",
@@ -89,25 +89,25 @@
       "pilotEnd": null,
       "finalEnd": null,
       "totalEstH": 10,
-      "spentH": 6
-    },
-    "V2 SW 16.12": {
-      "devEnd": "2026-12-17",
-      "qaEnd": "2027-01-05",
-      "lab1End": null,
-      "pilotEnd": null,
-      "finalEnd": null,
-      "totalEstH": 0,
-      "spentH": 0
+      "spentH": 14
     },
     "V2 P2P 16.20": {
-      "devEnd": "2026-12-29",
-      "qaEnd": "2027-01-13",
+      "devEnd": "2026-12-18",
+      "qaEnd": "2027-01-06",
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": null,
       "totalEstH": 75,
       "spentH": 69
+    },
+    "V2 PT 14.00": {
+      "devEnd": "2027-01-18",
+      "qaEnd": "2027-02-16",
+      "lab1End": "2027-03-16",
+      "pilotEnd": "2027-03-30",
+      "finalEnd": "2027-04-27",
+      "totalEstH": 1479,
+      "spentH": 1251
     },
     "V2 P2P 16.30": {
       "devEnd": "2027-01-18",
@@ -115,7 +115,7 @@
       "lab1End": null,
       "pilotEnd": null,
       "finalEnd": null,
-      "totalEstH": 1174,
+      "totalEstH": 1214,
       "spentH": 1744
     },
     "V2 C2 5.40": {
