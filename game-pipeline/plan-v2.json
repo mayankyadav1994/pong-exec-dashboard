@@ -90,7 +90,10 @@
     "Game: 3 Chili Riches",
     "Game: Steampunk Fortune 2",
     "Game: Neon Break",
-    "Game: Northern Buffalo Fortune 2 [V]"
+    "Game: Northern Buffalo Fortune 2 [V]",
+    "Game: Fortune of Z",
+    "Game: Enchanted East [V]",
+    "Game: Firecracker Frenzy [V]"
   ],
   "notes": {
     "V2-22808": [
@@ -248,5 +251,5 @@
     "velocities": {}
   },
   "updated_by": "mayankyadav1994",
-  "updated_at": "2026-12-18 20:42"
+  "updated_at": "2026-12-18 20:43"
 }
