@@ -285,7 +285,7 @@
    "name": "V2 HHR 3.20",
    "first_seen": "2026-07-04",
    "original_date": "2026-10-30",
-   "current_date": "2026-12-01",
+   "current_date": "2027-02-25",
    "released": false,
    "released_on": null,
    "revisions": [
@@ -301,6 +301,13 @@
      "to": "2026-12-01",
      "kind": "moved",
      "slip_days": 32
+    },
+    {
+     "observed": "2026-12-18",
+     "from": "2026-12-01",
+     "to": "2027-02-25",
+     "kind": "moved",
+     "slip_days": 86
     }
    ]
   },
