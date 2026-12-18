@@ -4,11 +4,11 @@
       "name": "Roopesh Nair Perayil",
       "boards": {
         "dams": {
-          "factor": 0.734,
-          "closed_est_h": 47.0,
-          "closed_spent_h": 34.5,
+          "factor": 0.7636,
+          "closed_est_h": 55.0,
+          "closed_spent_h": 42.0,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -21,7 +21,7 @@
           "closed_est_h": 89.0,
           "closed_spent_h": 53.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -30,11 +30,11 @@
       "name": "Christopher Coey",
       "boards": {
         "dams": {
-          "factor": 0.3527,
-          "closed_est_h": 101.8,
-          "closed_spent_h": 35.9,
+          "factor": 0.4745,
+          "closed_est_h": 109.8,
+          "closed_spent_h": 52.1,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -47,7 +47,7 @@
           "closed_est_h": 81.0,
           "closed_spent_h": 136.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -56,11 +56,11 @@
       "name": "James Zhang",
       "boards": {
         "dams": {
-          "factor": 0.7917,
-          "closed_est_h": 96.0,
-          "closed_spent_h": 76.0,
-          "sprint": "V2 Sprint 15 + IG Sprint 21 + V2 Sprint 16",
-          "measured_at": "2026-12-07T20:52:58+00:00",
+          "factor": 0.3535,
+          "closed_est_h": 198.0,
+          "closed_spent_h": 70.0,
+          "sprint": "V2 Sprint 16 + IG Sprint 21",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -95,11 +95,11 @@
       "name": "Avtar Hothi",
       "boards": {
         "ig": {
-          "factor": 1.3085,
-          "closed_est_h": 181.5,
-          "closed_spent_h": 237.5,
+          "factor": 1.2624,
+          "closed_est_h": 218.0,
+          "closed_spent_h": 275.2,
           "sprint": "IG Sprint 21 + CSS Sprint 18",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -155,11 +155,11 @@
       "name": "Jason Huang",
       "boards": {
         "ig": {
-          "factor": 0.4881,
+          "factor": 0.5536,
           "closed_est_h": 84.0,
-          "closed_spent_h": 41.0,
+          "closed_spent_h": 46.5,
           "sprint": "IG Sprint 21 + CSS Sprint 18",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -168,11 +168,11 @@
       "name": "Antonio Tran",
       "boards": {
         "ig": {
-          "factor": 1.1219,
-          "closed_est_h": 113.2,
-          "closed_spent_h": 127.0,
+          "factor": 1.1195,
+          "closed_est_h": 142.2,
+          "closed_spent_h": 159.2,
           "sprint": "IG Sprint 21 + CSS Sprint 18",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -194,11 +194,11 @@
       "name": "Linda Zhang",
       "boards": {
         "v2": {
-          "factor": 1.5341,
-          "closed_est_h": 82.0,
-          "closed_spent_h": 125.8,
+          "factor": 1.4167,
+          "closed_est_h": 96.0,
+          "closed_spent_h": 136.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -211,7 +211,7 @@
           "closed_est_h": 40.0,
           "closed_spent_h": 40.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -224,7 +224,7 @@
           "closed_est_h": 53.0,
           "closed_spent_h": 154.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -246,11 +246,11 @@
       "name": "Aleksey Vorotilin",
       "boards": {
         "v2": {
-          "factor": 0.9154,
-          "closed_est_h": 65.0,
-          "closed_spent_h": 59.5,
+          "factor": 1.1652,
+          "closed_est_h": 115.0,
+          "closed_spent_h": 134.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -276,7 +276,7 @@
           "closed_est_h": 88.0,
           "closed_spent_h": 62.8,
           "sprint": "CSS Sprint 18 + IG Sprint 21",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -289,7 +289,7 @@
           "closed_est_h": 54.0,
           "closed_spent_h": 66.0,
           "sprint": "CSS Sprint 18 + IG Sprint 21",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -315,7 +315,7 @@
           "closed_est_h": 50.0,
           "closed_spent_h": 38.0,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -337,11 +337,11 @@
       "name": "John Di Mauro",
       "boards": {
         "dams": {
-          "factor": 0.5976,
-          "closed_est_h": 84.0,
-          "closed_spent_h": 50.2,
+          "factor": 0.5954,
+          "closed_est_h": 87.0,
+          "closed_spent_h": 51.8,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -350,11 +350,11 @@
       "name": "Jen Johnson",
       "boards": {
         "dams": {
-          "factor": 1.39,
-          "closed_est_h": 50.0,
-          "closed_spent_h": 69.5,
+          "factor": 1.5724,
+          "closed_est_h": 76.0,
+          "closed_spent_h": 119.5,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -402,11 +402,11 @@
       "name": "Amanda Langford",
       "boards": {
         "dams": {
-          "factor": 1.3951,
-          "closed_est_h": 81.0,
-          "closed_spent_h": 113.0,
+          "factor": 1.1938,
+          "closed_est_h": 97.0,
+          "closed_spent_h": 115.8,
           "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -415,11 +415,11 @@
       "name": "Raj Patel",
       "boards": {
         "ig": {
-          "factor": 0.9917,
-          "closed_est_h": 60.5,
-          "closed_spent_h": 60.0,
+          "factor": 0.9919,
+          "closed_est_h": 61.5,
+          "closed_spent_h": 61.0,
           "sprint": "IG Sprint 21 + CSS Sprint 18",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -428,11 +428,11 @@
       "name": "Raman Singh",
       "boards": {
         "ig": {
-          "factor": 1.5078,
-          "closed_est_h": 103.0,
-          "closed_spent_h": 155.3,
+          "factor": 1.4584,
+          "closed_est_h": 113.0,
+          "closed_spent_h": 164.8,
           "sprint": "IG Sprint 21 + CSS Sprint 18",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
@@ -445,12 +445,12 @@
           "closed_est_h": 47.5,
           "closed_spent_h": 50.2,
           "sprint": "V2 Sprint 16",
-          "measured_at": "2026-12-17T13:33:20+00:00",
+          "measured_at": "2026-12-18T13:06:19+00:00",
           "origin": "run"
         }
       }
     }
   },
-  "updated": "2026-12-17T13:33:21+00:00",
+  "updated": "2026-12-18T13:06:20+00:00",
   "_note": "Estimate-bias factors (closed spent / closed estimate) per person per board. Written by sprint_load.py; carried forward when a person has < 40h closed this sprint."
 }
