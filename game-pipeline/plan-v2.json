@@ -1,13 +1,11 @@
 {
   "order": [
-    "Game: Nordic Paws",
     "Game: Fortune of Z",
     "Game: Wildlife Safari Gold",
     "Game: Enchanted East [V]",
     "Game: Firecracker Frenzy [V]",
     "Game: Steampunk Fortune 2",
     "Game: Neon Break",
-    "Game: Canada Eh Part Deux",
     "Game: Northern Buffalo Fortune 2 [V]",
     "Game: 3 Chili Riches",
     "Game: Blue Bird Bonus Extreme [V]",
@@ -18,61 +16,45 @@
     "Game: Golden Bank Safe",
     "Game: Monster Cake Smash",
     "Game: Viking Blox",
-    "Game: Devil's Delight",
     "Game: Devil's Mischief",
     "Game: Hell's Outlaw",
     "Game: Piggy's Kingdom",
-    "Game: Fruit Splitter",
     "Game: Fangs of Fortune",
     "Game: Quick Wins Fortune [V]",
-    "Game: Flaming Skulls [V]",
     "Game: Viking Blox 2",
     "Game: Canada Eh",
     "Game: Northern Buffalo",
     "Game: Northern Buffalo Fortune [V]",
     "Game: Lantern's Rising- Vertical",
-    "Game: Pharaoh's Quest",
-    "Game: Hollow Graves of Riches",
-    "Game: Grand Prosperity",
-    "Game: Jewels of Cleopatra",
     "Game: Tiger Hunt [V]",
-    "Game: Sword of Z Nudge",
-    "Game: Blade of Fortune",
-    "Game: Viking’s Voyage of Fortune"
+    "Game: Franken Shock",
+    "Game: TinkerBots Treasure [V]",
+    "Game: Hector's Hellfire",
+    "Game: Diamond Factory",
+    "Game: Strike Forge Boost [V]",
+    "Game: Snow Bird Bonus Extreme [V]",
+    "Game: Sizzling Deluxe [V]",
+    "Game: Triple Sugar Crush",
+    "Game: Piggies Go Big!",
+    "Game: Full Steam Fortunes [V]",
+    "Game: Alice in Wonderland"
   ],
   "status": {
-    "Game: Nordic Paws": "Signed off",
     "Game: Fortune of Z": "In Review",
     "Game: Wildlife Safari Gold": "In Review",
     "Game: Enchanted East [V]": "In Review",
-    "Game: Firecracker Frenzy [V]": "In Review",
-    "Game: Birthday Bash [V]": "In Progress",
+    "Game: 3 Chili Riches": "In Progress",
     "Game: Monster Cake Smash": "On Hold",
-    "Game: Viking Blox": "On Hold",
-    "Game: Devil's Delight": "In Progress",
-    "Game: Devil's Mischief": "Signed off",
-    "Game: Hell's Outlaw": "In Progress",
     "Game: Piggy's Kingdom": "In Progress",
-    "Game: Fruit Splitter": "In QA",
     "Game: Fangs of Fortune": "On Hold",
-    "Game: Northern Buffalo Fortune [V]": "Signed Off",
-    "Game: Lantern's Rising- Vertical": "In QA"
+    "Game: Northern Buffalo Fortune [V]": "Signed Off"
   },
   "stage": {
-    "Game: Fortune of Z": "dev",
     "Game: Wildlife Safari Gold": "math",
-    "Game: Firecracker Frenzy [V]": "dev",
-    "Game: Steampunk Fortune 2": "math",
     "Game: Neon Break": "math",
-    "Game: Fall of Pompeii: Triple Link": "dev",
-    "Game: Steampunk Fortune": "math",
-    "Game: Birthday Bash [V]": "art",
+    "Game: 3 Chili Riches": "art",
     "Game: Western Grand Express": "concept",
-    "Game: Golden Bank Safe": "dev",
-    "Game: Monster Cake Smash": "design",
-    "Game: Devil's Delight": "art",
-    "Game: Devil's Mischief": "concept",
-    "Game: Fruit Splitter": "qa"
+    "Game: Monster Cake Smash": "design"
   },
   "sizes": {
     "Game: Enchanted East [V]": {
@@ -143,9 +125,9 @@
     "V2-31951",
     "V2-31477",
     "V2-30536",
-    "V2-31019",
     "V2-31091",
-    "V2-31165"
+    "V2-31165",
+    "V2-31019"
   ],
   "config": {
     "statuses": [
@@ -258,5 +240,5 @@
     "velocities": {}
   },
   "updated_by": "mayankyadav1994",
-  "updated_at": "2026-10-01 18:12"
+  "updated_at": "2026-12-18 20:32"
 }
