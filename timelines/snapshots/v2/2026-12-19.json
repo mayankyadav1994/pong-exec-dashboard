@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-19",
+  "fvs": {
+    "New Games": {
+      "devEnd": "2030-04-10",
+      "qaEnd": "2030-04-24",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 27710,
+      "spentH": 11451
+    },
+    "V2 C2 Backlog": {
+      "devEnd": "2026-12-19",
+      "qaEnd": "2027-01-06",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 685,
+      "spentH": 625
+    },
+    "V2 P2P Backlog": {
+      "devEnd": "2027-01-25",
+      "qaEnd": "2027-02-08",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 1981,
+      "spentH": 2516
+    },
+    "V2 PT Backlog": {
+      "devEnd": "2026-12-19",
+      "qaEnd": "2027-01-06",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 152,
+      "spentH": 214
+    },
+    "V2 SW Backlog": {
+      "devEnd": "2026-12-21",
+      "qaEnd": "2027-01-07",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 68,
+      "spentH": 81
+    },
+    "V2 HHR 3.20": {
+      "devEnd": "2027-01-19",
+      "qaEnd": "2027-02-02",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 128,
+      "spentH": 49
+    },
+    "Dev Test": {
+      "devEnd": "2026-12-19",
+      "qaEnd": "2027-01-06",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 38,
+      "spentH": 30
+    },
+    "V2 SW 16.12": {
+      "devEnd": "2026-12-19",
+      "qaEnd": "2027-01-06",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "V2 P2P 16.10": {
+      "devEnd": "2026-12-19",
+      "qaEnd": "2027-01-06",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 64,
+      "spentH": 99
+    },
+    "V2 C2 5.30": {
+      "devEnd": "2026-12-19",
+      "qaEnd": "2027-01-06",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 12,
+      "spentH": 15
+    },
+    "V2 P2P 16.20": {
+      "devEnd": "2026-12-21",
+      "qaEnd": "2027-01-07",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 77,
+      "spentH": 71
+    },
+    "V2 PT 14.00": {
+      "devEnd": "2027-01-19",
+      "qaEnd": "2027-02-17",
+      "lab1End": "2027-03-17",
+      "pilotEnd": "2027-03-31",
+      "finalEnd": "2027-04-28",
+      "totalEstH": 1510,
+      "spentH": 1255
+    },
+    "V2 P2P 16.30": {
+      "devEnd": "2027-02-04",
+      "qaEnd": "2027-02-19",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 1214,
+      "spentH": 1744
+    },
+    "V2 C2 5.40": {
+      "devEnd": "2027-01-15",
+      "qaEnd": "2027-01-29",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 174,
+      "spentH": 26
+    },
+    "V2 PT 13.50": {
+      "devEnd": "2026-12-22",
+      "qaEnd": "2027-01-08",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": null,
+      "totalEstH": 40,
+      "spentH": 48
+    }
+  }
+}
