@@ -124,6 +124,15 @@
      "kind": "planned"
     }
    ]
+  },
+  "V2 SW 16.12": {
+   "name": "V2 SW 16.12",
+   "first_seen": "2026-12-19",
+   "original_date": "2026-12-23",
+   "current_date": "2026-12-23",
+   "released": false,
+   "released_on": null,
+   "revisions": []
   }
  }
 }
