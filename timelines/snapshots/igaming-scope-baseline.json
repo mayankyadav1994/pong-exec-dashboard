@@ -571,6 +571,10 @@
       "IG-9814": 0.0
     }
   },
+  "ELG 5.90": {
+    "date": "2026-12-22",
+    "orig_hours_by_key": {}
+  },
   "ELG 6.00": {
     "date": "2026-12-10",
     "orig_hours_by_key": {}
