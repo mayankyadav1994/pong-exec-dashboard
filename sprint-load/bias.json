@@ -8,7 +8,7 @@
           "closed_est_h": 45.0,
           "closed_spent_h": 33.5,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -17,11 +17,11 @@
       "name": "Joel Kazmi",
       "boards": {
         "dams": {
-          "factor": 0.6022,
-          "closed_est_h": 90.0,
-          "closed_spent_h": 54.2,
-          "sprint": "V2 Sprint 16 + IG Sprint 21",
-          "measured_at": "2026-12-20T12:42:13+00:00",
+          "factor": 0.5524,
+          "closed_est_h": 42.0,
+          "closed_spent_h": 23.2,
+          "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -47,7 +47,7 @@
           "closed_est_h": 81.0,
           "closed_spent_h": 136.5,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -194,11 +194,11 @@
       "name": "Linda Zhang",
       "boards": {
         "v2": {
-          "factor": 1.4,
-          "closed_est_h": 100.0,
-          "closed_spent_h": 140.0,
+          "factor": 1.2209,
+          "closed_est_h": 129.0,
+          "closed_spent_h": 157.5,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -211,7 +211,7 @@
           "closed_est_h": 52.0,
           "closed_spent_h": 51.5,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -220,11 +220,11 @@
       "name": "Rejosh Samuel",
       "boards": {
         "v2": {
-          "factor": 2.9057,
-          "closed_est_h": 53.0,
+          "factor": 2.8519,
+          "closed_est_h": 54.0,
           "closed_spent_h": 154.0,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -250,7 +250,7 @@
           "closed_est_h": 134.0,
           "closed_spent_h": 134.0,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -315,7 +315,7 @@
           "closed_est_h": 50.0,
           "closed_spent_h": 38.0,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -354,7 +354,7 @@
           "closed_est_h": 64.0,
           "closed_spent_h": 102.0,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -376,11 +376,11 @@
       "name": "George Donciu",
       "boards": {
         "dams": {
-          "factor": 0.4,
-          "closed_est_h": 80.0,
-          "closed_spent_h": 32.0,
+          "factor": 0.5893,
+          "closed_est_h": 84.0,
+          "closed_spent_h": 49.5,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -406,7 +406,7 @@
           "closed_est_h": 73.0,
           "closed_spent_h": 109.5,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
@@ -441,16 +441,16 @@
       "name": "Hiral Vasoya",
       "boards": {
         "v2": {
-          "factor": 1.0568,
-          "closed_est_h": 47.5,
-          "closed_spent_h": 50.2,
+          "factor": 1.1313,
+          "closed_est_h": 49.5,
+          "closed_spent_h": 56.0,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-21T15:52:34+00:00",
+          "measured_at": "2026-12-22T14:25:57+00:00",
           "origin": "run"
         }
       }
     }
   },
-  "updated": "2026-12-21T15:52:35+00:00",
+  "updated": "2026-12-22T14:25:58+00:00",
   "_note": "Estimate-bias factors (closed spent / closed estimate) per person per board. Written by sprint_load.py; carried forward when a person has < 40h closed this sprint."
 }
