@@ -1063,10 +1063,18 @@
    "name": "ELG 5.80",
    "first_seen": "2026-12-19",
    "original_date": "2026-12-31",
-   "current_date": "2026-12-31",
+   "current_date": "2027-01-15",
    "released": false,
    "released_on": null,
-   "revisions": []
+   "revisions": [
+    {
+     "observed": "2026-12-22",
+     "from": "2026-12-31",
+     "to": "2027-01-15",
+     "kind": "moved",
+     "slip_days": 15
+    }
+   ]
   }
  },
  "history_from": "2026-06-02",
