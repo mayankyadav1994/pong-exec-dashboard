@@ -615,9 +615,9 @@
    "name": "V2 P2P 16.10",
    "first_seen": "2026-12-05",
    "original_date": "2026-12-31",
-   "current_date": "2026-12-18",
-   "released": false,
-   "released_on": null,
+   "current_date": "2026-12-21",
+   "released": true,
+   "released_on": "2026-12-21",
    "revisions": [
     {
      "observed": "2026-12-16",
@@ -625,6 +625,18 @@
      "to": "2026-12-18",
      "kind": "moved",
      "slip_days": -13
+    },
+    {
+     "observed": "2026-12-23",
+     "from": "2026-12-18",
+     "to": "2026-12-21",
+     "kind": "moved",
+     "slip_days": 3
+    },
+    {
+     "observed": "2026-12-23",
+     "to": "2026-12-21",
+     "kind": "released"
     }
    ]
   },

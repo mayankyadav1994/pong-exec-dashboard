@@ -937,7 +937,7 @@
    "name": "PFH Games 3.20",
    "first_seen": "2026-11-25",
    "original_date": "2026-12-16",
-   "current_date": "2026-12-22",
+   "current_date": "2027-01-07",
    "released": false,
    "released_on": null,
    "revisions": [
@@ -947,6 +947,13 @@
      "to": "2026-12-22",
      "kind": "moved",
      "slip_days": 6
+    },
+    {
+     "observed": "2026-12-23",
+     "from": "2026-12-22",
+     "to": "2027-01-07",
+     "kind": "moved",
+     "slip_days": 16
     }
    ]
   },
