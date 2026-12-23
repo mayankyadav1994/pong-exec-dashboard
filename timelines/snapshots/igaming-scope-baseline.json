@@ -511,6 +511,10 @@
       "IG-10822": 6.0
     }
   },
+  "ELG 5.71": {
+    "date": "2026-12-23",
+    "orig_hours_by_key": {}
+  },
   "ELG 5.80": {
     "date": "2026-12-19",
     "orig_hours_by_key": {
