@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-24",
+  "fvs": {
+    "ELG Game Configs": {
+      "devEnd": "2026-12-28",
+      "qaEnd": "2027-01-11",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-11",
+      "totalEstH": 633,
+      "spentH": 458
+    },
+    "ELG Website": {
+      "devEnd": "2026-12-24",
+      "qaEnd": "2027-01-07",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-07",
+      "totalEstH": 55,
+      "spentH": 40
+    },
+    "ELG Feature Backlog": {
+      "devEnd": "2027-03-10",
+      "qaEnd": "2027-03-24",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-03-24",
+      "totalEstH": 1350,
+      "spentH": 1103
+    },
+    "New Games - iGaming": {
+      "devEnd": "2028-02-17",
+      "qaEnd": "2028-03-02",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2028-03-02",
+      "totalEstH": 6852,
+      "spentH": 1287
+    },
+    "ELG 5.71": {
+      "devEnd": "2026-12-24",
+      "qaEnd": "2027-01-07",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-07",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "PFH Games 3.20": {
+      "devEnd": "2026-12-25",
+      "qaEnd": "2027-01-08",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-08",
+      "totalEstH": 431,
+      "spentH": 310
+    },
+    "ELG 5.80": {
+      "devEnd": "2026-12-31",
+      "qaEnd": "2027-01-14",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-14",
+      "totalEstH": 271,
+      "spentH": 162
+    },
+    "ELG 5.90": {
+      "devEnd": "2026-12-24",
+      "qaEnd": "2027-01-07",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-07",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "PFH Games 3.30": {
+      "devEnd": "2027-01-28",
+      "qaEnd": "2027-02-11",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-02-11",
+      "totalEstH": 1064,
+      "spentH": 653
+    },
+    "PFH Games 4.00": {
+      "devEnd": "2027-01-01",
+      "qaEnd": "2027-01-15",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-15",
+      "totalEstH": 250,
+      "spentH": 166
+    },
+    "ELG 6.00": {
+      "devEnd": "2027-01-21",
+      "qaEnd": "2027-02-04",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-02-04",
+      "totalEstH": 270,
+      "spentH": 335
+    },
+    "PFH Games 5.00": {
+      "devEnd": "2027-01-08",
+      "qaEnd": "2027-01-22",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-22",
+      "totalEstH": 599,
+      "spentH": 463
+    },
+    "Horse Play 2.00": {
+      "devEnd": "2027-01-28",
+      "qaEnd": "2027-02-11",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-02-11",
+      "totalEstH": 46,
+      "spentH": 18
+    },
+    "New Features - iGaming": {
+      "devEnd": "2027-01-21",
+      "qaEnd": "2027-02-04",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-02-04",
+      "totalEstH": 344,
+      "spentH": 172
+    },
+    "New Games - PFH": {
+      "devEnd": "2027-03-11",
+      "qaEnd": "2027-03-25",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-03-25",
+      "totalEstH": 4047,
+      "spentH": 715
+    },
+    "PFH - Features": {
+      "devEnd": "2026-12-24",
+      "qaEnd": "2027-01-07",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-07",
+      "totalEstH": 0,
+      "spentH": 0
+    },
+    "PFH Games Backlog": {
+      "devEnd": "2027-01-11",
+      "qaEnd": "2027-01-25",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-25",
+      "totalEstH": 3221,
+      "spentH": 2869
+    },
+    "PFH Services 3.00": {
+      "devEnd": "2026-12-24",
+      "qaEnd": "2027-01-07",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-01-07",
+      "totalEstH": 26,
+      "spentH": 30
+    },
+    "iGaming - R&D": {
+      "devEnd": "2027-02-08",
+      "qaEnd": "2027-02-22",
+      "lab1End": null,
+      "pilotEnd": null,
+      "finalEnd": "2027-02-22",
+      "totalEstH": 120,
+      "spentH": 96
+    }
+  }
+}
