@@ -669,7 +669,29 @@
    "name": "V2 SW 16.12",
    "first_seen": "2026-12-19",
    "original_date": "2026-12-23",
-   "current_date": "2026-12-23",
+   "current_date": "2026-12-22",
+   "released": true,
+   "released_on": "2026-12-22",
+   "revisions": [
+    {
+     "observed": "2026-12-24",
+     "from": "2026-12-23",
+     "to": "2026-12-22",
+     "kind": "moved",
+     "slip_days": -1
+    },
+    {
+     "observed": "2026-12-24",
+     "to": "2026-12-22",
+     "kind": "released"
+    }
+   ]
+  },
+  "V2 SW Backlog": {
+   "name": "V2 SW Backlog",
+   "first_seen": "2026-12-24",
+   "original_date": null,
+   "current_date": null,
    "released": false,
    "released_on": null,
    "revisions": []

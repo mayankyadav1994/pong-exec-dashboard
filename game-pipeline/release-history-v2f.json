@@ -145,6 +145,15 @@
    "released": false,
    "released_on": null,
    "revisions": []
+  },
+  "V2 SW Backlog": {
+   "name": "V2 SW Backlog",
+   "first_seen": "2026-12-24",
+   "original_date": null,
+   "current_date": null,
+   "released": false,
+   "released_on": null,
+   "revisions": []
   }
  }
 }
