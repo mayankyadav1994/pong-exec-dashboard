@@ -8,7 +8,7 @@
           "closed_est_h": 45.0,
           "closed_spent_h": 33.5,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -21,7 +21,7 @@
           "closed_est_h": 42.0,
           "closed_spent_h": 23.2,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -47,7 +47,7 @@
           "closed_est_h": 81.0,
           "closed_spent_h": 136.5,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -198,7 +198,7 @@
           "closed_est_h": 243.0,
           "closed_spent_h": 265.8,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -211,7 +211,7 @@
           "closed_est_h": 52.0,
           "closed_spent_h": 51.5,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -224,7 +224,7 @@
           "closed_est_h": 55.0,
           "closed_spent_h": 154.0,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -250,7 +250,7 @@
           "closed_est_h": 134.0,
           "closed_spent_h": 134.0,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -315,7 +315,7 @@
           "closed_est_h": 50.0,
           "closed_spent_h": 38.0,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -328,7 +328,7 @@
           "closed_est_h": 50.0,
           "closed_spent_h": 44.5,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -354,7 +354,7 @@
           "closed_est_h": 64.0,
           "closed_spent_h": 102.0,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -380,7 +380,7 @@
           "closed_est_h": 96.0,
           "closed_spent_h": 56.5,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -406,7 +406,7 @@
           "closed_est_h": 89.0,
           "closed_spent_h": 131.8,
           "sprint": "V2 Sprint 16 + IG Sprint 22 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
@@ -445,12 +445,12 @@
           "closed_est_h": 49.5,
           "closed_spent_h": 56.0,
           "sprint": "V2 Sprint 16 + V2 Sprint 17",
-          "measured_at": "2026-12-24T14:10:04+00:00",
+          "measured_at": "2026-12-25T14:06:51+00:00",
           "origin": "run"
         }
       }
     }
   },
-  "updated": "2026-12-24T14:10:05+00:00",
+  "updated": "2026-12-25T14:06:51+00:00",
   "_note": "Estimate-bias factors (closed spent / closed estimate) per person per board. Written by sprint_load.py; carried forward when a person has < 40h closed this sprint."
 }
